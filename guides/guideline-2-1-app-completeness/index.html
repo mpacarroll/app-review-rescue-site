@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What Guideline 2.1 App Completeness means, and what to do next | App Review Rescue</title>
+  <meta name="description" content="An App Store 2.1 rejection, in plain words: what the rule asks for, the usual causes (demo account, crash, placeholder content) and how to answer it.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/">App Review Rescue</a>
+      <nav aria-label="Main">
+        <a href="/#how">How it works</a>
+        <a href="/sample/">Sample report</a>
+        <a href="/#price">Price</a>
+        <a href="/guides/" aria-current="page">Guides</a>
+        <a href="/library/">Library</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap prose">
+    <h1>What Guideline 2.1 App Completeness means, and what to do next</h1>
+    <p class="lede">An App Store 2.1 rejection, in plain words: what the rule asks for, the usual causes (demo account, crash, placeholder content) and how to answer it.</p>
+
+    <h2 id="rule">What the rule says</h2>
+    <p>Section 2.1 of Apple's App Store Review Guidelines reads, in part:</p>
+    <blockquote cite="https://developer.apple.com/app-store/review/guidelines/#app-completeness"><p>Submissions to App Review, including apps you make available for pre-order, should be final versions with all necessary metadata and fully functional URLs included; placeholder text, empty websites, and other temporary content should be scrubbed before submission. Make sure your app has been tested on-device for bugs and stability before you submit it.</p></blockquote>
+    <p class="small">Quoted from <a href="https://developer.apple.com/app-store/review/guidelines/#app-completeness">Apple's App Store Review Guidelines, section 2.1</a>. We checked it on 2026-12-25. Apple changes the guidelines from time to time, so read the current text before you act.</p>
+
+    <h2 id="means">What it means in practice</h2>
+    <p>The reviewer could not use the app the way a customer would, or found something that looks unfinished. 2.1 is about the build in front of the reviewer, not about the idea of the app. It is one of the most common rejections, and usually one of the most fixable.</p>
+
+    <p>The same section goes on to ask for demo account details, and a working back end, when your app has a login.</p>
+
+    <h2 id="causes">Why a reviewer sends it</h2>
+    <ul>
+      <li><strong>They could not sign in.</strong> No demo account in the review notes, a demo account that expired, or one that needs a code sent to your phone.</li>
+      <li><strong>The server was off or changed.</strong> The app depends on a back end that was down, rate limited, or pointed at a test address during review.</li>
+      <li><strong>It crashed or stalled.</strong> A crash on launch, a blank screen, or a button that does nothing on the device and system version the reviewer used.</li>
+      <li><strong>Something looks temporary.</strong> Placeholder text, a "coming soon" screen, a support or privacy link that goes nowhere.</li>
+      <li><strong>An in-app purchase could not be found.</strong> A product set up in App Store Connect that the reviewer could not reach or buy in the app.</li>
+    </ul>
+
+    <h2 id="next">How to answer it</h2>
+    <ol class="steps">
+      <li><strong>Read the notice for the device and steps.</strong> Apple often names the device, the system version and what the reviewer tapped. Repeat those steps on a clean install before you change anything.</li>
+      <li><strong>Fix the cause, not the symptom.</strong> Give a demo account that works without a phone code and will not expire during review, keep the back end on, and remove anything that reads as unfinished.</li>
+      <li><strong>Make the review notes do the work.</strong> Say where to sign in, what the demo account can see, and where each in-app purchase lives. Short and specific beats long.</li>
+      <li><strong>Reply, then resubmit.</strong> In App Store Connect, say in a few plain sentences what you changed and how the reviewer can see it. Attach a short screen recording if the path is not obvious.</li>
+    </ol>
+    <p>If the reviewer's steps do not reproduce for you, say so plainly, with the device and version you tested on, and ask what they saw.</p>
+
+    <h2 id="help">If you want a second pair of eyes</h2>
+    <p>App Review Rescue reads one rejection notice and sends back a written report: what the guideline asks, the most likely cause in your build or listing, the fixes in order, and a draft reply. <a href="/sample/">The sample report</a> is a made-up case, so you can see the shape before you buy. We are not Apple, and no one outside Apple can promise approval.</p>
+    <p class="cta-row"><a class="button" href="/#price">See the price</a> <a class="button button-quiet" href="/sample/">Read the sample</a></p>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>App Review Rescue is a service of MC AI Studio LLC, 442 Lorimer St PMB 283, Brooklyn, NY 11206.</p>
+      <p>Not affiliated with or endorsed by Apple Inc. or Google LLC. App Store is a service mark of Apple Inc. Google Play is a trademark of Google LLC.</p>
+      <p><a href="/terms/">Terms and refunds</a> &middot; <a href="/privacy/">Privacy</a></p>
+      <p>&copy; 2026 MC AI Studio LLC</p>
+    </div>
+  </footer>
+</body>
+</html>

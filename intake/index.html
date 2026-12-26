@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Send your notice | App Review Rescue</title>
+  <meta name="description" content="Paste your App Store or Google Play rejection notice and answer a few questions so we can write your report.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/intake.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/">App Review Rescue</a>
+      <nav aria-label="Main">
+        <a href="/#how">How it works</a>
+        <a href="/sample/">Sample report</a>
+        <a href="/#price">Price</a>
+        <a href="/guides/">Guides</a>
+        <a href="/library/">Library</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <h1>Send your rejection notice</h1>
+    <p class="lede">Paste the notice exactly as it reached you and answer a few short questions. It takes about five minutes. Please leave out passwords, keys and other people's personal data.</p>
+    <p>Prefer email? Reply to your Stripe receipt, or write to <a href="mailto:hello@michaelcarroll.studio">hello@michaelcarroll.studio</a>, with the notice and the same details. You do not need this form.</p>
+
+    <form id="intake" method="post" action="/api/intake" novalidate>
+      <input type="hidden" name="sessionId" id="sessionId" value="">
+      <div class="hp" aria-hidden="true">
+        <label for="website">Leave this empty</label>
+        <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+      </div>
+
+      <div class="field">
+        <label for="appName">App name</label>
+        <input type="text" id="appName" name="appName" maxlength="200" required autocomplete="off">
+      </div>
+
+      <fieldset>
+        <legend>Which store sent it?</legend>
+        <label class="choice"><input type="radio" name="store" value="app-store" required> App Store</label>
+        <label class="choice"><input type="radio" name="store" value="google-play"> Google Play</label>
+      </fieldset>
+
+      <div class="field">
+        <label for="rejection">The rejection notice</label>
+        <span class="hint" id="rejection-hint">Copy everything from App Store Connect or the Play Console email, including the guideline or policy line.</span>
+        <textarea id="rejection" name="rejection" maxlength="20000" required aria-describedby="rejection-hint"></textarea>
+      </div>
+
+      <div class="field">
+        <label for="appSummary">What does the app do?</label>
+        <span class="hint" id="summary-hint">Two or three sentences. Say if it was built from a template, kit or app builder.</span>
+        <textarea id="appSummary" name="appSummary" maxlength="2000" aria-describedby="summary-hint"></textarea>
+      </div>
+
+      <div class="field">
+        <label for="triedSoFar">What have you tried so far?</label>
+        <span class="hint" id="tried-hint">Earlier replies, resubmissions, anything you changed.</span>
+        <textarea id="triedSoFar" name="triedSoFar" maxlength="2000" aria-describedby="tried-hint"></textarea>
+      </div>
+
+      <div class="field">
+        <label for="deadline">Is there a date you need to ship by?</label>
+        <input type="text" id="deadline" name="deadline" maxlength="200" autocomplete="off">
+      </div>
+
+      <div class="field">
+        <label for="email">Email for the report</label>
+        <input type="email" id="email" name="email" maxlength="200" required autocomplete="email">
+      </div>
+
+      <div class="field">
+        <label class="choice"><input type="checkbox" id="consent" name="consent" required> The notice has no passwords, keys or other people's personal data in it.</label>
+      </div>
+
+      <p><button type="submit">Send the notice</button></p>
+      <p class="form-status" id="status" role="status" aria-live="polite"></p>
+    </form>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>App Review Rescue is a service of MC AI Studio LLC, 442 Lorimer St PMB 283, Brooklyn, NY 11206.</p>
+      <p>Not affiliated with or endorsed by Apple Inc. or Google LLC.</p>
+      <p><a href="/terms/">Terms and refunds</a> &middot; <a href="/privacy/">Privacy</a></p>
+      <p>&copy; 2026 MC AI Studio LLC</p>
+    </div>
+  </footer>
+</body>
+</html>

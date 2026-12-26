@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guideline 5.1.1: Data collection and storage | App Review Rescue</title>
+  <meta name="description" content="An App Store rejection under Guideline 5.1.1, in plain words: what it asks, why reviewers send it, and what to do next.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/">App Review Rescue</a>
+      <nav aria-label="Main">
+        <a href="/#how">How it works</a>
+        <a href="/sample/">Sample report</a>
+        <a href="/#price">Price</a>
+        <a href="/guides/">Guides</a>
+        <a href="/library/" aria-current="page">Library</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap prose">
+    <p class="small"><a href="/library/">Rejection library</a> / App Store</p>
+    <h1>Guideline 5.1.1: Data collection and storage</h1>
+    <div>
+      <p class="lede">What an App Store rejection under Guideline 5.1.1 usually means, and what to do next.</p>
+      <h2 id="asks">What it asks</h2>
+      <p>The app may collect only the data it needs, with consent people can take back. It must link a privacy policy both in App Store Connect and inside the app, keep working where it can when someone declines a permission, and let people delete an account they created in the app.</p>
+      <p class="small">This is our summary in our own words, not the store's text. Read the rule itself in <a href="https://developer.apple.com/app-store/review/guidelines/">Apple's App Store Review Guidelines, section 5.1.1 (under "Data Collection and Storage")</a>. We matched this page to the published numbering on December 25, 2026; the stores change their rules, so read the current text before you act.</p>
+      <h2 id="parts">Inside this rule</h2>
+      <dl class="faq">
+        <dt>5.1.1(i), privacy policy</dt>
+        <dd>Link it in the App Store Connect field and in an easy-to-find place inside the app. It has to say what you collect, how, and every use. It has to confirm that any third party you share data with protects it at least as well. And it has to explain how long you keep data, how it is deleted, and how someone takes back consent.</dd>
+        <dt>5.1.1(ii), consent</dt>
+        <dd>Get consent before collecting user or usage data, even if it is anonymous. Paid features cannot depend on someone agreeing to that collection, and taking consent back has to be easy. Permission prompts must say plainly what the data is for.</dd>
+        <dt>5.1.1(iii), only what you need</dt>
+        <dd>Ask only for data the main features need. Where you can, use the system picker or a share sheet instead of asking for all of Photos or Contacts.</dd>
+        <dt>5.1.1(iv), respect a no</dt>
+        <dd>Do not trick or push people into a permission. Offer another way where you can, such as typing an address when someone declines location.</dd>
+        <dt>5.1.1(v), accounts and social sign-in</dt>
+        <dd>If the app has no significant account features, let people use it without signing in. If people can create an account, they must be able to delete it in the app. Unless the app is about one social network, it needs a way in without that network's login; reading a profile, sharing or inviting friends is not a reason to require it. People must be able to disconnect the social account inside the app, and you may not store its tokens off the device.</dd>
+        <dt>5.1.1(vi) to (viii)</dt>
+        <dd>Secretly collecting passwords or private data means removal from the developer program. SafariViewController has to be visible, and may not track people without their knowledge and consent. Apps may not build profiles of people from sources other than the person without consent, even from public databases.</dd>
+        <dt>5.1.1(ix), regulated fields</dt>
+        <dd>Apps for banking and finance, healthcare, gambling, legal cannabis, air travel or crypto exchanges, and apps that need sensitive personal information, should be submitted by the company that provides the service, not by an individual developer.</dd>
+        <dt>5.1.1(x), contact details</dt>
+        <dd>You may ask for a name or email address only if giving it is optional and no feature depends on it.</dd>
+      </dl>
+      <h2 id="causes">Why reviewers send it</h2>
+      <ul>
+        <li>There is no way to delete the account inside the app.</li>
+        <li>The app requires an account, a social login or personal data before people can use features that do not need it.</li>
+        <li>A permission prompt does not explain why the app needs it, or the purpose text is generic.</li>
+        <li>The privacy policy link is missing from the app or from App Store Connect, is broken, or leaves out what the app collects, who gets it or how to delete it.</li>
+        <li>A paid feature is locked until someone agrees to data collection.</li>
+        <li>The app is in a regulated field and was submitted from an individual's developer account.</li>
+      </ul>
+      <h2 id="next">What to do next</h2>
+      <ol class="steps">
+        <li>Add an in-app path to delete the account (Settings, Account, Delete account) that deletes it or starts deletion, not only a link to email support.</li>
+        <li>Let people use features that do not need an account before asking them to sign up, and offer a way in besides a social login.</li>
+        <li>Rewrite each permission purpose string to say what the app does with it, in one plain sentence.</li>
+        <li>Swap full Photos or Contacts access for the system picker where it is enough, and add a manual way through for people who decline a permission.</li>
+        <li>Link the privacy policy both in App Store Connect and inside the app, and make sure it covers collection, sharing, retention, deletion and taking back consent, and matches your App Store privacy answers.</li>
+        <li>Unlock paid features whether or not someone agrees to data collection, and add a setting to take consent back.</li>
+        <li>If the notice cites 5.1.1(ix), submit the app from the developer account of the company that provides the service.</li>
+      </ol>
+      <h2 id="evidence">What to keep as evidence</h2>
+      <ul>
+        <li>A screen recording of the account deletion path.</li>
+        <li>The new purpose strings.</li>
+        <li>Where the privacy policy link is in the app, with a screenshot.</li>
+      </ul>
+      <h2 id="scope">What we do not cover</h2>
+      <p>We do not take orders for apps from banks, fintechs, trading platforms, payments companies or market-data vendors, or for enrollment and identity verification problems. The <a href="/terms/">terms</a> have the full list.</p>
+      <h2 id="help">Get a written plan for your notice</h2>
+      <p>App Review Rescue reads one rejection notice and sends back a written report within 2 business days: what the rule asks, the most likely cause in your build or listing, the fixes in order, and a draft reply. It is $399 per notice. <a href="/sample/">The sample report</a> is a made-up case. We are not Apple or Google, and no one outside them can promise approval.</p>
+      <p class="cta-row"><a class="button" href="/#price">See App Review Rescue, $399</a> <a class="button button-quiet" href="/sample/">Read the sample</a></p>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>App Review Rescue is a service of MC AI Studio LLC, 442 Lorimer St PMB 283, Brooklyn, NY 11206.</p>
+      <p>Not affiliated with or endorsed by Apple Inc. or Google LLC. App Store is a service mark of Apple Inc. Google Play is a trademark of Google LLC.</p>
+      <p><a href="/terms/">Terms and refunds</a> &middot; <a href="/privacy/">Privacy</a></p>
+      <p>&copy; 2026 MC AI Studio LLC</p>
+    </div>
+  </footer>
+</body>
+</html>

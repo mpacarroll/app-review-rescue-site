@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What Guideline 4.3(a) Spam means, and what to do next | App Review Rescue</title>
+  <meta name="description" content="An App Store 4.3(a) spam rejection, in plain words: what the rule says, why reviewers send it, and the choices that usually move it.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/">App Review Rescue</a>
+      <nav aria-label="Main">
+        <a href="/#how">How it works</a>
+        <a href="/sample/">Sample report</a>
+        <a href="/#price">Price</a>
+        <a href="/guides/" aria-current="page">Guides</a>
+        <a href="/library/">Library</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap prose">
+    <h1>What Guideline 4.3(a) Spam means, and what to do next</h1>
+    <p class="lede">An App Store 4.3(a) spam rejection, in plain words: what the rule says, why reviewers send it, and the choices that usually move it.</p>
+
+    <h2 id="rule">What the rule says</h2>
+    <p>Section 4.3 of Apple's App Store Review Guidelines reads, in part:</p>
+    <blockquote cite="https://developer.apple.com/app-store/review/guidelines/#spam"><p>Don’t create multiple Bundle IDs of the same app (for example, submitting a separate map app for every city in the world instead of a single worldwide map that allows users to search any city). This practice results in unnecessary apps, which makes it hard for users to find the apps they want. If your app has different versions for specific locations, sports teams, universities, etc., consider submitting a single app and providing the variations using in-app purchase.</p></blockquote>
+    <p class="small">Quoted from <a href="https://developer.apple.com/app-store/review/guidelines/#spam">Apple's App Store Review Guidelines, section 4.3</a>. We checked it on 2026-12-25. Apple changes the guidelines from time to time, so read the current text before you act.</p>
+
+    <h2 id="means">What it means in practice</h2>
+    <p>The reviewer thinks your app is one of several listings for what is really one product, such as one app per city, team or school. A new name, a new icon or a new data set on the same app does not make it a different app in the reviewer's eyes.</p>
+    <p>It is not a judgment that your app is broken or low quality. It is a judgment about how many listings the product should have.</p>
+
+    <h2 id="causes">Why a reviewer sends it</h2>
+    <ul>
+      <li><strong>You have similar apps already.</strong> One app per city, team, school or theme, each its own listing.</li>
+      <li><strong>It shares its code with an earlier app of yours.</strong> A second Bundle ID with a new name and new content is still the same app to a reviewer.</li>
+      <li><strong>It looks like other developers' apps.</strong> Shared code, shared assets or a repackaged template can draw this notice even if it is your only app.</li>
+      <li><strong>The listing looks like a copy.</strong> The screenshots, the description or the keywords match other listings closely, even if the code is your own.</li>
+    </ul>
+
+    <h2 id="notices">What rejection notices have said</h2>
+    <p>In practice the notices reach further than the rule's own example. In our own words, from notices sent in November 2026: the app shares its binary, metadata or concept with other apps, from the same developer or from others, with only small differences. They list reused source code or assets, several similar apps from one repackaged template, a bought template with problem code, and similar apps spread over several accounts.</p>
+
+    <h2 id="templates">If your app came from a template</h2>
+    <p>Commercialized templates and app generation services have their own published rule, Guideline 4.2.6. Apple rejects those apps unless the provider of the app's content submits them directly. A 4.3(a) notice can name a template too, so read both rules.</p>
+
+    <h2 id="next">The choices that usually move it</h2>
+    <ol class="steps">
+      <li><strong>Combine.</strong> Make one app with the variations inside it, as the guideline itself suggests, and ship it as an update to an app that is already approved. This is often the fastest path.</li>
+      <li><strong>Make it different.</strong> If separate listings matter to your business, each one has to do something real that the others do not. New colors and screenshots alone rarely change the answer.</li>
+      <li><strong>Explain, if the reviewer got it wrong.</strong> If your app is your own work and does something the others do not, say so in App Store Connect in a few plain sentences. Point to the feature, not to how hard you worked. If you still disagree after that, Apple offers an appeal to the App Review Board.</li>
+    </ol>
+    <p>Resubmitting the same build with new screenshots usually gets the same notice again.</p>
+
+    <h2 id="help">If you want a second pair of eyes</h2>
+    <p>App Review Rescue reads one rejection notice and sends back a written report: what the guideline asks, the most likely cause in your build or listing, the fixes in order, and a draft reply. <a href="/sample/">The sample report</a> is a made-up case, so you can see the shape before you buy. We are not Apple, and no one outside Apple can promise approval.</p>
+    <p class="cta-row"><a class="button" href="/#price">See the price</a> <a class="button button-quiet" href="/sample/">Read the sample</a></p>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>App Review Rescue is a service of MC AI Studio LLC, 442 Lorimer St PMB 283, Brooklyn, NY 11206.</p>
+      <p>Not affiliated with or endorsed by Apple Inc. or Google LLC. App Store is a service mark of Apple Inc. Google Play is a trademark of Google LLC.</p>
+      <p><a href="/terms/">Terms and refunds</a> &middot; <a href="/privacy/">Privacy</a></p>
+      <p>&copy; 2026 MC AI Studio LLC</p>
+    </div>
+  </footer>
+</body>
+</html>
