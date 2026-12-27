@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Google Play Broken Functionality: find what the reviewer saw | App Review Rescue</title>
+  <meta name="description" content="A Google Play Broken Functionality rejection, and the app works for you? How to repeat what the reviewer saw, fix it, and give access that works.">
+  <link rel="canonical" href="https://mpacarroll.github.io/app-review-rescue-site/guides/play-broken-functionality/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Google Play Broken Functionality: find what the reviewer saw">
+  <meta property="og:description" content="A Google Play Broken Functionality rejection, and the app works for you? How to repeat what the reviewer saw, fix it, and give access that works.">
+  <meta property="og:url" content="https://mpacarroll.github.io/app-review-rescue-site/guides/play-broken-functionality/">
+  <link rel="icon" href="/app-review-rescue-site/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/app-review-rescue-site/style.css">
+  <script src="/app-review-rescue-site/config.js" defer></script>
+  <script src="/app-review-rescue-site/checkout.js" defer></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Google Play Broken Functionality: find what the reviewer saw","description":"A Google Play Broken Functionality rejection, and the app works for you? How to repeat what the reviewer saw, fix it, and give access that works.","datePublished":"2026-12-27","dateModified":"2026-12-27","inLanguage":"en-US","mainEntityOfPage":"https://mpacarroll.github.io/app-review-rescue-site/guides/play-broken-functionality/","author":{"@type":"Organization","name":"MC AI Studio LLC"},"publisher":{"@type":"Organization","name":"MC AI Studio LLC"}}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/app-review-rescue-site/">App Review Rescue</a>
+      <nav aria-label="Main">
+        <a href="/app-review-rescue-site/#how">How it works</a>
+        <a href="/app-review-rescue-site/sample/">Sample report</a>
+        <a href="/app-review-rescue-site/#price">Price</a>
+        <a href="/app-review-rescue-site/guides/" aria-current="page">Guides</a>
+        <a href="/app-review-rescue-site/library/">Library</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap prose">
+    <p class="small"><a href="/app-review-rescue-site/guides/">Guides</a> / Google Play</p>
+    <h1>Google Play Broken Functionality: find what the reviewer saw</h1>
+    <p class="lede">A Google Play Broken Functionality rejection, and the app works for you? How to repeat what the reviewer saw, fix it, and give access that works.</p>
+
+    <h2 id="rule">What the policy says</h2>
+    <p>Google's Functionality, Content, and User Experience policy reads, in part:</p>
+    <blockquote cite="https://support.google.com/googleplay/android-developer/answer/9898783"><p>We don’t allow apps that crash, force close, freeze, or otherwise function abnormally.</p></blockquote>
+    <p class="small">Quoted from <a href="https://support.google.com/googleplay/android-developer/answer/9898783">Play Console Help, Functionality, Content, and User Experience</a>. We checked it on 2026-12-27. Google changes its policies from time to time, so read the current text before you act.</p>
+
+    <h2 id="cause">Why this happens</h2>
+    <p>The reviewer has a clean device, no account and perhaps a different country from you. Your phone has saved data and permissions already granted. Most of these rejections live in that gap.</p>
+    <p>Google's examples are simple ones: the app does not install, installs but does not load, or loads but does not respond. A sign-in the reviewer cannot pass looks the same from their side.</p>
+
+    <h2 id="says">What the notice usually says</h2>
+    <p>Wording varies, so go by the notice you have. In our own words, look for:</p>
+    <ul>
+      <li>Broken Functionality, sometimes with a screenshot of a blank or frozen screen.</li>
+      <li>The version code that was tested.</li>
+      <li>That the app did not load, did not respond or closed.</li>
+      <li>That the reviewer could not sign in or needed more information.</li>
+    </ul>
+
+    <h2 id="checklist">Checklist before you resubmit</h2>
+    <ol class="steps">
+      <li>Install the exact version from Play on a device that never had the app. A build from your computer is not the same test.</li>
+      <li>Open the pre-launch report and the crash reports in Play Console for that version code.</li>
+      <li>Say no to every permission prompt, and see whether the app still works.</li>
+      <li>Try a slow connection, no connection, and a network in another country if your server limits by region.</li>
+      <li>Check that code shrinking in the release build did not remove something the app needs.</li>
+      <li>Under App access, give a sign-in that needs no text message or email code, with the steps to follow.</li>
+      <li>Fix, raise the version code, and test the new one from an internal track first.</li>
+    </ol>
+
+    <h2 id="reply">What to write in the reply</h2>
+    <p>Fill in the parts in brackets and delete what does not apply.</p>
+    <pre>Hello,
+
+This is about [app name], package [com.example.app], version code [number].
+
+We repeated the problem on [device], Android [version]: [what happened].
+The cause was [cause]. It is fixed in version code [number], which we tested from [track] on [devices].
+
+To sign in: [user name and password for a test account], entered at [screen]. No code is sent to a phone.
+[If you could not repeat it:] We could not repeat this on [devices]. Could you tell us the device, Android version and screen?</pre>
+    <p>Only give a test account made for review, with no real customer data in it. Sign-in details belong in App access, not in a public place.</p>
+
+    <h2 id="library">Read the rule in plain words</h2>
+    <ul>
+      <li><a href="/app-review-rescue-site/library/play-broken-functionality/">Google Play: Minimum functionality and broken apps</a></li>
+      <li><a href="/app-review-rescue-site/library/play-target-api/">Google Play: Target API level</a></li>
+    </ul>
+    <p>Working through it yourself? Use the free <a href="/app-review-rescue-site/checklist/">rejection notice checklist</a>. It prints on two pages.</p>
+
+    <h2 id="help">Get a written plan for your notice</h2>
+    <div class="price-card" data-checkout>
+      <p class="price"><span class="amount">$399</span> <span class="unit">per rejection notice</span></p>
+      <p>Send one notice. Within 2 business days you get a written PDF: what the guideline or policy asks, the most likely cause in your build or listing, the fixes in order, and a reply to paste. If the same build is rejected again within 30 days, one follow-up is free.</p>
+      <p class="cta-row"><span data-checkout-on><a class="button" data-buy href="https://buy.stripe.com/00w5kD2FV0pt0dFcCm18c00">Buy a report, $399</a></span> <a class="button button-quiet" href="/app-review-rescue-site/sample/">Read a sample report</a></p>
+      <p class="notice" data-checkout-test hidden>Test mode. No real charge is made.</p>
+      <p class="small">We are not Apple or Google, and no one outside them can promise approval. <a href="/app-review-rescue-site/terms/#refunds">Refund rules</a>.</p>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>App Review Rescue is a service of MC AI Studio LLC, 442 Lorimer St PMB 283, Brooklyn, NY 11206.</p>
+      <p>Not affiliated with or endorsed by Apple Inc. or Google LLC. App Store is a service mark of Apple Inc. Google Play is a trademark of Google LLC.</p>
+      <p><a href="/app-review-rescue-site/terms/">Terms and refunds</a> &middot; <a href="/app-review-rescue-site/privacy/">Privacy</a></p>
+      <p>&copy; 2026 MC AI Studio LLC</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Google Play policy violation notice: what it means, what to do | App Review Rescue</title>
+  <meta name="description" content="Rejected, removed or suspended? What each Google Play notice does to your app, which bundles to replace, and when an appeal makes sense.">
+  <link rel="canonical" href="https://mpacarroll.github.io/app-review-rescue-site/guides/play-policy-violation-notice/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Google Play policy violation notice: what it means, what to do">
+  <meta property="og:description" content="Rejected, removed or suspended? What each Google Play notice does to your app, which bundles to replace, and when an appeal makes sense.">
+  <meta property="og:url" content="https://mpacarroll.github.io/app-review-rescue-site/guides/play-policy-violation-notice/">
+  <link rel="icon" href="/app-review-rescue-site/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/app-review-rescue-site/style.css">
+  <script src="/app-review-rescue-site/config.js" defer></script>
+  <script src="/app-review-rescue-site/checkout.js" defer></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Google Play policy violation notice: what it means, what to do","description":"Rejected, removed or suspended? What each Google Play notice does to your app, which bundles to replace, and when an appeal makes sense.","datePublished":"2026-12-27","dateModified":"2026-12-27","inLanguage":"en-US","mainEntityOfPage":"https://mpacarroll.github.io/app-review-rescue-site/guides/play-policy-violation-notice/","author":{"@type":"Organization","name":"MC AI Studio LLC"},"publisher":{"@type":"Organization","name":"MC AI Studio LLC"}}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/app-review-rescue-site/">App Review Rescue</a>
+      <nav aria-label="Main">
+        <a href="/app-review-rescue-site/#how">How it works</a>
+        <a href="/app-review-rescue-site/sample/">Sample report</a>
+        <a href="/app-review-rescue-site/#price">Price</a>
+        <a href="/app-review-rescue-site/guides/" aria-current="page">Guides</a>
+        <a href="/app-review-rescue-site/library/">Library</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap prose">
+    <p class="small"><a href="/app-review-rescue-site/guides/">Guides</a> / Google Play</p>
+    <h1>Google Play policy violation notice: what it means, what to do</h1>
+    <p class="lede">Rejected, removed or suspended? What each Google Play notice does to your app, which bundles to replace, and when an appeal makes sense.</p>
+
+    <h2 id="rule">What the policy says</h2>
+    <p>Google's Enforcement Process page reads, in part:</p>
+    <blockquote cite="https://support.google.com/googleplay/android-developer/answer/9899234"><p>Do not attempt to resubmit a rejected app until you’ve fixed all the policy violations.</p></blockquote>
+    <p class="small">Quoted from <a href="https://support.google.com/googleplay/android-developer/answer/9899234">Play Console Help, Enforcement Process</a>. We checked it on 2026-12-27. Google changes its policies from time to time, so read the current text before you act.</p>
+
+    <h2 id="cause">Why this happens</h2>
+    <p>Google Play sends several kinds of notice, and the word it uses matters more than the tone. A rejection stops one new app or update. A removal takes the app off the store until you submit a version that follows the policy. A suspension takes it off and counts as a strike against your developer account.</p>
+    <p>Google also says <a href="https://support.google.com/googleplay/android-developer/answer/9899234">a notice may not list every violation</a> in your app, account or catalog. Fixing only the line it quotes can bring a second notice for something else.</p>
+
+    <h2 id="says">What the notice usually says</h2>
+    <p>Wording varies, so go by the notice you have. In our own words, look for:</p>
+    <ul>
+      <li>The status: rejected, removed, suspended, or a warning with a number of days.</li>
+      <li>The policy name, often with a link to its page.</li>
+      <li>Where the problem was seen: a version code, a screenshot, the store listing or a declaration form.</li>
+      <li>How to appeal, if you think the decision was a mistake.</li>
+    </ul>
+
+    <h2 id="status">What each status does</h2>
+    <dl class="faq">
+      <dt>Rejected</dt>
+      <dd>The new app or update is not published. If you had a version live, it stays live. Your account standing does not change.</dd>
+      <dt>Removed</dt>
+      <dd>The app is off the store until you submit a version that follows the policy. Users, statistics and ratings come back with it. Several removals can lead to a suspension.</dd>
+      <dt>Suspended</dt>
+      <dd>The app is off the store and you can no longer use its app bundle. It counts as a strike, and you lose the app's users, statistics and ratings unless an appeal is granted.</dd>
+      <dt>Warning</dt>
+      <dd>The app is still live, and will be removed after the number of days in the email.</dd>
+    </dl>
+    <p class="small">Our summary of <a href="https://support.google.com/googleplay/android-developer/answer/9899234">Enforcement Process</a> and <a href="https://support.google.com/googleplay/android-developer/answer/2477981">My app has been removed from Google Play</a>, both read on 2026-12-27.</p>
+
+    <h2 id="checklist">Checklist before you resubmit</h2>
+    <ol class="steps">
+      <li>Write down the status, the policy name, the version code and any deadline.</li>
+      <li>Open the policy page the notice links to and read the full policy, not only the summary at the top.</li>
+      <li>Find the exact thing it points to in that version: a screen, a permission, a line of the listing or a form answer.</li>
+      <li>Check the rest of the app, the store listing and the App content page against the same policy.</li>
+      <li>Fix it, raise the version code and upload the new app bundle to every track that had the old one: production, open, closed and internal.</li>
+      <li>Make sure the old bundle is listed as not included in each release. Google says a resubmission fails if the old one is still active.</li>
+      <li>Appeal only if you believe the decision was wrong. Google allows one appeal per enforcement action.</li>
+    </ol>
+
+    <h2 id="reply">What to write in the reply</h2>
+    <p>Fill in the parts in brackets and delete what does not apply.</p>
+    <pre>Hello,
+
+This is about [app name], package [com.example.app], version code [number], and the notice of [date] under the [policy name] policy.
+
+What we found: [the screen, permission or listing line the notice points to].
+What we changed: [the change], in version code [number], uploaded to [tracks].
+The old version code [number] is no longer active on any track.
+
+[Only if you are appealing:] We believe this decision was made in error because [one fact the reviewer can check, and where to see it].</pre>
+    <p>Use this for an appeal, or as your own record of the fix. Many rejections need no letter at all: a corrected release is the answer. Never appeal and claim a fix you have not made.</p>
+
+    <h2 id="scope">What we do not take on</h2>
+    <p>We do not take suspensions or terminations of a developer account. The <a href="/app-review-rescue-site/terms/">terms</a> have the full list.</p>
+
+    <h2 id="library">Read the rule in plain words</h2>
+    <ul>
+      <li><a href="/app-review-rescue-site/library/play-metadata/">Google Play: Metadata policy</a></li>
+      <li><a href="/app-review-rescue-site/library/play-user-data/">Google Play: User Data and the Data safety section</a></li>
+      <li><a href="/app-review-rescue-site/library/play-permissions/">Google Play: Permissions and sensitive APIs</a></li>
+    </ul>
+    <p>Working through it yourself? Use the free <a href="/app-review-rescue-site/checklist/">rejection notice checklist</a>. It prints on two pages.</p>
+
+    <h2 id="help">Get a written plan for your notice</h2>
+    <div class="price-card" data-checkout>
+      <p class="price"><span class="amount">$399</span> <span class="unit">per rejection notice</span></p>
+      <p>Send one notice. Within 2 business days you get a written PDF: what the guideline or policy asks, the most likely cause in your build or listing, the fixes in order, and a reply to paste. If the same build is rejected again within 30 days, one follow-up is free.</p>
+      <p class="cta-row"><span data-checkout-on><a class="button" data-buy href="https://buy.stripe.com/00w5kD2FV0pt0dFcCm18c00">Buy a report, $399</a></span> <a class="button button-quiet" href="/app-review-rescue-site/sample/">Read a sample report</a></p>
+      <p class="notice" data-checkout-test hidden>Test mode. No real charge is made.</p>
+      <p class="small">We are not Apple or Google, and no one outside them can promise approval. <a href="/app-review-rescue-site/terms/#refunds">Refund rules</a>.</p>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>App Review Rescue is a service of MC AI Studio LLC, 442 Lorimer St PMB 283, Brooklyn, NY 11206.</p>
+      <p>Not affiliated with or endorsed by Apple Inc. or Google LLC. App Store is a service mark of Apple Inc. Google Play is a trademark of Google LLC.</p>
+      <p><a href="/app-review-rescue-site/terms/">Terms and refunds</a> &middot; <a href="/app-review-rescue-site/privacy/">Privacy</a></p>
+      <p>&copy; 2026 MC AI Studio LLC</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Google Play target API level: what your app must target now | App Review Rescue</title>
+  <meta name="description" content="Google Play blocked your update, or hides your app on new phones, over its target API level? The current numbers, a safe upgrade order and what to check.">
+  <link rel="canonical" href="https://mpacarroll.github.io/app-review-rescue-site/guides/play-target-api-level/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Google Play target API level: what your app must target now">
+  <meta property="og:description" content="Google Play blocked your update, or hides your app on new phones, over its target API level? The current numbers, a safe upgrade order and what to check.">
+  <meta property="og:url" content="https://mpacarroll.github.io/app-review-rescue-site/guides/play-target-api-level/">
+  <link rel="icon" href="/app-review-rescue-site/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/app-review-rescue-site/style.css">
+  <script src="/app-review-rescue-site/config.js" defer></script>
+  <script src="/app-review-rescue-site/checkout.js" defer></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Google Play target API level: what your app must target now","description":"Google Play blocked your update, or hides your app on new phones, over its target API level? The current numbers, a safe upgrade order and what to check.","datePublished":"2026-12-27","dateModified":"2026-12-27","inLanguage":"en-US","mainEntityOfPage":"https://mpacarroll.github.io/app-review-rescue-site/guides/play-target-api-level/","author":{"@type":"Organization","name":"MC AI Studio LLC"},"publisher":{"@type":"Organization","name":"MC AI Studio LLC"}}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/app-review-rescue-site/">App Review Rescue</a>
+      <nav aria-label="Main">
+        <a href="/app-review-rescue-site/#how">How it works</a>
+        <a href="/app-review-rescue-site/sample/">Sample report</a>
+        <a href="/app-review-rescue-site/#price">Price</a>
+        <a href="/app-review-rescue-site/guides/" aria-current="page">Guides</a>
+        <a href="/app-review-rescue-site/library/">Library</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap prose">
+    <p class="small"><a href="/app-review-rescue-site/guides/">Guides</a> / Google Play</p>
+    <h1>Google Play target API level: what your app must target now</h1>
+    <p class="lede">Google Play blocked your update, or hides your app on new phones, over its target API level? The current numbers, a safe upgrade order and what to check.</p>
+
+    <h2 id="rule">What the policy says</h2>
+    <p>Google's requirements page says that, starting August 31, 2026:</p>
+    <blockquote cite="https://support.google.com/googleplay/android-developer/answer/11926878"><p>New apps and app updates must target Android 16 (API level 36) or higher to be submitted to Google Play; except for Wear OS, and Android Automotive OS apps, which must target Android 15 (API level 35) or higher, and Android TV and Android XR apps, which must target Android 14 (API level 34) or higher.</p></blockquote>
+    <p class="small">Quoted from <a href="https://support.google.com/googleplay/android-developer/answer/11926878">Play Console Help, Target API level requirements</a>. We checked it on 2026-12-27. Google changes its policies from time to time, so read the current text before you act.</p>
+
+    <h2 id="cause">Why this happens</h2>
+    <p>Google raises the number each year. The rule quoted above started on August 31, 2026. Extensions, for those who asked, ran to November 1, 2026.</p>
+    <p>There are two separate effects. An update below the number cannot be submitted. A phone app that stays below API level 35 is hidden from new users whose phones run a newer Android version than the app targets. People who can still find it are on older versions, which is why installs fall off slowly instead of stopping.</p>
+
+    <h2 id="says">What the notice usually says</h2>
+    <p>Wording varies, so go by the notice you have. In our own words, look for:</p>
+    <ul>
+      <li>The API level your bundle targets, and the one Google wants.</li>
+      <li>Whether the problem is a new release or the app that is already live.</li>
+      <li>The date the rule applies from.</li>
+      <li>A track you forgot, such as an old closed test.</li>
+    </ul>
+
+    <h2 id="checklist">Checklist before you resubmit</h2>
+    <ol class="steps">
+      <li>Read the target API level of your newest bundle in Play Console, not from memory.</li>
+      <li>Update your build tools and kits first. Old kits are the usual source of crashes after the change.</li>
+      <li>Set the target to API level 36 for a phone app.</li>
+      <li>Read Android's list of behavior changes for each version you are skipping, and note the ones your app touches.</li>
+      <li>Test on a device or emulator with Android 16: first start, sign-in, notifications, file and photo access, back button and screen edges.</li>
+      <li>Release to a closed or internal track, then roll out to production in steps.</li>
+      <li>Stop old releases on test tracks that still target a lower level.</li>
+    </ol>
+
+    <h2 id="reply">What to write in the reply</h2>
+    <p>Fill in the parts in brackets and delete what does not apply.</p>
+    <pre>Release note for your own records, or for a support request:
+
+App: [app name], package [com.example.app]
+Old version code [number] targeted API level [number].
+New version code [number] targets API level 36.
+Tested on: [device], Android [version], on [date].
+Tracks updated: [production, open, closed, internal].</pre>
+    <p>There is nothing to argue here, so there is usually no reply to send. A new bundle that meets the number settles it.</p>
+
+    <h2 id="library">Read the rule in plain words</h2>
+    <ul>
+      <li><a href="/app-review-rescue-site/library/play-target-api/">Google Play: Target API level</a></li>
+      <li><a href="/app-review-rescue-site/library/play-broken-functionality/">Google Play: Minimum functionality and broken apps</a></li>
+    </ul>
+    <p>Working through it yourself? Use the free <a href="/app-review-rescue-site/checklist/">rejection notice checklist</a>. It prints on two pages.</p>
+
+    <h2 id="help">Get a written plan for your notice</h2>
+    <div class="price-card" data-checkout>
+      <p class="price"><span class="amount">$399</span> <span class="unit">per rejection notice</span></p>
+      <p>Send one notice. Within 2 business days you get a written PDF: what the guideline or policy asks, the most likely cause in your build or listing, the fixes in order, and a reply to paste. If the same build is rejected again within 30 days, one follow-up is free.</p>
+      <p class="cta-row"><span data-checkout-on><a class="button" data-buy href="https://buy.stripe.com/00w5kD2FV0pt0dFcCm18c00">Buy a report, $399</a></span> <a class="button button-quiet" href="/app-review-rescue-site/sample/">Read a sample report</a></p>
+      <p class="notice" data-checkout-test hidden>Test mode. No real charge is made.</p>
+      <p class="small">We are not Apple or Google, and no one outside them can promise approval. <a href="/app-review-rescue-site/terms/#refunds">Refund rules</a>.</p>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>App Review Rescue is a service of MC AI Studio LLC, 442 Lorimer St PMB 283, Brooklyn, NY 11206.</p>
+      <p>Not affiliated with or endorsed by Apple Inc. or Google LLC. App Store is a service mark of Apple Inc. Google Play is a trademark of Google LLC.</p>
+      <p><a href="/app-review-rescue-site/terms/">Terms and refunds</a> &middot; <a href="/app-review-rescue-site/privacy/">Privacy</a></p>
+      <p>&copy; 2026 MC AI Studio LLC</p>
+    </div>
+  </footer>
+</body>
+</html>
