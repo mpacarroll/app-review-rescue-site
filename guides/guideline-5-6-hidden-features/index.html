@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guideline 5.6 rejection: hidden features and what to do | App Review Rescue</title>
+  <meta name="description" content="An App Store 5.6 Developer Code of Conduct notice about hidden features: what it means, what to check in your build, and how to answer it calmly.">
+  <link rel="canonical" href="https://mpacarroll.github.io/app-review-rescue-site/guides/guideline-5-6-hidden-features/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Guideline 5.6 rejection: hidden features and what to do">
+  <meta property="og:description" content="An App Store 5.6 Developer Code of Conduct notice about hidden features: what it means, what to check in your build, and how to answer it calmly.">
+  <meta property="og:url" content="https://mpacarroll.github.io/app-review-rescue-site/guides/guideline-5-6-hidden-features/">
+  <link rel="icon" href="/app-review-rescue-site/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/app-review-rescue-site/style.css">
+  <script src="/app-review-rescue-site/config.js" defer></script>
+  <script src="/app-review-rescue-site/checkout.js" defer></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Guideline 5.6 rejection: hidden features and what to do","description":"An App Store 5.6 Developer Code of Conduct notice about hidden features: what it means, what to check in your build, and how to answer it calmly.","datePublished":"2026-12-27","dateModified":"2026-12-27","inLanguage":"en-US","mainEntityOfPage":"https://mpacarroll.github.io/app-review-rescue-site/guides/guideline-5-6-hidden-features/","author":{"@type":"Organization","name":"MC AI Studio LLC"},"publisher":{"@type":"Organization","name":"MC AI Studio LLC"}}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/app-review-rescue-site/">App Review Rescue</a>
+      <nav aria-label="Main">
+        <a href="/app-review-rescue-site/#how">How it works</a>
+        <a href="/app-review-rescue-site/sample/">Sample report</a>
+        <a href="/app-review-rescue-site/#price">Price</a>
+        <a href="/app-review-rescue-site/guides/" aria-current="page">Guides</a>
+        <a href="/app-review-rescue-site/library/">Library</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap prose">
+    <p class="small"><a href="/app-review-rescue-site/guides/">Guides</a> / App Store</p>
+    <h1>Guideline 5.6 rejection: hidden features and what to do</h1>
+    <p class="lede">An App Store 5.6 Developer Code of Conduct notice about hidden features: what it means, what to check in your build, and how to answer it calmly.</p>
+
+    <h2 id="rule">What the rule says</h2>
+    <p>Section 5.6 of Apple's App Store Review Guidelines reads, in part:</p>
+    <blockquote cite="https://developer.apple.com/app-store/review/guidelines/#code-of-conduct"><p>Repeated manipulative or misleading behavior or other fraudulent conduct will lead to your removal from the Apple Developer Program.</p></blockquote>
+    <p class="small">Quoted from <a href="https://developer.apple.com/app-store/review/guidelines/#code-of-conduct">Apple's App Store Review Guidelines, section 5.6</a>. We checked it on 2026-12-27. Apple changes the guidelines from time to time, so read the current text before you act.</p>
+
+    <h2 id="cause">Why this happens</h2>
+    <p>Guideline 5.6 is the Developer Code of Conduct. It covers how you treat customers and Apple, and it is one of the more serious notices, because the rule itself talks about losing the developer account.</p>
+    <p>One version of it is about hidden features: Apple believes the app contains something the reviewer was not shown. That can happen without any bad intent. A feature switched on by a server, a region check, a promo code screen or an unfinished section left in the build can all look the same from the outside.</p>
+
+    <h2 id="says">What the notice usually says</h2>
+    <p>Wording varies, so go by the notice you have. In our own words, look for:</p>
+    <ul>
+      <li>The rule by name: Guideline 5.6, Developer Code of Conduct.</li>
+      <li>A general description of the behavior, such as features that seem to have been kept from the reviewer. It may not say which feature.</li>
+      <li>A warning about the developer account, and sometimes no steps to follow.</li>
+    </ul>
+
+    <h2 id="checklist">Checklist before you resubmit</h2>
+    <ol class="steps">
+      <li>List everything that can change after review: remote config, feature flags, server responses, web pages shown in the app, date or region checks.</li>
+      <li>List every screen that exists in the build but has no obvious way in, including debug menus and old code.</li>
+      <li>For each one, choose: remove it from the build, or make it reachable and describe it in the Notes for Review.</li>
+      <li>Check what third-party kits load or change at run time.</li>
+      <li>Check that your developer name, support page and contact details are true and current.</li>
+      <li>Do not send the same build again while the list has open items.</li>
+    </ol>
+
+    <h2 id="reply">What to write in the reply</h2>
+    <p>Fill in the parts in brackets and delete what does not apply.</p>
+    <pre>Hello,
+
+Thank you for the review. We checked the whole build for anything that was not described to you.
+
+What we found: [feature or switch], which [what it does]. It was not in our Notes for Review.
+What we changed: [removed it / it is now on for everyone, at Settings, then ...].
+Build [number] has no feature that is turned on from our server without being listed in the Notes for Review.
+
+If you are referring to something else, please tell us which screen or behavior, and we will address it.</pre>
+    <p>Send it only if every line is true. If you found nothing, say what you checked and ask which behavior they saw. We do not know of one change that reliably settles this kind of notice.</p>
+
+    <h2 id="library">Read the rule in plain words</h2>
+    <ul>
+      <li><a href="/app-review-rescue-site/library/guideline-5-6/">Guideline 5.6: Developer Code of Conduct</a></li>
+      <li><a href="/app-review-rescue-site/library/guideline-2-3/">Guideline 2.3: Accurate metadata</a></li>
+    </ul>
+
+    <h2 id="help">Get a written plan for your notice</h2>
+    <div class="price-card" data-checkout>
+      <p class="price"><span class="amount">$399</span> <span class="unit">per rejection notice</span></p>
+      <p>Send one notice. Within 2 business days you get a written PDF: what the guideline asks, the most likely cause in your build or listing, the fixes in order, and a reply to paste. If the same build is rejected again within 30 days, one follow-up is free.</p>
+      <p class="cta-row"><span data-checkout-on><a class="button" data-buy href="https://buy.stripe.com/00w5kD2FV0pt0dFcCm18c00">Buy a report, $399</a></span> <a class="button button-quiet" href="/app-review-rescue-site/sample/">Read a sample report</a></p>
+      <p class="notice" data-checkout-test hidden>Test mode. No real charge is made.</p>
+      <p class="small">We are not Apple or Google, and no one outside them can promise approval. <a href="/app-review-rescue-site/terms/#refunds">Refund rules</a>.</p>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>App Review Rescue is a service of MC AI Studio LLC, 442 Lorimer St PMB 283, Brooklyn, NY 11206.</p>
+      <p>Not affiliated with or endorsed by Apple Inc. or Google LLC. App Store is a service mark of Apple Inc. Google Play is a trademark of Google LLC.</p>
+      <p><a href="/app-review-rescue-site/terms/">Terms and refunds</a> &middot; <a href="/app-review-rescue-site/privacy/">Privacy</a></p>
+      <p>&copy; 2026 MC AI Studio LLC</p>
+    </div>
+  </footer>
+</body>
+</html>

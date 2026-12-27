@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mpacarroll.github.io/app-review-rescue-site/sitemap.xml

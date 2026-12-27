@@ -8,7 +8,6 @@
   <meta name="robots" content="noindex">
   <link rel="icon" href="/app-review-rescue-site/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/app-review-rescue-site/style.css">
-  <script src="/app-review-rescue-site/intake.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -27,62 +26,16 @@
 
   <main id="main" class="wrap">
     <h1>Send your rejection notice</h1>
-    <p class="lede">Paste the notice exactly as it reached you and answer a few short questions. It takes about five minutes. Please leave out passwords, keys and other people's personal data.</p>
-    <p>Prefer email? Reply to your Stripe receipt, or write to <a href="mailto:hello@michaelcarroll.studio">hello@michaelcarroll.studio</a>, with the notice and the same details. You do not need this form.</p>
+    <p class="lede">Send us the notice exactly as it reached you, with a few details about the app. It takes about five minutes. Please leave out passwords, keys and other people's personal data.</p>
 
-    <form id="intake" method="post" action="/app-review-rescue-site/api/intake" novalidate>
-      <input type="hidden" name="sessionId" id="sessionId" value="">
-      <div class="hp" aria-hidden="true">
-        <label for="website">Leave this empty</label>
-        <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
-      </div>
-
-      <div class="field">
-        <label for="appName">App name</label>
-        <input type="text" id="appName" name="appName" maxlength="200" required autocomplete="off">
-      </div>
-
-      <fieldset>
-        <legend>Which store sent it?</legend>
-        <label class="choice"><input type="radio" name="store" value="app-store" required> App Store</label>
-        <label class="choice"><input type="radio" name="store" value="google-play"> Google Play</label>
-      </fieldset>
-
-      <div class="field">
-        <label for="rejection">The rejection notice</label>
-        <span class="hint" id="rejection-hint">Copy everything from App Store Connect or the Play Console email, including the guideline or policy line.</span>
-        <textarea id="rejection" name="rejection" maxlength="20000" required aria-describedby="rejection-hint"></textarea>
-      </div>
-
-      <div class="field">
-        <label for="appSummary">What does the app do?</label>
-        <span class="hint" id="summary-hint">Two or three sentences. Say if it was built from a template, kit or app builder.</span>
-        <textarea id="appSummary" name="appSummary" maxlength="2000" aria-describedby="summary-hint"></textarea>
-      </div>
-
-      <div class="field">
-        <label for="triedSoFar">What have you tried so far?</label>
-        <span class="hint" id="tried-hint">Earlier replies, resubmissions, anything you changed.</span>
-        <textarea id="triedSoFar" name="triedSoFar" maxlength="2000" aria-describedby="tried-hint"></textarea>
-      </div>
-
-      <div class="field">
-        <label for="deadline">Is there a date you need to ship by?</label>
-        <input type="text" id="deadline" name="deadline" maxlength="200" autocomplete="off">
-      </div>
-
-      <div class="field">
-        <label for="email">Email for the report</label>
-        <input type="email" id="email" name="email" maxlength="200" required autocomplete="email">
-      </div>
-
-      <div class="field">
-        <label class="choice"><input type="checkbox" id="consent" name="consent" required> The notice has no passwords, keys or other people's personal data in it.</label>
-      </div>
-
-      <p><button type="submit">Send the notice</button></p>
-      <p class="form-status" id="status" role="status" aria-live="polite"></p>
-    </form>
+    <h2>Send it by email</h2>
+    <ol class="steps">
+      <li>Open the email below, or reply to your Stripe receipt.</li>
+      <li>Paste the whole notice from App Store Connect or the Play Console email, including the guideline or policy line.</li>
+      <li>Add the app's name, what it does, what you have tried so far, and any deadline.</li>
+    </ol>
+    <p class="cta-row"><a class="button" href="mailto:hello@michaelcarroll.studio?subject=My%20rejection%20notice&amp;body=App%20name%3A%0D%0A%0D%0AStore%20(App%20Store%20or%20Google%20Play)%3A%0D%0A%0D%0AWhat%20the%20app%20does%3A%0D%0A%0D%0AWhat%20I%20have%20tried%20so%20far%3A%0D%0A%0D%0AAny%20deadline%3A%0D%0A%0D%0AThe%20full%20rejection%20notice%3A%0D%0A">Start the email</a></p>
+    <p>If the button does nothing, write to <a href="mailto:hello@michaelcarroll.studio">hello@michaelcarroll.studio</a>. The two business days start when we have the notice and the app details.</p>
   </main>
 
   <footer class="site-footer">

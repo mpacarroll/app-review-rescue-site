@@ -71,7 +71,7 @@
           if (r.status === 201 || r.status === 202) {
             form.reset();
             say("Thank you. We have your notice and will email the report within two business days.", false);
-          } else if (r.status === 503 || r.status === 404) {
+          } else if (r.status === 503 || r.status === 404 || r.status === 405) {
             say("This form is not open, so nothing was sent. Your answers are still on this page. Please email them to hello@michaelcarroll.studio, or reply to your Stripe receipt.", true);
           } else {
             var list = (r.body && r.body.errors) || ["Something went wrong. Please try again."];
