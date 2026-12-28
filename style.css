@@ -106,6 +106,17 @@ blockquote { margin: 0 0 12px; padding: 8px 16px; border-left: 4px solid var(--s
 .table-wrap { overflow-x: auto; margin: 0 0 16px; }
 .table-wrap table { border-collapse: collapse; width: 100%; min-width: 34rem; }
 .table-wrap th, .table-wrap td { text-align: left; vertical-align: top; padding: 8px 12px 8px 0; border-bottom: 1px solid var(--line); }
+/* Article tables (hq#2830): a table on a wide screen, one card per row on a phone. */
+.stack { border-collapse: collapse; width: 100%; margin: 0 0 20px; font-size: 0.98rem; }
+.stack th, .stack td { text-align: left; vertical-align: top; padding: 8px 12px 8px 0; border-bottom: 1px solid var(--line); overflow-wrap: break-word; }
+@media (max-width: 40rem) {
+  .stack, .stack tbody, .stack tr, .stack tbody th, .stack td { display: block; }
+  .stack thead { position: absolute; left: -9999px; }
+  .stack tr { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; margin-bottom: 10px; }
+  .stack tbody th, .stack td { border: 0; padding: 2px 0; }
+  .stack td::before { content: attr(data-label) " "; color: var(--muted); }
+  .stack td:empty { display: none; }
+}
 .checks { list-style: none; padding: 0; }
 .checks li { position: relative; padding-left: 30px; margin-bottom: 10px; }
 .checks li::before { content: ""; position: absolute; left: 0; top: 5px; width: 15px; height: 15px; border: 1.5px solid var(--muted); border-radius: 3px; }
