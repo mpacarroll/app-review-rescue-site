@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Google Play precise location: what is due January 27, 2027 | App Review Rescue</title>
+  <meta name="description" content="If your Android app asks for precise location, declare why in Play Console, or remove the permission, by January 27, 2027. You can ask for 60 more days.">
+  <link rel="canonical" href="https://mpacarroll.github.io/app-review-rescue-site/guides/play-precise-location/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Google Play precise location: what is due January 27, 2027">
+  <meta property="og:description" content="If your Android app asks for precise location, declare why in Play Console, or remove the permission, by January 27, 2027. You can ask for 60 more days.">
+  <meta property="og:url" content="https://mpacarroll.github.io/app-review-rescue-site/guides/play-precise-location/">
+  <link rel="icon" href="/app-review-rescue-site/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/app-review-rescue-site/style.css">
+  <script src="/app-review-rescue-site/config.js" defer></script>
+  <script src="/app-review-rescue-site/checkout.js" defer></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Google Play precise location: what is due January 27, 2027","description":"If your Android app asks for precise location, declare why in Play Console, or remove the permission, by January 27, 2027. You can ask for 60 more days.","datePublished":"2026-12-28","dateModified":"2026-12-28","inLanguage":"en-US","mainEntityOfPage":"https://mpacarroll.github.io/app-review-rescue-site/guides/play-precise-location/","author":{"@type":"Organization","name":"MC AI Studio LLC"},"publisher":{"@type":"Organization","name":"MC AI Studio LLC"}}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/app-review-rescue-site/">App Review Rescue</a>
+      <nav aria-label="Main">
+        <a href="/app-review-rescue-site/#how">How it works</a>
+        <a href="/app-review-rescue-site/sample/">Sample report</a>
+        <a href="/app-review-rescue-site/#price">Price</a>
+        <a href="/app-review-rescue-site/guides/" aria-current="page">Guides</a>
+        <a href="/app-review-rescue-site/library/">Library</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap prose">
+    <p class="small"><a href="/app-review-rescue-site/guides/">Guides</a> / Google Play</p>
+    <h1>Google Play precise location: what is due January 27, 2027</h1>
+    <p class="lede">If your Android app asks for precise location, declare why in Play Console, or remove the permission, by January 27, 2027. You can ask for 60 more days.</p>
+
+    <h2 id="rule">What the policy says</h2>
+    <p>Google's timeline for precise location says:</p>
+    <blockquote cite="https://support.google.com/googleplay/android-developer/answer/17033915"><p>January 27, 2027: Policy compliance is mandatory for all apps. 60 day self extensions will be available in Play Console. After this date, all apps in scope are subject to enforcement if not compliant.</p></blockquote>
+    <p class="small">Quoted from <a href="https://support.google.com/googleplay/android-developer/answer/17033915">Play Console Help, Minimum Scope: Foreground Location Access and the Location Button</a>. The text is as it stood on 2026-12-28. Google changes its policies from time to time, so read the current text before you act.</p>
+
+    <h2 id="cause">Who it applies to</h2>
+    <p><strong>The declaration is for every app that asks for precise location.</strong> In the app's manifest that is the permission named <code>ACCESS_FINE_LOCATION</code>. Google's page says all apps requesting it must complete the declaration, and it gives no exception for older apps or older Android versions.</p>
+    <p><strong>A second rule is for apps that target Android 17 (API level 37) or higher.</strong> If such an app needs precise location only for a one-time action, it must use <a href="https://developer.android.com/guide/topics/permissions/private-alternatives/location-button">Android's location button</a>. Google expects to start enforcing this part in late January 2027 and says the timing may still firm up. It says new and existing apps are both covered.</p>
+    <p>Location your app reads while it is not on screen is a separate matter, with <a href="https://support.google.com/googleplay/android-developer/answer/9799150">its own declaration</a>.</p>
+
+    <h2 id="says">What you have to declare</h2>
+    <p>Google lists two questions in the declaration. The third line here is the test behind them.</p>
+    <ul>
+      <li><strong>Which features people use need precise location?</strong> You choose from a list that includes searching nearby, live tracking, navigation, tagging a photo or post, and actions tied to an area. If nothing fits, choose Other.</li>
+      <li><strong>Why is approximate location, or the location button, not enough?</strong> Google wants to know why the feature needs ongoing precise location.</li>
+      <li><strong>The test:</strong> precise location must be essential to the app's main purpose, or to a major feature your store listing promotes. It cannot be only for advertising or analytics, and location data may never be sold.</li>
+    </ul>
+
+    <h2 id="after">What happens after the deadline</h2>
+    <p>Google's page says apps that do not comply are "subject to enforcement". It does not say which step comes first. It does say that updates to apps targeting Android 17 or higher may be rejected if they do not meet the rules. Google's general page on permission declarations also says that while a required one is missing, <a href="https://support.google.com/googleplay/android-developer/answer/9214102">you cannot publish any changes</a>, including changes to your store listing.</p>
+    <p>If you have already had a notice, see <a href="/app-review-rescue-site/guides/play-policy-violation-notice/">what each Google Play notice does to your app</a>.</p>
+
+    <h2 id="extension">How to get the 60 day extension</h2>
+    <ol class="steps">
+      <li>In Play Console, open Monitor and improve, then Policy and programs, then App content.</li>
+      <li>Find the location declaration and click Request additional time.</li>
+      <li>Choose the reasons that fit, then click Request.</li>
+      <li>Read the new deadline in the Timeline section of the declaration. The status should say "Extension granted."</li>
+    </ol>
+    <p>Sixty days from January 27 is March 28, 2027 by our count. Go by the date Play Console shows you. Google's page does not say whether you can still ask after January 27, so ask before it. These steps are from <a href="https://support.google.com/googleplay/android-developer/answer/15644220">Google's page on asking for more time</a>. If the declaration is not on your list, that page says you are either not in scope or have already completed it. Look under the Actioned tab.</p>
+
+    <h2 id="coarse">When approximate location is enough</h2>
+    <p>Approximate location, <code>ACCESS_COARSE_LOCATION</code>, is <a href="https://developer.android.com/develop/sensors-and-location/location/permissions">accurate to within about 3 square kilometers</a>, or 1.2 square miles. Precise location is usually within about 50 meters. The examples below come from Google's page.</p>
+    <ul>
+      <li><strong>Approximate is enough for</strong> local news, events in a city, regional weather, items for sale within a few miles, and the three closest branches of a store.</li>
+      <li><strong>The location button fits</strong> one-time actions: a single nearby search, sharing where you are once, tagging a photo, or filling in an address.</li>
+      <li><strong>Precise location fits</strong> a feature that tracks all the time it is open, such as turn-by-turn directions or fitness tracking.</li>
+    </ul>
+    <p>If the button is the only way your app gets precise location, Google asks you to add the <code>onlyForLocationButton</code> flag to the permission. Its page does not say that this excuses you from the declaration, so look at App content either way.</p>
+
+    <h2 id="library-permission">If a library added the permission</h2>
+    <p>You may never have asked for precise location. A library can bring the permission with it, and it ends up in the build you upload. Google tells developers to <a href="https://support.google.com/googleplay/android-developer/answer/9799150">confirm that the libraries they use follow its location rules</a>.</p>
+    <ol class="steps">
+      <li>Open your app's manifest in Android Studio and look at the Merged Manifest view. It shows the final permissions.</li>
+      <li>Find out which library asks for it, and what it does with location. Its documentation, an update or a setting may solve it.</li>
+      <li>If your app does not need it, take it out of the final build with the line below. <a href="https://developer.android.com/build/manage-manifests">Android's page on merging manifests</a> describes it for exactly this case. The <code>manifest</code> tag at the top of the file must also declare the <code>tools</code> namespace.</li>
+      <li>Test the feature that uses the library. It may have relied on the permission.</li>
+    </ol>
+    <pre>&lt;uses-permission
+    android:name="android.permission.ACCESS_FINE_LOCATION"
+    tools:node="remove" /&gt;</pre>
+
+    <h2 id="checklist">Checklist before January 27</h2>
+    <ol class="steps">
+      <li>Open your newest bundle in Play Console and look for ACCESS_FINE_LOCATION in its permissions. Do the same for test tracks.</li>
+      <li>If it is there and you do not need it, remove it. If a library added it, use the steps above.</li>
+      <li>If you need location but not an exact spot, switch to approximate.</li>
+      <li>If you need the exact spot once, use the location button. If you target Android 17 or higher, you must.</li>
+      <li>If you need it all the time the feature is open, name that feature in your store listing.</li>
+      <li>Complete the declaration on the App content page. Google's page says it becomes available in December 2026.</li>
+      <li>If you cannot finish in time, request the extension before January 27.</li>
+      <li>If you removed the permission, release that build to every track you use, and stop old test releases that still ask for it.</li>
+    </ol>
+
+    <h2 id="reply">What to write in the declaration</h2>
+    <p>Fill in the parts in brackets and delete what does not apply.</p>
+    <pre>Feature that needs precise location: [feature], under [use case from Google's list].
+What it does for the person using it: [one sentence]. Our store listing describes it under [heading].
+
+Why approximate location is not enough: [what goes wrong when the position is only roughly right].
+Why the location button is not enough: [feature] needs the position [how often] for as long as [the ride / the run / the job] lasts, not once.
+
+When we ask: after the person taps [button], on [screen].
+We do not use location only for advertising or analytics, and we do not sell it.</pre>
+    <p>Send only what is true of your app. Google's location page does not mention a video, but its general declaration form asks for one, so have a short one ready. Our guide to <a href="/app-review-rescue-site/guides/play-permissions-declaration/">a rejected permissions declaration</a> says what the form and the video must show.</p>
+
+    <h2 id="library">Read the rule in plain words</h2>
+    <ul>
+      <li><a href="/app-review-rescue-site/library/play-permissions/">Google Play: Permissions and sensitive APIs</a></li>
+    </ul>
+    <h2 id="related">Related guides</h2>
+    <ul>
+      <li><a href="/app-review-rescue-site/guides/play-policy-violation-notice/">Google Play policy violation notice: what it means, what to do</a></li>
+      <li><a href="/app-review-rescue-site/guides/play-permissions-declaration/">Google Play permissions declaration rejected: how to fix it</a></li>
+    </ul>
+    <p>Working through it yourself? Use the free <a href="/app-review-rescue-site/checklist/">rejection notice checklist</a>. It prints on two pages.</p>
+
+    <h2 id="help">Get a written plan for your notice</h2>
+    <div class="price-card" data-checkout>
+      <p class="price"><span class="amount">$399</span> <span class="unit">per rejection notice</span></p>
+      <p>Send one notice. Within 2 business days you get a written PDF: what the guideline or policy asks, the most likely cause in your build or listing, the fixes in order, and a reply to paste. If the same build is rejected again within 30 days, one follow-up is free.</p>
+      <p class="cta-row"><span data-checkout-on><a class="button" data-buy href="https://buy.stripe.com/00w5kD2FV0pt0dFcCm18c00">Buy a report, $399</a></span> <a class="button button-quiet" href="/app-review-rescue-site/sample/">Read a sample report</a></p>
+      <p class="small">By paying, you accept the <a href="/app-review-rescue-site/terms/">terms and refund policy</a>.</p>
+      <p class="small">We are not Apple or Google, and no one outside them can promise approval. <a href="/app-review-rescue-site/terms/#refunds">Refund rules</a>.</p>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>App Review Rescue is a service of MC AI Studio LLC, 442 Lorimer St PMB 283, Brooklyn, NY 11206.</p>
+      <p>Not affiliated with or endorsed by Apple Inc. or Google LLC. App Store is a service mark of Apple Inc. Google Play is a trademark of Google LLC.</p>
+      <p><a href="/app-review-rescue-site/terms/">Terms and refunds</a> &middot; <a href="/app-review-rescue-site/privacy/">Privacy</a></p>
+      <p>&copy; 2026 MC AI Studio LLC</p>
+    </div>
+  </footer>
+</body>
+</html>
