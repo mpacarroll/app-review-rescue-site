@@ -5,23 +5,55 @@
   "use strict";
 
   function clean(text) {
-    return String(text || "").replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"').replace(/[\u2010-\u2015]/g, "-").replace(/\u00a0/g, " ");
+    return String(text || "").replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"').replace(/[\u2010-\u2015]/g, "-").replace(/\u00a0/g, " ").replace(/\*\*|__/g, "");
   }
 
-  // Codes the notice cites: "Guideline 4.3(a)", "Guidelines 2.1 and 3.1.1", "rule 5.1.1(v)".
+  // A code: 4.3, 5.1.1(v), and the short forms people type, 4.3a and 5.1.1v.
+  var SUB = "(?:[a-z]|i{2,3}|iv|vi{1,3}|ix)", CODE = "[1-5]\\.\\d{1,2}(?:\\.\\d{1,2})?(?:(?:\\s?\\(" + SUB + "\\)){1,2}|(?:[a-h]|i{1,3}|iv|vi{0,3}|ix)(?![a-z0-9]))?";
+  // "Guideline" in English, with the usual slip, and in the languages with a known word for it.
+  var WORD = "(?:guide?lines?|directri(?:z|ces)|richtlinien?|r[e\u00e8]gles?|diretriz(?:es)?|linea guida|\u30ac\u30a4\u30c9\u30e9\u30a4\u30f3)";
+  var NAMED = "(?:^|[^a-z\u00c0-\u024f])" + WORD + "[\\s:#]*(?:(?:no\\.?|number)\\s*)?";
+  var JOIN = "(?:\\s*(?:,|;|&|\\/|as well as|and|or))+\\s*";
+  // Apple's older notices: "4. 3 Design: Spam" and "2.3.10 Performance: Accurate Metadata".
+  var OLD = "^[ \\t*\\u2022-]*([1-5]\\.\\s?\\d{1,2}(?:\\.\\d{1,2})?)\\s+(?:safety|performance|business|design|legal)\\s*[:-]";
+
+  // Codes the notice cites: "Guideline 4.3(a)", "Guidelines 2.1, 3.1.1, and 5.1.2", "rule 5.1.1(v)".
   // A number alone counts only at the start of a line and before a dash or the line's end,
-  // so "iOS 18.2" and "version 2.1.0" are never read as rules.
+  // so "iOS 18.2" and "version 2.1.0" are never read as rules. "Section 4.8" counts only
+  // when it is a section of the guidelines, because agreements have sections too.
   function cited(text) {
-    var out = [], code = "[1-5]\\.\\d{1,2}(?:\\.\\d{1,2})?(?:\\s?\\([a-z]{1,4}\\)){0,2}";
+    var out = [], m;
     function add(c) {
-      var m = /^([\d.]+)\s?(?:\(([a-z]+)\))?/i.exec(c);
+      var m = /^([\d.]+)\(?([a-z]+)?/i.exec(c.replace(/\s/g, ""));
       var x = m[1] + (m[2] ? "(" + m[2].toLowerCase() + ")" : "");
       if (out.indexOf(x) < 0) out.push(x);
+      return m;
     }
-    var list = new RegExp("\\b(?:guidelines?|rules?|sections?)\\s*:?\\s+(" + code + "(?:\\s*(?:,|and|&|or)+\\s*(?:guideline\\s+)?" + code + ")*)(?![\\d.]*\\d)", "gi"), m;
-    while ((m = list.exec(text))) (m[1].match(new RegExp(code, "gi")) || []).forEach(add);
-    var alone = new RegExp("^[\\s*\\u2022-]*(" + code + ")(?=\\s*(?:-|:|$))", "gim");
-    while ((m = alone.exec(text))) add(m[1]);
+    // "2.1, 3.1.1, and 5.1.2", and "4.3(a) and (b)", where the second half has no number.
+    var item = "(" + CODE + "(?:" + JOIN + "(?:" + WORD + "\\s+)?(?:" + CODE + "|\\(" + SUB + "\\)))*)(?![\\d.]*\\d)";
+    function addList(list) {
+      var last = null;
+      (list.match(new RegExp(CODE + "|\\(" + SUB + "\\)", "gi")) || []).forEach(function (c) {
+        if (c.charAt(0) !== "(") last = add(c);
+        else if (last && last[2]) add(last[1] + c);
+      });
+    }
+    var list = new RegExp(NAMED + item, "gim");
+    while ((m = list.exec(text))) addList(m[1]);
+    var other = new RegExp("\\b(rules?|sections?)\\s*:?\\s+" + item + "([^.\\n]{0,60})", "gi");
+    while ((m = other.exec(text))) {
+      var ours = /^\s*(?:of|in) (?:the |apple's )?(?:app (?:store|review) )*(?:review )?guidelines/i.test(m[3]);
+      if (ours || (/^rule/i.test(m[1]) && !/^\s*(?:of|in|under) (?!app)/i.test(m[3]))) addList(m[2]);
+    }
+    var rejected = new RegExp("\\breject\\w*\\b[^.\\n]{0,20}\\b(?:for|under) (" + CODE + ")(?![\\d.]*\\d)", "gi");
+    // With no word for "guideline", only a number with its letter is clear enough: "rejected for 4.3a".
+    while ((m = rejected.exec(text))) if (/[a-z]/i.test(m[1])) add(m[1]);
+    [new RegExp("^[ \\t*\\u2022-]*(" + CODE + ")(?=\\s*(?:-|:|$))", "gim"), new RegExp(OLD, "gim")].forEach(function (alone) {
+      while ((m = alone.exec(text))) add(m[1]);
+    });
+    // A link to one rule on Apple's page, when nothing else names a rule.
+    m = !out.length && new RegExp("review\\/guidelines\\/?#(" + CODE + ")(?![\\d.]*\\d)", "i").exec(text);
+    if (m) add(m[1]);
     return out;
   }
 
@@ -48,21 +80,31 @@
   }
 
   function store(text) {
-    var apple = /guidelines?\s+\d|app store connect|app review|testflight|resolution center|\bapple\b/.test(text);
+    var words = text.replace(/google play app review/g, "google play");
+    var apple = /app store connect|app review|testflight|resolution center|\bapple\b|\b(?:ios|ipados) \d/.test(words) || new RegExp(NAMED + "\\d", "m").test(text) || new RegExp(OLD, "m").test(text);
     var play = /google play|play console|\bapk\b|version code|package name|data safety/.test(text);
     return apple === play ? "" : apple ? "app-store" : "google-play";
   }
 
   function causesFor(rule, text) {
+    // A rule number is not a cause: 5.1.1(ii) is about more than one thing. Nor is the rule's
+    // own title: every 2.3 notice says "Accurate Metadata".
+    text = text.replace(/([-:]\s*)(?:accurate metadata|in-app purchase|intellectual property)(?=\s|$)/g, "$1");
     return rule.causes
-      .map(function (c, i) { return { text: c.text, i: i, hits: c.signals.filter(function (s) { return hasWord(text, s); }).length }; })
+      .map(function (c, i) { return { text: c.text, i: i, hits: c.signals.filter(function (s) { return !/^\d+\.\d/.test(s) && hasWord(text, s); }).length }; })
       .filter(function (c) { return c.hits > 0; })
       .sort(function (a, b) { return b.hits - a.hits || a.i - b.i; })
       .slice(0, 2)
       .map(function (c) { return c.text; });
   }
 
-  /** { how: "empty" | "short" | "cited" | "wording" | "none", store, findings, unlisted, account } */
+  // "Your app is now live" is good news, even when it names the Data safety section.
+  function goodNews(text) {
+    return /\b(?:has been|is|was) approved\b|\b(?:is|are) now (?:live|available)\b/.test(text) &&
+      !/reject|not (?:been )?(?:approved|compl|meet|follow)|n't|violat|issue|unable|remov|suspend|terminat|however|\bbut\b|\bmust\b/.test(text);
+  }
+
+  /** { how: "empty" | "short" | "cited" | "wording" | "approved" | "none", store, findings, unlisted, account } */
   function decode(notice, rules) {
     var text = clean(notice).trim(), low = text.toLowerCase();
     var out = { how: "empty", store: store(low), findings: [], unlisted: [], account: false };
@@ -80,9 +122,11 @@
       if (r) add(r, c); else out.unlisted.push(c);
     });
     if (codes.length) { out.how = "cited"; out.store = "app-store"; return out; }
+    if (goodNews(low)) { out.how = "approved"; return out; }
+    // A phrase is [words, points, unless]: it does not count when the "unless" words are there too.
     var scored = rules
       .filter(function (r) { return !out.store || r.store === out.store; })
-      .map(function (r, i) { return { rule: r, i: i, score: r.phrases.reduce(function (n, p) { return n + (hasWord(low, p[0]) ? p[1] : 0); }, 0) }; })
+      .map(function (r, i) { return { rule: r, i: i, score: r.phrases.reduce(function (n, p) { return n + (hasWord(low, p[0]) && !(p[2] && hasWord(low, p[2])) ? p[1] : 0); }, 0) }; })
       .filter(function (s) { return s.score >= 3; })
       .sort(function (a, b) { return b.score - a.score || a.i - b.i; })
       .slice(0, 3);
@@ -105,6 +149,7 @@
     var n = res.findings.length, title =
       res.how === "empty" ? "Paste your notice first" :
       res.how === "short" ? "That is not enough to go on" :
+      res.how === "approved" ? "This does not read like a rejection" :
       res.how === "none" ? "No rule we know matches this notice" :
       !n ? "Your notice names a rule we have no page for" :
       n === 1 ? (res.how === "cited" ? "Your notice names one rule" : "The wording points to one rule") :
@@ -113,10 +158,11 @@
     if (res.account) para("This notice seems to be about your developer account, not only one app. The free pages below can still help you read it, but our paid report does not cover account suspensions or terminations.", "notice");
     if (res.how === "empty") para("Copy the whole message from App Store Connect or the Play Console email into the box.");
     if (res.how === "short") para("Paste the whole message, with the line that names the guideline or the policy.");
+    if (res.how === "approved") para("It seems to say your app is approved or live. If you also have a rejection notice, paste that one.");
     if (res.how === "wording") para("We found no guideline number, so this is a guess from the words used. Look for the line in the notice that names the rule, and trust that over this page.");
     res.findings.forEach(function (f) {
       var s = el("div", "", "decoded"); s.appendChild(el("h3", f.rule.name));
-      if (f.cited && f.cited !== f.rule.code) s.appendChild(el("p", f.cited === "4.3" ? "Your notice says 4.3 and not which half. Read both." : "Your notice says " + f.cited + ". This is the closest rule we have a page for.", "small"));
+      if (f.cited && f.cited !== f.rule.code) s.appendChild(el("p", f.cited === "4.3" ? "Your notice says 4.3 and not which half. Read both." : f.rule.guides.some(function (g) { return g.section === f.cited; }) ? "Your notice says " + f.cited + ". The first guide below is about exactly that." : "Your notice says " + f.cited + ". This is the closest rule we have a page for.", "small"));
       s.appendChild(el("p", f.rule.asks));
       if (f.causes.length) {
         s.appendChild(el("p", "Words in your notice point to:", "label"));

@@ -6,15 +6,29 @@
   <title>Google Play precise location: what is due January 27, 2027 | App Review Rescue</title>
   <meta name="description" content="If your Android app asks for precise location, declare why in Play Console, or remove the permission, by January 27, 2027. You can ask for 60 more days.">
   <link rel="canonical" href="https://mpacarroll.github.io/app-review-rescue-site/guides/play-precise-location/">
+  <meta property="og:site_name" content="App Review Rescue">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Google Play precise location: what is due January 27, 2027">
   <meta property="og:description" content="If your Android app asks for precise location, declare why in Play Console, or remove the permission, by January 27, 2027. You can ask for 60 more days.">
   <meta property="og:url" content="https://mpacarroll.github.io/app-review-rescue-site/guides/play-precise-location/">
+  <meta property="og:image" content="https://mpacarroll.github.io/app-review-rescue-site/share/guides-play-precise-location.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="App Review Rescue. Google Play guide: Precise location: what is due January 27, 2027">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Google Play precise location: what is due January 27, 2027">
+  <meta name="twitter:description" content="If your Android app asks for precise location, declare why in Play Console, or remove the permission, by January 27, 2027. You can ask for 60 more days.">
+  <meta name="twitter:image" content="https://mpacarroll.github.io/app-review-rescue-site/share/guides-play-precise-location.png">
+  <meta name="twitter:image:alt" content="App Review Rescue. Google Play guide: Precise location: what is due January 27, 2027">
+  <link rel="icon" href="/app-review-rescue-site/favicon-48.png" type="image/png" sizes="48x48">
   <link rel="icon" href="/app-review-rescue-site/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/app-review-rescue-site/apple-touch-icon.png">
   <link rel="stylesheet" href="/app-review-rescue-site/style.css">
   <script src="/app-review-rescue-site/config.js" defer></script>
   <script src="/app-review-rescue-site/checkout.js" defer></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Google Play precise location: what is due January 27, 2027","description":"If your Android app asks for precise location, declare why in Play Console, or remove the permission, by January 27, 2027. You can ask for 60 more days.","datePublished":"2026-12-28","dateModified":"2026-12-28","inLanguage":"en-US","mainEntityOfPage":"https://mpacarroll.github.io/app-review-rescue-site/guides/play-precise-location/","author":{"@type":"Organization","name":"MC AI Studio LLC"},"publisher":{"@type":"Organization","name":"MC AI Studio LLC"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Guides","item":"https://mpacarroll.github.io/app-review-rescue-site/guides/"},{"@type":"ListItem","position":2,"name":"Google Play precise location: what is due January 27, 2027","item":"https://mpacarroll.github.io/app-review-rescue-site/guides/play-precise-location/"}]}</script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -25,8 +39,9 @@
         <a href="/app-review-rescue-site/#how">How it works</a>
         <a href="/app-review-rescue-site/sample/">Sample report</a>
         <a href="/app-review-rescue-site/#price">Price</a>
+        <a href="/app-review-rescue-site/questions/">Questions</a>
         <a href="/app-review-rescue-site/guides/" aria-current="page">Guides</a>
-        <a href="/app-review-rescue-site/library/">Library</a>
+        <a href="/app-review-rescue-site/tools/">Free tools</a>
       </nav>
     </div>
   </header>
@@ -41,7 +56,7 @@
     <p class="small">Quoted from <a href="https://support.google.com/googleplay/android-developer/answer/17033915">Play Console Help, Minimum Scope: Foreground Location Access and the Location Button</a>. The text is as it stood on 2026-12-28. Google changes its policies from time to time, so read the current text before you act.</p>
 
     <h2 id="cause">Who it applies to</h2>
-    <p><strong>The declaration is for every app that asks for precise location.</strong> In the app's manifest that is the permission named <code>ACCESS_FINE_LOCATION</code>. Google's page says all apps requesting it must complete the declaration, and it gives no exception for older apps or older Android versions. Not sure if your build asks for it? <a href="/app-review-rescue-site/tools/location-check/">Paste your manifest into our free check</a>.</p>
+    <p><strong>The declaration is for every app that asks for precise location.</strong> In the app's manifest that is the permission named <code>ACCESS_FINE_LOCATION</code>. Google's page says all apps requesting it must complete the declaration, and it gives no exception for older apps or older Android versions.</p>
     <p><strong>A second rule is for apps that target Android 17 (API level 37) or higher.</strong> If such an app needs precise location only for a one-time action, it must use <a href="https://developer.android.com/guide/topics/permissions/private-alternatives/location-button">Android's location button</a>. Google expects to start enforcing this part in late January 2027 and says the timing may still firm up. It says new and existing apps are both covered.</p>
     <p>Location your app reads while it is not on screen is a separate matter, with <a href="https://support.google.com/googleplay/android-developer/answer/9799150">its own declaration</a>.</p>
 
@@ -119,6 +134,7 @@ We do not use location only for advertising or analytics, and we do not sell it.
     <ul>
       <li><a href="/app-review-rescue-site/guides/play-policy-violation-notice/">Google Play policy violation notice: what it means, what to do</a></li>
       <li><a href="/app-review-rescue-site/guides/play-permissions-declaration/">Google Play permissions declaration rejected: how to fix it</a></li>
+      <li><a href="/app-review-rescue-site/tools/location-check/">Check your Android manifest</a></li>
     </ul>
     <p>Working through it yourself? Use the free <a href="/app-review-rescue-site/checklist/">rejection notice checklist</a>. It prints on two pages.</p>
 
@@ -128,14 +144,14 @@ We do not use location only for advertising or analytics, and we do not sell it.
       <p>Send one notice. Within 2 business days you get a written PDF: what the guideline or policy asks, the most likely cause in your build or listing, the fixes in order, and a reply to paste. If the same build is rejected again within 30 days, one follow-up is free.</p>
       <p class="cta-row"><span data-checkout-on><a class="button" data-buy href="https://buy.stripe.com/00w5kD2FV0pt0dFcCm18c00">Buy a report, $399</a></span> <a class="button button-quiet" href="/app-review-rescue-site/sample/">Read a sample report</a></p>
       <p class="small">By paying, you accept the <a href="/app-review-rescue-site/terms/">terms and refund policy</a>.</p>
-      <p class="small">We are not Apple or Google, and no one outside them can promise approval. <a href="/app-review-rescue-site/terms/#refunds">Refund rules</a>.</p>
+      <p class="small">We are not Apple or Google, and no one outside them can promise approval. <a href="/app-review-rescue-site/questions/">Refunds, timing and what you get</a>. <a href="/app-review-rescue-site/terms/#refunds">Refund rules</a>.</p>
     </div>
   </main>
   <footer class="site-footer">
     <div class="wrap">
       <p>App Review Rescue is a service of MC AI Studio LLC, 442 Lorimer St PMB 283, Brooklyn, NY 11206.</p>
       <p>Not affiliated with or endorsed by Apple Inc. or Google LLC. App Store is a service mark of Apple Inc. Google Play is a trademark of Google LLC.</p>
-      <p><a href="/app-review-rescue-site/terms/">Terms and refunds</a> &middot; <a href="/app-review-rescue-site/privacy/">Privacy</a></p>
+      <p><a href="/app-review-rescue-site/terms/">Terms and refunds</a> &middot; <a href="/app-review-rescue-site/privacy/">Privacy</a> &middot; <a href="/app-review-rescue-site/press/">Press</a></p>
       <p>&copy; 2026 MC AI Studio LLC</p>
     </div>
   </footer>

@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>App Store pre-submission check: free checklist | App Review Rescue</title>
+  <meta name="description" content="A free checklist to work through before you submit an app to the App Store: 38 checks, sorted by guideline, with a score and what to fix first.">
+  <link rel="canonical" href="https://mpacarroll.github.io/app-review-rescue-site/tools/pre-submission-check/">
+  <meta property="og:site_name" content="App Review Rescue">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="App Store pre-submission check: free checklist">
+  <meta property="og:description" content="A free checklist to work through before you submit an app to the App Store: 38 checks, sorted by guideline, with a score and what to fix first.">
+  <meta property="og:url" content="https://mpacarroll.github.io/app-review-rescue-site/tools/pre-submission-check/">
+  <meta property="og:image" content="https://mpacarroll.github.io/app-review-rescue-site/share/tools-pre-submission-check.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="App Review Rescue. Free tool: App Store pre-submission check: free checklist">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="App Store pre-submission check: free checklist">
+  <meta name="twitter:description" content="A free checklist to work through before you submit an app to the App Store: 38 checks, sorted by guideline, with a score and what to fix first.">
+  <meta name="twitter:image" content="https://mpacarroll.github.io/app-review-rescue-site/share/tools-pre-submission-check.png">
+  <meta name="twitter:image:alt" content="App Review Rescue. Free tool: App Store pre-submission check: free checklist">
+  <link rel="icon" href="/app-review-rescue-site/favicon-48.png" type="image/png" sizes="48x48">
+  <link rel="icon" href="/app-review-rescue-site/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/app-review-rescue-site/apple-touch-icon.png">
+  <link rel="stylesheet" href="/app-review-rescue-site/style.css">
+  <script src="/app-review-rescue-site/config.js" defer></script>
+  <script src="/app-review-rescue-site/checkout.js" defer></script>
+  <script src="/app-review-rescue-site/precheck-items.js" defer></script>
+  <script src="/app-review-rescue-site/precheck.js" defer></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Free tools","item":"https://mpacarroll.github.io/app-review-rescue-site/tools/"},{"@type":"ListItem","position":2,"name":"Pre-submission check","item":"https://mpacarroll.github.io/app-review-rescue-site/tools/pre-submission-check/"}]}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/app-review-rescue-site/">App Review Rescue</a>
+      <nav aria-label="Main">
+        <a href="/app-review-rescue-site/#how">How it works</a>
+        <a href="/app-review-rescue-site/sample/">Sample report</a>
+        <a href="/app-review-rescue-site/#price">Price</a>
+        <a href="/app-review-rescue-site/questions/">Questions</a>
+        <a href="/app-review-rescue-site/guides/">Guides</a>
+        <a href="/app-review-rescue-site/tools/" aria-current="page">Free tools</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap prose">
+    <p class="small"><a href="/app-review-rescue-site/tools/">Free tools</a> / Pre-submission check</p>
+    <h1>Before you submit: check your app first</h1>
+    <p class="lede">Tick what is already true of your app. You get a score and a short list of what to fix before Apple sees it.</p>
+    <p>It covers the App Store rules behind the common rejections. It is free, with no sign-up. <strong>Your ticks stay in this browser.</strong> Nothing is sent to us or to anyone else, and the Clear button deletes them.</p>
+    <noscript><p class="notice">You can tick the boxes without JavaScript, but there is no score and the ticks are not kept.</p></noscript>
+    <form id="precheck" autocomplete="off">
+      <fieldset class="has" data-needs-js hidden>
+        <legend>What does your app have?</legend>
+        <p class="hint" id="has-hint">Untick what it does not have, and those questions go away.</p>
+        <label class="choice"><input type="checkbox" data-has="account" aria-describedby="has-hint" checked> <span>Accounts or a sign-in</span></label>
+        <label class="choice" data-under="account"><input type="checkbox" data-has="social" aria-describedby="has-hint" checked> <span>Sign-in with Google, Facebook or a similar service</span></label>
+        <label class="choice"><input type="checkbox" data-has="iap" aria-describedby="has-hint" checked> <span>Anything digital for sale, subscriptions included</span></label>
+        <label class="choice" data-under="iap"><input type="checkbox" data-has="subs" aria-describedby="has-hint" checked> <span>A subscription that renews by itself</span></label>
+      </fieldset>
+      <fieldset class="check-group" data-group="works">
+        <legend><h2 id="works">The build works from start to finish</h2></legend>
+        <p class="small">Guideline 2.1. <a href="/app-review-rescue-site/guides/before-you-submit-app-store/#works">What each of these means</a></p>
+        <ul class="ticks">
+          <li><label><input type="checkbox" data-item="no-crash"> <span>The app runs without a crash on a real device that never had it installed.</span></label></li>
+          <li><label><input type="checkbox" data-item="no-placeholder"> <span>No screen has placeholder text, a "coming soon" note or a button that does nothing.</span></label></li>
+          <li><label><input type="checkbox" data-item="server-on"> <span>The server is on, uses the live address, and will stay on during the review.</span></label></li>
+          <li><label><input type="checkbox" data-item="links-work"> <span>Every link in the app opens a working page.</span></label></li>
+        </ul>
+      </fieldset>
+      <fieldset class="check-group" data-group="demo">
+        <legend><h2 id="demo">The reviewer can get in</h2></legend>
+        <p class="small">Guideline 2.1, demo account. <a href="/app-review-rescue-site/guides/before-you-submit-app-store/#demo">What each of these means</a></p>
+        <ul class="ticks">
+          <li data-needs="account"><label><input type="checkbox" data-item="demo-account"> <span>A demo account for the reviewer is in App Review Information, in App Store Connect.</span></label></li>
+          <li data-needs="account"><label><input type="checkbox" data-item="demo-no-code"> <span>That account needs no code sent to a phone, no invite and no approval.</span></label></li>
+          <li data-needs="account"><label><input type="checkbox" data-item="demo-full"> <span>It has sample data in it and can reach every feature you describe.</span></label></li>
+        </ul>
+      </fieldset>
+      <fieldset class="check-group" data-group="listing">
+        <legend><h2 id="listing">The listing matches the app</h2></legend>
+        <p class="small">Guideline 2.3. <a href="/app-review-rescue-site/guides/before-you-submit-app-store/#listing">What each of these means</a></p>
+        <ul class="ticks">
+          <li><label><input type="checkbox" data-item="review-notes"> <span>The Notes for Review name each new feature and say how to reach it.</span></label></li>
+          <li><label><input type="checkbox" data-item="nothing-hidden"> <span>Nothing in the build is hidden or waiting to be switched on after review.</span></label></li>
+          <li><label><input type="checkbox" data-item="honest-description"> <span>The description promises only what this build does today.</span></label></li>
+          <li><label><input type="checkbox" data-item="screenshots"> <span>On each device type, more than half of the screenshots show the app in use, from this version.</span></label></li>
+          <li><label><input type="checkbox" data-item="name-keywords"> <span>The name, subtitle and keywords have no prices, other apps' names or packed search terms.</span></label></li>
+          <li><label><input type="checkbox" data-item="no-other-stores"> <span>The app and the listing do not mention Android, Google Play or other phone platforms.</span></label></li>
+          <li><label><input type="checkbox" data-item="support-link"> <span>The support link opens a page with a way to contact you.</span></label></li>
+        </ul>
+      </fieldset>
+      <fieldset class="check-group" data-group="purchases">
+        <legend><h2 id="purchases">What you sell in the app</h2></legend>
+        <p class="small">Guideline 3.1.1. <a href="/app-review-rescue-site/guides/before-you-submit-app-store/#purchases">What each of these means</a></p>
+        <ul class="ticks">
+          <li data-needs="iap"><label><input type="checkbox" data-item="iap-digital"> <span>Everything digital that unlocks something in the app uses in-app purchase.</span></label></li>
+          <li data-needs="iap"><label><input type="checkbox" data-item="iap-ready"> <span>Every product is complete in App Store Connect, sent for review, and easy to find in the app.</span></label></li>
+          <li data-needs="iap"><label><input type="checkbox" data-item="iap-restore"> <span>People can restore what they bought.</span></label></li>
+          <li data-needs="iap"><label><input type="checkbox" data-item="iap-listing"> <span>The description and screenshots say which features cost extra.</span></label></li>
+        </ul>
+      </fieldset>
+      <fieldset class="check-group" data-group="subscriptions">
+        <legend><h2 id="subscriptions">The subscription screen</h2></legend>
+        <p class="small">Guideline 3.1.2. <a href="/app-review-rescue-site/guides/before-you-submit-app-store/#subscriptions">What each of these means</a></p>
+        <ul class="ticks">
+          <li data-needs="subs"><label><input type="checkbox" data-item="sub-price"> <span>The full amount billed is the largest price on the screen.</span></label></li>
+          <li data-needs="subs"><label><input type="checkbox" data-item="sub-details"> <span>The screen gives the plan's name, how long it lasts, and what people get.</span></label></li>
+          <li data-needs="subs"><label><input type="checkbox" data-item="sub-links"> <span>The app and the listing both link the terms of use and the privacy policy.</span></label></li>
+          <li data-needs="subs"><label><input type="checkbox" data-item="sub-value"> <span>The plan gives something of value for as long as people pay, and lasts at least seven days.</span></label></li>
+        </ul>
+      </fieldset>
+      <fieldset class="check-group" data-group="privacy">
+        <legend><h2 id="privacy">Privacy and permissions</h2></legend>
+        <p class="small">Guidelines 5.1.1 and 5.1.2. <a href="/app-review-rescue-site/guides/before-you-submit-app-store/#privacy">What each of these means</a></p>
+        <ul class="ticks">
+          <li><label><input type="checkbox" data-item="policy-linked"> <span>The privacy policy is linked in the app and in App Store Connect.</span></label></li>
+          <li><label><input type="checkbox" data-item="policy-says"> <span>The policy says what you collect, how, why, who else gets it, how long you keep it and how to have it deleted.</span></label></li>
+          <li><label><input type="checkbox" data-item="prompts"> <span>Every permission prompt says what the app does with the data.</span></label></li>
+          <li><label><input type="checkbox" data-item="privacy-answers"> <span>The privacy answers in App Store Connect match what the app and the kits inside it collect.</span></label></li>
+          <li><label><input type="checkbox" data-item="tracking"> <span>The app tracks nobody across other companies' apps and sites, or it asks first with Apple's prompt.</span></label></li>
+          <li><label><input type="checkbox" data-item="data-sharing"> <span>The app sends no personal data to another company, or it says so and asks first. AI services count.</span></label></li>
+        </ul>
+      </fieldset>
+      <fieldset class="check-group" data-group="accounts">
+        <legend><h2 id="accounts">Accounts and sign-in</h2></legend>
+        <p class="small">Guidelines 4.8 and 5.1.1(v). <a href="/app-review-rescue-site/guides/before-you-submit-app-store/#accounts">What each of these means</a></p>
+        <ul class="ticks">
+          <li data-needs="account"><label><input type="checkbox" data-item="delete-account"> <span>People can delete their account from inside the app.</span></label></li>
+          <li data-needs="account"><label><input type="checkbox" data-item="no-forced-login"> <span>People can use whatever does not need an account without signing in.</span></label></li>
+          <li data-needs="social"><label><input type="checkbox" data-item="private-login"> <span>Next to Google or Facebook sign-in there is an equal option that keeps people's details private.</span></label></li>
+        </ul>
+      </fieldset>
+      <fieldset class="check-group" data-group="enough">
+        <legend><h2 id="enough">Enough of an app</h2></legend>
+        <p class="small">Guidelines 4.2 and 4.0. <a href="/app-review-rescue-site/guides/before-you-submit-app-store/#enough">What each of these means</a></p>
+        <ul class="ticks">
+          <li><label><input type="checkbox" data-item="more-than-web"> <span>The app does more than your website does in a browser.</span></label></li>
+          <li><label><input type="checkbox" data-item="stands-alone"> <span>It works without asking people to install another app.</span></label></li>
+          <li><label><input type="checkbox" data-item="layouts-fit"> <span>Every screen fits the smallest iPhone you support and an iPad, with nothing cut off.</span></label></li>
+        </ul>
+      </fieldset>
+      <fieldset class="check-group" data-group="own-app">
+        <legend><h2 id="own-app">One app, and it is yours</h2></legend>
+        <p class="small">Guidelines 4.3 and 5.2.1. <a href="/app-review-rescue-site/guides/before-you-submit-app-store/#own-app">What each of these means</a></p>
+        <ul class="ticks">
+          <li><label><input type="checkbox" data-item="one-listing"> <span>This is not another listing of an app you already have, such as one per city or team.</span></label></li>
+          <li><label><input type="checkbox" data-item="what-is-different"> <span>You can say in one sentence what it does that similar apps do not, and it shows on the first screen.</span></label></li>
+          <li><label><input type="checkbox" data-item="template"> <span>It was not made with a template or an app builder, or the business behind the content is submitting it.</span></label></li>
+          <li><label><input type="checkbox" data-item="rights"> <span>You own, or have written permission for, every name, logo and picture in the app and listing.</span></label></li>
+        </ul>
+      </fieldset>
+      <p class="tally" data-needs-js hidden><span id="tally" role="status"></span> <a href="#result">See what is left</a></p>
+    </form>
+    <section class="result" id="result" aria-labelledby="result-title" data-needs-js hidden>
+      <p class="price"><span class="amount" id="score">0%</span> <span class="unit" id="score-of"></span></p>
+      <progress id="bar" max="1" value="0" aria-label="Boxes ticked"></progress>
+      <h2 id="result-title">Nothing ticked yet</h2>
+      <p id="result-text"></p>
+      <ol class="steps" id="left"></ol>
+      <p class="small" id="left-more" hidden></p>
+      <p class="notice" id="not-saved" hidden>This browser would not save your ticks, so they will be gone when you close the page.</p>
+      <p class="small">The score counts ticks. It is not a chance of approval.</p>
+      <p><button type="button" id="clear" class="button-quiet">Clear all ticks</button></p>
+      <div data-checkout>
+        <h3>Already holding a rejection notice?</h3>
+        <p>We read the notice and write the plan: the likely cause, the fixes in order, and a reply to send. $399, in 2 business days. The report is for a notice you already have, so if you have not submitted yet, you do not need it.</p>
+        <p class="cta-row"><span data-checkout-on><a class="button" data-buy href="https://buy.stripe.com/00w5kD2FV0pt0dFcCm18c00">Buy a report, $399</a></span> <a class="button button-quiet" href="/app-review-rescue-site/sample/">Read a sample report</a></p>
+        <p class="small">By paying, you accept the <a href="/app-review-rescue-site/terms/">terms and refund policy</a>.</p>
+      </div>
+    </section>
+    <h2 id="limits">What this can and cannot tell you</h2>
+    <ul class="facts">
+      <li>It only knows what you tick. It cannot see your app or your listing.</li>
+      <li>We compared each item with Apple's own pages on December 28, 2026. Apple changes its rules, so read the <a href="https://developer.apple.com/app-store/review/guidelines/">current guidelines</a> too.</li>
+      <li>It does not cover every rule. Apps for children, health, gambling and money have rules of their own.</li>
+      <li>It is for the App Store. For Google Play, start with the <a href="/app-review-rescue-site/guides/#google-play">Google Play guides</a>.</li>
+      <li>It keeps one list in this browser. Clear it before you check another app.</li>
+    </ul>
+    <p>Already rejected? <a href="/app-review-rescue-site/tools/rejection-decoder/">Paste the notice into the decoder</a> to see which rule it is about, or use the <a href="/app-review-rescue-site/checklist/">rejection notice checklist</a>.</p>
+
+    <h2 id="help">Get a written plan for your notice</h2>
+    <div class="price-card" data-checkout>
+      <p class="price"><span class="amount">$399</span> <span class="unit">per rejection notice</span></p>
+      <p>Send one notice. Within 2 business days you get a written PDF: what the guideline or policy asks, the most likely cause in your build or listing, the fixes in order, and a reply to paste. If the same build is rejected again within 30 days, one follow-up is free.</p>
+      <p class="cta-row"><span data-checkout-on><a class="button" data-buy href="https://buy.stripe.com/00w5kD2FV0pt0dFcCm18c00">Buy a report, $399</a></span> <a class="button button-quiet" href="/app-review-rescue-site/sample/">Read a sample report</a></p>
+      <p class="small">By paying, you accept the <a href="/app-review-rescue-site/terms/">terms and refund policy</a>.</p>
+      <p class="small">We are not Apple or Google, and no one outside them can promise approval. <a href="/app-review-rescue-site/questions/">Refunds, timing and what you get</a>. <a href="/app-review-rescue-site/terms/#refunds">Refund rules</a>.</p>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>App Review Rescue is a service of MC AI Studio LLC, 442 Lorimer St PMB 283, Brooklyn, NY 11206.</p>
+      <p>Not affiliated with or endorsed by Apple Inc. or Google LLC. App Store is a service mark of Apple Inc. Google Play is a trademark of Google LLC.</p>
+      <p><a href="/app-review-rescue-site/terms/">Terms and refunds</a> &middot; <a href="/app-review-rescue-site/privacy/">Privacy</a> &middot; <a href="/app-review-rescue-site/press/">Press</a></p>
+      <p>&copy; 2026 MC AI Studio LLC</p>
+    </div>
+  </footer>
+</body>
+</html>

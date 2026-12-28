@@ -8,6 +8,7 @@ Sold by MC AI Studio LLC. Independent, and not affiliated with Apple or Google. 
 
 - [What you get and the price](https://mpacarroll.github.io/app-review-rescue-site/): how it works, price, refunds and contact
 - [Sample report](https://mpacarroll.github.io/app-review-rescue-site/sample/): a full report for a made-up app
+- [Questions before you buy](https://mpacarroll.github.io/app-review-rescue-site/questions/): refunds, when the clock starts, what is delivered, who does the work and what is not covered
 - [Terms and refunds](https://mpacarroll.github.io/app-review-rescue-site/terms/): the full terms
 
 ## App Store guides
@@ -28,7 +29,7 @@ Sold by MC AI Studio LLC. Independent, and not affiliated with Apple or Google. 
 - [Guideline 2.3.3 rejection: screenshots that show the app](https://mpacarroll.github.io/app-review-rescue-site/guides/guideline-2-3-3-screenshots/): Rejected under App Store 2.3.3 for screenshots? What counts as the app in use, why iPad images get caught, and how to fix it without a new build.
 - [Guideline 2.3.7 rejection: app name, subtitle and keywords](https://mpacarroll.github.io/app-review-rescue-site/guides/guideline-2-3-7-keywords-app-name/): An App Store 2.3.7 rejection is about the words on your listing: extra keywords, prices or other apps' names. What to cut, where to put it, how to reply.
 - [Guideline 2.3.10 rejection: Android or Google Play mentioned](https://mpacarroll.github.io/app-review-rescue-site/guides/guideline-2-3-10-other-platforms/): App Store 2.3.10 is about names, icons or pictures of other mobile platforms in your app or listing. Where they hide, and how to clear the rejection.
-- [Guideline 2.5.1 rejection: non-public APIs and unused modes](https://mpacarroll.github.io/app-review-rescue-site/guides/guideline-2-5-1-public-apis/): An App Store 2.5.1 rejection for private APIs or a framework used the wrong way. How to find which library did it, what to remove, and what to reply.
+- [Guideline 2.5.1 rejection: non-public APIs and frameworks](https://mpacarroll.github.io/app-review-rescue-site/guides/guideline-2-5-1-public-apis/): An App Store 2.5.1 rejection for private APIs or a framework used the wrong way. How to find which library did it, what to remove, and what to reply.
 - [Guideline 4.3(b) rejection: too many apps like yours](https://mpacarroll.github.io/app-review-rescue-site/guides/guideline-4-3b-saturated-category/): App Store 4.3(b) says your app is too close to what is already there. How it differs from 4.3(a), what can change the answer, and when to stop resubmitting.
 - [Guideline 4.8 rejection: do you need Sign in with Apple?](https://mpacarroll.github.io/app-review-rescue-site/guides/guideline-4-8-login-services/): App Store 4.8 asks for a private sign-in option next to Google or Facebook login. What counts, the five exceptions, and how to add it and reply.
 - [Guideline 5.1.1(v) rejection: add account deletion to the app](https://mpacarroll.github.io/app-review-rescue-site/guides/guideline-5-1-1-v-account-deletion/): App Store 5.1.1(v) asks for account deletion inside the app. What Apple accepts, why an email to support is not enough, and what to write back.
@@ -48,6 +49,16 @@ Sold by MC AI Studio LLC. Independent, and not affiliated with Apple or Google. 
 - [Google Play account deletion: the two paths and the form](https://mpacarroll.github.io/app-review-rescue-site/guides/play-account-deletion/): Google Play wants account deletion in the app and at a web link. What counts, what does not, and how to answer the Data deletion questions.
 - [Google Play precise location: what is due January 27, 2027](https://mpacarroll.github.io/app-review-rescue-site/guides/play-precise-location/): If your Android app asks for precise location, declare why in Play Console, or remove the permission, by January 27, 2027. You can ask for 60 more days.
 
+## Worked examples
+
+- [All worked examples](https://mpacarroll.github.io/app-review-rescue-site/articles/): the index page
+- [Your demo account works for you. Here is why it fails for App Review](https://mpacarroll.github.io/app-review-rescue-site/articles/app-review-demo-accounts/): A worked example for an app with two roles, a texted code and a paywall: which accounts to make, what to put in the notes, and what to write back.
+- [Rewrite your paywall one line at a time: a 3.1.2 example](https://mpacarroll.github.io/app-review-rescue-site/articles/rewrite-your-paywall/): A made-up paywall before and after, sentence patterns for trials and yearly plans, and a short test for the price App Review will look for.
+- [Rejected twice: compare the two notices before you touch the code](https://mpacarroll.github.io/app-review-rescue-site/articles/compare-two-rejection-notices/): Two made-up notices, marked up line by line. How to tell a fix that failed from a fix nobody saw, and when an appeal is the wrong form.
+- [How many App Store listings should your product have?](https://mpacarroll.github.io/app-review-rescue-site/articles/how-many-app-store-listings/): Four made-up tour apps, one 4.3(a) notice, and a plan for combining them. Plus what to write if the app is your own work and stands alone.
+- [Put your app next to your website: a 4.2 audit you can do in an hour](https://mpacarroll.github.io/app-review-rescue-site/articles/website-app-audit/): A side-by-side audit for an app rejected as too close to its website, with a made-up climbing gym, a build-or-stop decision and a reply.
+- [Fill in your App Store privacy label from a list, not from memory](https://mpacarroll.github.io/app-review-rescue-site/articles/privacy-label-inventory/): Make a one-page data inventory, then answer Apple's privacy questions from it. With a made-up example for an app that uses four outside kits.
+
 ## Deciding what to do
 
 - [App Store rejection help: what a written fix plan includes](https://mpacarroll.github.io/app-review-rescue-site/help/what-a-fix-plan-includes/): What you should get when you pay someone to read an App Store or Google Play rejection, part by part, with a sample you can read first.
@@ -56,9 +67,27 @@ Sold by MC AI Studio LLC. Independent, and not affiliated with Apple or Google. 
 - [App Review Rescue or a freelance iOS developer?](https://mpacarroll.github.io/app-review-rescue-site/help/report-or-freelance-developer/): One explains the rejection, the other changes the code. Which you need first, what each can and cannot do, and questions to ask before you hire.
 - [Short answers](https://mpacarroll.github.io/app-review-rescue-site/answers/): 25 common questions
 - [Rejection notice checklist](https://mpacarroll.github.io/app-review-rescue-site/checklist/): free, with a PDF to print
+- [Before you submit to the App Store: what to check, and why](https://mpacarroll.github.io/app-review-rescue-site/guides/before-you-submit-app-store/): What App Review looks at first, in plain words: 38 things to check before you submit an app, sorted by guideline, with how to test each one.
+- [App rejected while building for a client](https://mpacarroll.github.io/app-review-rescue-site/for/agencies/): What to tell the client today, who should send the reply, and a written report you can forward.
+- [App made with AI or a template rejected](https://mpacarroll.github.io/app-review-rescue-site/for/ai-built-apps/): What 4.2, 4.3(a) and 2.1 mean, and what you can fix without code.
+- [App rejected close to launch](https://mpacarroll.github.io/app-review-rescue-site/for/launch-dates/): What to do today in order, how to ask Apple for an expedited review, and when a report is too slow to help.
+
+## Free tools
+
+- [All the free tools](https://mpacarroll.github.io/app-review-rescue-site/tools/): by what you need: a notice in hand, a submission, or a launch date
 - [Rejection decoder](https://mpacarroll.github.io/app-review-rescue-site/tools/rejection-decoder/): paste a notice and see which rule it is about. Free, and it runs in the browser
+- [Pre-submission check](https://mpacarroll.github.io/app-review-rescue-site/tools/pre-submission-check/): tick what is true of your app before you submit it to the App Store. Free, and the ticks stay in the browser
 - [Precise location check](https://mpacarroll.github.io/app-review-rescue-site/tools/location-check/): paste an Android manifest and see if Google Play's January 27, 2027 precise location declaration applies. Free, and it runs in the browser
+- [Launch date planner](https://mpacarroll.github.io/app-review-rescue-site/tools/launch-planner/): free, a dated plan for App Store or Google Play review with room for one rejection
+- [App Review notes builder](https://mpacarroll.github.io/app-review-rescue-site/tools/review-notes/): Answer short questions and get a note for App Store Connect, inside Apple's 4,000 byte limit, with a list of what is missing. Free, in the browser.
+- [Paywall check](https://mpacarroll.github.io/app-review-rescue-site/tools/paywall-check/): switch parts of a sample subscription screen on and off, read the Apple rule behind each, and write disclosure lines for a price and trial. Free, and it runs in the browser
+- [Screenshot size checker](https://mpacarroll.github.io/app-review-rescue-site/tools/screenshot-check/): see which App Store and Google Play sizes your screenshots fit. Free, and no image is uploaded
+- [Closed test planner](https://mpacarroll.github.io/app-review-rescue-site/tools/closed-test-planner/): free, the earliest day to apply for Google Play production access, with a 14-day plan
+- [Reply checker](https://mpacarroll.github.io/app-review-rescue-site/tools/reply-check/): paste a draft reply to App Review and see what to rethink or add. Free, and it runs in the browser
+- [Permission text check](https://mpacarroll.github.io/app-review-rescue-site/tools/permission-text/): paste an Info.plist and see which permission lines do not say what the access is for. Free, and it runs in the browser
 
 ## Optional
 
 - [Rejection library](https://mpacarroll.github.io/app-review-rescue-site/library/): 26 guidelines and policies in plain words
+- [Press and brand kit](https://mpacarroll.github.io/app-review-rescue-site/press/): logos, descriptions, offer facts and what may not be claimed
+- [Would App Review reject it?](https://mpacarroll.github.io/app-review-rescue-site/quiz/): a ten-app quiz with Apple's rule for each answer

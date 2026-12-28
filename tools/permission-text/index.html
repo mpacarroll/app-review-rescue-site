@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Permission text check: Info.plist purpose strings for App Store review</title>
+  <meta name="description" content="Paste an Info.plist or Expo infoPlist block and see which permission lines do not say what the access is for. Runs in your browser, with Apple's text beside each finding.">
+  <link rel="canonical" href="https://mpacarroll.github.io/app-review-rescue-site/tools/permission-text/">
+  <meta property="og:site_name" content="App Review Rescue">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Permission text check: Info.plist purpose strings for App Store review">
+  <meta property="og:description" content="Paste an Info.plist or Expo infoPlist block and see which permission lines do not say what the access is for. Runs in your browser, with Apple's text beside each finding.">
+  <meta property="og:url" content="https://mpacarroll.github.io/app-review-rescue-site/tools/permission-text/">
+  <meta property="og:image" content="https://mpacarroll.github.io/app-review-rescue-site/share/tools-permission-text.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="App Review Rescue. Free tool: Permission text check: Info.plist purpose strings for App Store review">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Permission text check: Info.plist purpose strings for App Store review">
+  <meta name="twitter:description" content="Paste an Info.plist or Expo infoPlist block and see which permission lines do not say what the access is for. Runs in your browser, with Apple's text beside each finding.">
+  <meta name="twitter:image" content="https://mpacarroll.github.io/app-review-rescue-site/share/tools-permission-text.png">
+  <meta name="twitter:image:alt" content="App Review Rescue. Free tool: Permission text check: Info.plist purpose strings for App Store review">
+  <link rel="icon" href="/app-review-rescue-site/favicon-48.png" type="image/png" sizes="48x48">
+  <link rel="icon" href="/app-review-rescue-site/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/app-review-rescue-site/apple-touch-icon.png">
+  <link rel="stylesheet" href="/app-review-rescue-site/style.css">
+  <link rel="stylesheet" href="/app-review-rescue-site/tools/permission-text/permission-text.css">
+  <script src="/app-review-rescue-site/config.js" defer></script>
+  <script src="/app-review-rescue-site/checkout.js" defer></script>
+  <script src="/app-review-rescue-site/tools/permission-text/keys.js" defer></script>
+  <script src="/app-review-rescue-site/tools/permission-text/permission-text.js" defer></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Free tools","item":"https://mpacarroll.github.io/app-review-rescue-site/tools/"},{"@type":"ListItem","position":2,"name":"Permission text check","item":"https://mpacarroll.github.io/app-review-rescue-site/tools/permission-text/"}]}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/app-review-rescue-site/">App Review Rescue</a>
+      <nav aria-label="Main">
+        <a href="/app-review-rescue-site/#how">How it works</a>
+        <a href="/app-review-rescue-site/sample/">Sample report</a>
+        <a href="/app-review-rescue-site/#price">Price</a>
+        <a href="/app-review-rescue-site/questions/">Questions</a>
+        <a href="/app-review-rescue-site/guides/">Guides</a>
+        <a href="/app-review-rescue-site/tools/" aria-current="page">Free tools</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap prose pt">
+    <p class="small"><a href="/app-review-rescue-site/tools/">Free tools</a> / Permission text check</p>
+    <h1>Do your permission prompts say why?</h1>
+    <p class="lede">Paste your Info.plist and see which permission lines do not tell people what the access is for.</p>
+    <p>Apple calls these lines purpose strings. Guideline 5.1.1(ii) asks that they "clearly and completely describe your use of the data."</p>
+    <p><strong>The text stays in your browser.</strong> This page does not send it anywhere or save it. It matches words against a list, uses no AI, and judges English only.</p>
+    <noscript><p class="notice">The check needs JavaScript. Apple's examples and the sources below work without it.</p></noscript>
+
+    <form id="pt-form" hidden autocomplete="off" novalidate>
+      <fieldset>
+        <legend>How do you want to add your lines?</legend>
+        <label class="choice"><input type="radio" name="pt-mode" value="paste" checked> <span>Paste a file</span></label>
+        <label class="choice"><input type="radio" name="pt-mode" value="lines"> <span>Type them one by one</span></label>
+      </fieldset>
+      <div id="pt-by-paste" class="field">
+        <label for="pt-paste">Your Info.plist or Expo infoPlist block</label>
+        <span class="hint" id="pt-hint">XML, app.json, or lines such as NSCameraUsageDescription: your text. Only keys ending in UsageDescription are read, plus the two keys that hold several messages.</span>
+        <textarea id="pt-paste" rows="10" aria-describedby="pt-hint pt-error" spellcheck="false" autocapitalize="off"></textarea>
+      </div>
+      <div id="pt-by-line" hidden>
+        <div id="pt-rows"></div>
+        <button type="button" id="pt-add" class="button-quiet">Add another line</button>
+      </div>
+      <p class="form-status error" id="pt-error" role="alert"></p>
+      <p class="cta-row"><button type="submit">Check the lines</button></p>
+      <p>No file at hand? Both of these are made up.</p>
+      <p class="cta-row"><button type="button" class="button-quiet" data-example="plist">Try a sample Info.plist</button> <button type="button" class="button-quiet" data-example="expo">Try a sample app.json</button></p>
+    </form>
+
+    <section id="pt-results" aria-labelledby="pt-results-title" hidden>
+      <h2 id="pt-results-title" tabindex="-1">Your lines</h2>
+      <p class="notice" id="pt-stale" role="status" hidden>You changed the text above. Check again to update these results.</p>
+      <p class="pt-summary" id="pt-summary"></p>
+      <p>We can only read the words. We cannot see whether your app really uses the data that way, or whether a permission is missing. A clean result does not mean Apple will approve the app.</p>
+      <p id="pt-notes"></p>
+      <ul class="pt-list" id="pt-list"></ul>
+      <div id="pt-unknown-box" hidden>
+        <h3>Keys we did not check</h3>
+        <p>We did not find these in the Apple pages we read. Check the spelling, capital letters included, against <a href="https://developer.apple.com/documentation/bundleresources/protected-resources">Apple's list</a>.</p>
+        <ul id="pt-unknown"></ul>
+      </div>
+    </section>
+
+    <h2 id="examples">Apple's own examples</h2>
+    <p>App Review Help calls these insufficient:</p>
+    <ul>
+      <li>"To use location."</li>
+      <li>"Your data will be used to provide a better experience."</li>
+    </ul>
+    <p>And it calls these clear and specific:</p>
+    <ul>
+      <li>"The app uses location data to determine the recommended route to your destination and provide turn-by-turn directions."</li>
+      <li>"The app uses tracking data to deliver personalized advertising for products that are most relevant to you."</li>
+    </ul>
+    <p class="small">From <a href="https://developer.apple.com/help/app-review/guideline-reference/5-1-1-purpose-strings">Write clear purpose strings</a>, read on December 28, 2026.</p>
+
+    <h2 id="limits">What this check leaves out</h2>
+    <ul>
+      <li><strong>Other languages.</strong> Apple says to provide the text in each language your app supports. We judge the wording in English only.</li>
+      <li><strong>Outside kits.</strong> A library in your app can need a permission line too. Apple holds you responsible for it.</li>
+      <li><strong>Build settings.</strong> Xcode can store these lines outside the Info.plist file. Check the Info.plist in the finished app.</li>
+      <li><strong>Expo plugins.</strong> We read the infoPlist block, not text set through a plugin.</li>
+      <li><strong>Our own judgment.</strong> "Look again" marks a doubt, not a rule you broke. We can be wrong both ways.</li>
+    </ul>
+    <p>Already rejected? The <a href="/app-review-rescue-site/guides/guideline-5-1-1-privacy/">5.1.1 guide</a> has a checklist and a reply to adapt. For tracking, read the <a href="/app-review-rescue-site/guides/guideline-5-1-2-data-use-tracking/">5.1.2 guide</a>.</p>
+
+    <h2 id="sources">What we read</h2>
+    <p>We read these on December 28, 2026. Apple changes them, so check the current text before you act.</p>
+    <ul>
+      <li><a href="https://developer.apple.com/app-store/review/guidelines/#5.1.1">App Store Review Guidelines, 5.1.1(ii) and 5.1.2(i)</a>. The page said it was last updated on October 16, 2026.</li>
+      <li><a href="https://developer.apple.com/help/app-review/guideline-reference/5-1-1-purpose-strings">App Review Help, Write clear purpose strings</a></li>
+      <li><a href="https://developer.apple.com/documentation/uikit/requesting-access-to-protected-resources">Requesting access to protected resources</a></li>
+      <li><a href="https://developer.apple.com/documentation/bundleresources/protected-resources">Protected resources</a>, for the list of keys and what each is for</li>
+      <li><a href="https://developer.apple.com/design/human-interface-guidelines/privacy">Human Interface Guidelines, Privacy</a></li>
+      <li><a href="https://developer.apple.com/app-store/user-privacy-and-data-use/">User privacy and data use</a>, for tracking</li>
+      <li>The default permission lines in Expo's camera, calendar, contacts, image picker and location packages, version 58, from the npm registry</li>
+    </ul>
+
+    <h2 id="help">Get a written plan for your notice</h2>
+    <div class="price-card" data-checkout>
+      <p class="price"><span class="amount">$399</span> <span class="unit">per rejection notice</span></p>
+      <p>Send one notice. Within 2 business days you get a written PDF: what the guideline or policy asks, the most likely cause in your build or listing, the fixes in order, and a reply to paste. If the same build is rejected again within 30 days, one follow-up is free.</p>
+      <p class="cta-row"><span data-checkout-on><a class="button" data-buy href="https://buy.stripe.com/00w5kD2FV0pt0dFcCm18c00">Buy a report, $399</a></span> <a class="button button-quiet" href="/app-review-rescue-site/sample/">Read a sample report</a></p>
+      <p class="small">By paying, you accept the <a href="/app-review-rescue-site/terms/">terms and refund policy</a>.</p>
+      <p class="small">We are not Apple or Google, and no one outside them can promise approval. <a href="/app-review-rescue-site/questions/">Refunds, timing and what you get</a>. <a href="/app-review-rescue-site/terms/#refunds">Refund rules</a>.</p>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>App Review Rescue is a service of MC AI Studio LLC, 442 Lorimer St PMB 283, Brooklyn, NY 11206.</p>
+      <p>Not affiliated with or endorsed by Apple Inc. or Google LLC. App Store is a service mark of Apple Inc. Google Play is a trademark of Google LLC.</p>
+      <p><a href="/app-review-rescue-site/terms/">Terms and refunds</a> &middot; <a href="/app-review-rescue-site/privacy/">Privacy</a> &middot; <a href="/app-review-rescue-site/press/">Press</a></p>
+      <p>&copy; 2026 MC AI Studio LLC</p>
+    </div>
+  </footer>
+</body>
+</html>
