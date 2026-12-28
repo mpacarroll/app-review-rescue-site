@@ -57,6 +57,7 @@ Sold by MC AI Studio LLC. Independent, and not affiliated with Apple or Google. 
 - [Short answers](https://mpacarroll.github.io/app-review-rescue-site/answers/): 25 common questions
 - [Rejection notice checklist](https://mpacarroll.github.io/app-review-rescue-site/checklist/): free, with a PDF to print
 - [Rejection decoder](https://mpacarroll.github.io/app-review-rescue-site/tools/rejection-decoder/): paste a notice and see which rule it is about. Free, and it runs in the browser
+- [Precise location check](https://mpacarroll.github.io/app-review-rescue-site/tools/location-check/): paste an Android manifest and see if Google Play's January 27, 2027 precise location declaration applies. Free, and it runs in the browser
 
 ## Optional
 

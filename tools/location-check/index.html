@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Google Play precise location declaration check | App Review Rescue</title>
+  <meta name="description" content="Paste your Android manifest and see if Google Play's January 27, 2027 precise location declaration applies. Free, and the text stays in your browser.">
+  <link rel="canonical" href="https://mpacarroll.github.io/app-review-rescue-site/tools/location-check/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Google Play precise location declaration check">
+  <meta property="og:description" content="Paste your Android manifest and see if Google Play's January 27, 2027 precise location declaration applies. Free, and the text stays in your browser.">
+  <meta property="og:url" content="https://mpacarroll.github.io/app-review-rescue-site/tools/location-check/">
+  <link rel="icon" href="/app-review-rescue-site/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/app-review-rescue-site/style.css">
+  <script src="/app-review-rescue-site/config.js" defer></script>
+  <script src="/app-review-rescue-site/checkout.js" defer></script>
+  <script src="/app-review-rescue-site/location-check.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/app-review-rescue-site/">App Review Rescue</a>
+      <nav aria-label="Main">
+        <a href="/app-review-rescue-site/#how">How it works</a>
+        <a href="/app-review-rescue-site/sample/">Sample report</a>
+        <a href="/app-review-rescue-site/#price">Price</a>
+        <a href="/app-review-rescue-site/guides/" aria-current="page">Guides</a>
+        <a href="/app-review-rescue-site/library/">Library</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap prose">
+    <p class="small"><a href="/app-review-rescue-site/guides/">Guides</a> / Precise location check</p>
+    <h1>Does the January 27 location declaration apply to your app?</h1>
+    <p class="lede">Google Play wants a declaration from apps that ask for precise location, by January 27, 2027. Paste your merged manifest, or tick a few boxes, and see what applies and what to do next.</p>
+    <p><strong>What you paste stays in your browser.</strong> This page does not send it anywhere or save it. It reads the text with fixed rules and uses no AI. It is free, with no sign-up.</p>
+    <noscript><p class="notice">The check needs JavaScript. Without it, read <a href="#rules">the rules below</a> and <a href="/app-review-rescue-site/guides/play-precise-location/">our guide to the January 27 change</a>.</p></noscript>
+    <form id="location-check" hidden>
+      <div class="field">
+        <label for="manifest">Your merged AndroidManifest.xml</label>
+        <span class="hint" id="manifest-hint">In Android Studio, open the manifest and click the Merged Manifest tab. It includes what your libraries add. The manifest you wrote yourself does not.</span>
+        <textarea id="manifest" rows="9" aria-describedby="manifest-hint" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+      </div>
+      <fieldset>
+        <legend>No manifest at hand? Tick what your app asks for</legend>
+        <label class="choice"><input type="checkbox" name="asks" value="ACCESS_FINE_LOCATION"> <span>Precise location, <code>ACCESS_FINE_LOCATION</code></span></label>
+        <label class="choice"><input type="checkbox" name="asks" value="ACCESS_COARSE_LOCATION"> <span>Approximate location, <code>ACCESS_COARSE_LOCATION</code></span></label>
+        <label class="choice"><input type="checkbox" name="asks" value="ACCESS_BACKGROUND_LOCATION"> <span>Background location, <code>ACCESS_BACKGROUND_LOCATION</code></span></label>
+      </fieldset>
+      <div class="field">
+        <label for="target">Target API level</label>
+        <span class="hint" id="target-hint">Usually <code>targetSdk</code> in your Gradle file, and often not in the manifest.</span>
+        <select id="target" aria-describedby="target-hint" autocomplete="off">
+          <option value="">Not sure, or use the one in the manifest</option>
+          <option value="37">37 or higher (Android 17 and up)</option>
+          <option value="36">29 to 36</option>
+          <option value="28">28 or lower (Android 9 and older)</option>
+        </select>
+      </div>
+      <fieldset>
+        <legend>How does the app use location? Tick all that fit</legend>
+        <label class="choice"><input type="checkbox" name="use" value="once"> <span>Once, when the person does something, such as a search nearby or tagging a photo</span></label>
+        <label class="choice"><input type="checkbox" name="use" value="live"> <span>The whole time a feature is open, such as directions or a run</span></label>
+        <label class="choice"><input type="checkbox" name="use" value="away"> <span>While the app is closed or not on screen</span></label>
+        <label class="choice"><input type="checkbox" name="use" value="ads"> <span>For ads or analytics</span></label>
+        <label class="choice"><input type="checkbox" name="use" value="unsure"> <span>I do not know</span></label>
+      </fieldset>
+      <p class="cta-row"><button type="submit">Check my app</button> <button type="button" id="clear" class="button-quiet">Clear</button></p>
+    </form>
+    <p id="status" role="status" aria-live="polite"></p>
+    <div id="result" role="region" aria-labelledby="result-title" hidden></div>
+
+    <h2 id="rules">The rules it uses</h2>
+    <p>These are Google's rules in our words, as its pages read on December 28, 2026. Google changes its pages, so read the linked one before you act.</p>
+    <ul class="facts">
+      <li>All apps that ask for precise location, <code>ACCESS_FINE_LOCATION</code>, must complete a declaration in Play Console. <a href="https://support.google.com/googleplay/android-developer/answer/17033915">Google's page</a> makes this mandatory on January 27, 2027.</li>
+      <li>Precise location has to be essential to the app's main purpose, or to a major feature your store listing promotes. It cannot be only for advertising or analytics, and location data may never be sold. <a href="https://support.google.com/googleplay/android-developer/answer/17033915">Same page</a>.</li>
+      <li>If the app targets Android 17 (API level 37) or higher and needs precise location only for a moment, it must use the Android location button. Google expects to start enforcing this in late January 2027 and says the timing may still firm up. <a href="https://support.google.com/googleplay/android-developer/answer/17033915">Same page</a>.</li>
+      <li>Location the app reads while it is not on screen goes through its own review, with a form, a short video and a message inside the app. <a href="https://support.google.com/googleplay/android-developer/answer/9799150">Google's page on background location</a>.</li>
+      <li>A 60 day extension will be offered in Play Console, says the precise location page. <a href="https://support.google.com/googleplay/android-developer/answer/15644220">How to request more time</a>.</li>
+      <li>While a required permissions declaration is missing, you cannot publish any changes, including changes to your store listing. <a href="https://support.google.com/googleplay/android-developer/answer/9214102">Google's page on declaring permissions</a>.</li>
+      <li>Libraries can add permissions to your app. The final list is in the merged manifest. <a href="https://developer.android.com/build/manage-manifests">Android's page on merging manifests</a>.</li>
+    </ul>
+
+    <h2 id="limits">What this can and cannot tell you</h2>
+    <ul class="facts">
+      <li>It reads the text you paste. It cannot see your app, your code or your Play Console account.</li>
+      <li>If a permission is not in the text, that does not prove it is not in your build. Go by the merged manifest and by what Play Console shows you.</li>
+      <li>Google decides what applies to your app. Where its page is silent, this says so and tells you to check.</li>
+    </ul>
+    <p>For the full picture, read <a href="/app-review-rescue-site/guides/play-precise-location/">our guide to the January 27 change</a>. Already have a notice? See <a href="/app-review-rescue-site/guides/play-permissions-declaration/">the guide to a rejected permissions declaration</a>.</p>
+
+    <h2 id="help">Get a written plan for your notice</h2>
+    <div class="price-card" data-checkout>
+      <p class="price"><span class="amount">$399</span> <span class="unit">per rejection notice</span></p>
+      <p>Send one notice. Within 2 business days you get a written PDF: what the guideline or policy asks, the most likely cause in your build or listing, the fixes in order, and a reply to paste. If the same build is rejected again within 30 days, one follow-up is free.</p>
+      <p class="cta-row"><span data-checkout-on><a class="button" data-buy href="https://buy.stripe.com/00w5kD2FV0pt0dFcCm18c00">Buy a report, $399</a></span> <a class="button button-quiet" href="/app-review-rescue-site/sample/">Read a sample report</a></p>
+      <p class="small">By paying, you accept the <a href="/app-review-rescue-site/terms/">terms and refund policy</a>.</p>
+      <p class="small">We are not Apple or Google, and no one outside them can promise approval. <a href="/app-review-rescue-site/terms/#refunds">Refund rules</a>.</p>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>App Review Rescue is a service of MC AI Studio LLC, 442 Lorimer St PMB 283, Brooklyn, NY 11206.</p>
+      <p>Not affiliated with or endorsed by Apple Inc. or Google LLC. App Store is a service mark of Apple Inc. Google Play is a trademark of Google LLC.</p>
+      <p><a href="/app-review-rescue-site/terms/">Terms and refunds</a> &middot; <a href="/app-review-rescue-site/privacy/">Privacy</a></p>
+      <p>&copy; 2026 MC AI Studio LLC</p>
+    </div>
+  </footer>
+</body>
+</html>
