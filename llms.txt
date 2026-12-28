@@ -34,6 +34,7 @@ Sold by MC AI Studio LLC. Independent, and not affiliated with Apple or Google. 
 - [Guideline 5.1.1(v) rejection: add account deletion to the app](https://mpacarroll.github.io/app-review-rescue-site/guides/guideline-5-1-1-v-account-deletion/): App Store 5.1.1(v) asks for account deletion inside the app. What Apple accepts, why an email to support is not enough, and what to write back.
 - [Guideline 5.1.2 rejection: tracking, consent and AI sharing](https://mpacarroll.github.io/app-review-rescue-site/guides/guideline-5-1-2-data-use-tracking/): App Store 5.1.2 covers tracking and sharing personal data, third-party AI included. How to find what your SDKs do, fix the prompt, and reply.
 - [Guideline 5.2.1 rejection: trademarks and permission](https://mpacarroll.github.io/app-review-rescue-site/guides/guideline-5-2-1-intellectual-property/): App Store 5.2.1 is about names, logos or content that belong to someone else. How to find what they mean, prove you have permission, or take it out.
+- [Guideline 2.1, Information Needed: answer it in the right order](https://mpacarroll.github.io/app-review-rescue-site/guides/guideline-2-1-information-needed/): App Review has questions for you. Answer each one in a reply, with notes, video and build that agree. If that is all they want, do not resubmit.
 
 ## Google Play guides
 
@@ -45,6 +46,7 @@ Sold by MC AI Studio LLC. Independent, and not affiliated with Apple or Google. 
 - [Google Play Broken Functionality: find what the reviewer saw](https://mpacarroll.github.io/app-review-rescue-site/guides/play-broken-functionality/): A Google Play Broken Functionality rejection, and the app works for you? How to repeat what the reviewer saw, fix it, and give access that works.
 - [Google Play Repetitive Content (Spam): combine or stand apart](https://mpacarroll.github.io/app-review-rescue-site/guides/play-repetitive-content-spam/): A Google Play Spam notice for Repetitive Content: what Google compares, how to tell if you should combine your apps, and what to say if it is wrong.
 - [Google Play account deletion: the two paths and the form](https://mpacarroll.github.io/app-review-rescue-site/guides/play-account-deletion/): Google Play wants account deletion in the app and at a web link. What counts, what does not, and how to answer the Data deletion questions.
+- [Google Play precise location: what is due January 27, 2027](https://mpacarroll.github.io/app-review-rescue-site/guides/play-precise-location/): If your Android app asks for precise location, declare why in Play Console, or remove the permission, by January 27, 2027. You can ask for 60 more days.
 
 ## Deciding what to do
 
