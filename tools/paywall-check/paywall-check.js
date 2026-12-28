@@ -130,7 +130,7 @@
 
   // Returns { minor } in the currency's smallest unit, or { error }.
   function parsePrice(text, currency) {
-    var t = String(text == null ? "" : text).trim();
+    var t = String(text == null ? "" : text).trim().replace(/^\.(?=\d)/, "0.");
     if (!t) return { error: "Enter a price, such as 59.99." };
     if (/^-/.test(t)) return { error: "Enter a price above zero." };
     if (/^\d+,\d{1,2}$/.test(t)) return { error: "Use a period before the cents, such as " + t.replace(",", ".") + "." };

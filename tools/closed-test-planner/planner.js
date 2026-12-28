@@ -112,6 +112,7 @@
     else out.push("This plan counts on your 12th tester opting in on " + P.show(r.full) + ". If that slips, the date slips with it.");
     var next = r.fallback === null
       ? "you need a new tester, and 14 days from the day they opt in."
+      : r.fallback <= r.today ? "you can still apply, because 14 days with the others ended on " + P.show(r.fallback) + "."
       : "the earliest day becomes " + P.show(r.fallback) + ".";
     if (r.spare === 0) out.push("You have no spare testers. If one of these 12 leaves, " + next);
     else out.push("You have " + P.plural(r.spare, "spare tester") + ". " + (r.spare === 1 ? "One" : "Up to " + r.spare) + " can leave without moving the date. If one more than that leaves, " + next);

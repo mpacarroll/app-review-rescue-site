@@ -30,6 +30,8 @@
       quote: "A purpose string that only restates the name of the resource, or promises a general benefit without saying what your app actually does, doesn't meet the requirement.", src: HELP },
     vague: { level: "fix", title: "Only a general benefit", text: "Words like \"better experience\" or \"work properly\" fit any app. Name the feature.",
       quote: "A purpose string that only restates the name of the resource, or promises a general benefit without saying what your app actually does, doesn't meet the requirement.", src: HELP },
+    code: { level: "fix", title: "Explains the code, not the use", text: "People see this line in the app and cannot tell what they are agreeing to. Name the feature that uses the access. If no feature does, look for a way to drop the code that asks.",
+      quote: "Explain specifically how your app will use the data.", src: HELP },
     noPurpose: { level: "look", title: "What is it for?", text: "We could not find the part that says why the app does this.",
       quote: "Name the specific feature or outcome the data makes possible.", src: HELP },
     thin: { level: "look", title: "No example", text: "It names a use, but nothing particular to your app.",
@@ -55,7 +57,7 @@
   // Words that carry no reason by themselves.
   var STOP = set("the this that these those it its is are was be been being will would can could may might must should shall has have had do does did not your you yours we us our ours they their them people person user users user's users' customer customers of to for from with within at by into onto and or but if when while so as then than there here all any some each every also only just very too please because during whenever lets let which who what how where why i i'm my mine a an in on no app's app apps application applications program software appname device devices phone iphone ipad mac");
   var ASK = set("need needs needed require requires required requiring want wants request requests requesting requested ask asks asking like access accesses accessing accessed permission permissions allow allows allowing allowed enable enables enabling enabled turn grant granting give gives permit use uses used using usage utilize utilizes necessary mandatory order connect get information info data services service hardware feature");
-  var VAGUE = set("better best good great improve improves improved improving improvement enhance enhances enhanced enhancing optimal optimize optimise experience experiences function functions functioning functionality functionalities feature features work works working properly correctly correct proper run runs running operate operation smooth smoothly seamless seamlessly quality performance purpose purposes reason reasons various certain several other more many new different full fully core basic main important provide provides providing provided deliver delivers offer offers make makes making help helps helping support supports personalize personalized personalise personalised personalization customize customized customise customised tailored content things something etc service services product products overall everything life easier useful possible");
+  var VAGUE = set("better best good great improve improves improved improving improvement enhance enhances enhanced enhancing optimal optimize optimise experience experiences function functions functioning functionality functionalities feature features work works working properly correctly correct proper run runs running operate operation smooth smoothly seamless seamlessly quality performance purpose purposes reason reasons various certain several other more many new different full fully core basic main important provide provides providing provided deliver delivers offer offers make makes making help helps helping support supports personalize personalized personalise personalised personalization customize customized customise customised tailored content things something etc service services product products overall everything life easier useful possible value trust");
   var GENERIC = set("take takes taking taken capture captures capturing photo photos picture pictures image images video videos audio sound sounds file files record records recording select selects choose pick upload uploads uploading show shows display displays view find finds save saves store stores send sends share shares sharing add adds read reads scan scans open update sync set import change changes controls installs receives follows checks captures");
   var DEVICE = set("camera microphone mic bluetooth gps sensor sensors");
   // Spelled the same in several languages, so they prove nothing about the language.
@@ -130,12 +132,18 @@
     return /^(privacy\s*-\s*)?[\w ]{2,40} usage description$/i.test(plain);
   }
 
+  // "Required by a third party library." "Not used by this app, but a library references it."
+  var THEIR_CODE = /\bthird[- ]?party (?:\w+ )?(?:librar(?:y|ies)|sdks?|frameworks?|plugins?|packages?|code|dependenc(?:y|ies))\b|\b(?:an?|some|the|our) (?:\w+ )?(?:library|sdk|framework|plugin|package|dependency) (?:references|requires|needs|includes|asks|uses)\b|\b(?:is|are) not (?:actually |currently )?used (?:by|in) (?:this|the|our) app\b/i;
+
   function bytes(text) { return new TextEncoder().encode(text).length; }
 
   function trackingFindings(text) {
     var out = [];
     var t = text.toLowerCase();
     if (!/track|\bads?\b|advert|sponsor|\bmarket(ing|ers?)\b|campaign|attribut|identifier|measur|analytic|partners?\b|third.part|other (apps|companies|websites)/.test(t)) out.push("hidden");
+    // "Allow tracking to keep the app free" gives our reason, not what the data is for.
+    var rest = t.replace(/\b(?:allow|allowing|enable|enabling|accept|accepting|permit) (?:the |this |our )?(?:app |us )?(?:to )?track(?:ing)?\b/g, "");
+    if (!out.length && /\bkeep\w* (?:the |this |our )?(?:app|game|service|\w+) free\b|\bsupport us\b/.test(t) && !/\bads?\b|advert|sponsor|\bmarket|campaign|attribut|measur|analytic|partner/.test(rest)) out.push("hidden");
     var prize = /\b(get|earn|receive|win|claim|collect|gives? you)\b[^.]{0,30}(\b(rewards?|coins?|gems?|gift cards?|bonus(es)?|prizes?|cash|credits)\b|[$]\d)/.test(t);
     var free = /\b(free|bonus|extra) (\w+ )?(coins?|gems?|credits?|points|lives|spins|tokens|trial|months?)\b/.test(t);
     var deal = /\b(discount|coupon|% off|premium)/.test(t) && /\b(allow|accept|agree|tap|turn on|enable|unlock)\b/.test(t);
@@ -161,6 +169,7 @@
 
     var expo = /^allow \$\(product_name\) to (.*?)\.?$/i.exec(text);
     if (expo && EXPO.some(function (r) { return r.test(expo[1].toLowerCase()); })) return done(ids.concat("template"));
+    if (THEIR_CODE.test(text)) return done(ids.concat("code"));
     var left = leftover(text, key);
     if (!left.length) {
       ids.push(words(dropName(text)).some(function (w) { return VAGUE[w]; }) ? "vague" : "restates");

@@ -66,7 +66,8 @@
     var ready = workdaysBefore(first, o.ready, o.weekends);
     return {
       ready: ready, first: first, heard: heard,
-      report: o.report ? fixStart : null,
+      // Two business days after the notice, so a Friday when the next work day is a weekend.
+      report: o.report ? workdayOnOrBefore(fixStart, false) : null,
       last: last, release: release,
       full: o.store === "apple" && o.method === "phased" ? release + 6 : null,
       launch: launch
@@ -100,17 +101,19 @@
     var error = check(launch, o, now);
     if (error) return { error: error };
     var d = dates(launch, o);
-    var fit = d.first >= now ? "room" : d.last >= now ? "single" : "none";
     // If a review sent today used the whole allowance: release on the next working day.
     var out = now + o.review;
     while (o.method !== "scheduled" && !o.weekends && isWeekend(out)) out += 1;
+    var oneReview = out + o.release;
+    // On a weekend the last working day can be behind us while one review still fits.
+    var fit = d.first >= now ? "room" : d.last >= now || oneReview <= launch ? "single" : "none";
     var roomy = launch;
     while (dates(roomy, o).ready < now) roomy += 1;
     return {
       dates: d, fit: fit, today: now,
       spare: (fit === "room" ? d.first : d.last) - now,
       earliest: roomy,
-      oneReview: out + o.release,
+      oneReview: oneReview,
       holidays: o.store === "apple" && (touchesHolidays(d.first, o.review) || touchesHolidays(d.last, o.review)),
       steps: steps(d, o)
     };

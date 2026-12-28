@@ -57,9 +57,9 @@
         <legend>What does your app have?</legend>
         <p class="hint" id="has-hint">Untick what it does not have, and those questions go away.</p>
         <label class="choice"><input type="checkbox" data-has="account" aria-describedby="has-hint" checked> <span>Accounts or a sign-in</span></label>
-        <label class="choice"><input type="checkbox" data-has="social" aria-describedby="has-hint" checked> <span>Sign-in with Google, Facebook or a similar service</span></label>
+        <label class="choice" data-under="account"><input type="checkbox" data-has="social" aria-describedby="has-hint" checked> <span>Sign-in with Google, Facebook or a similar service</span></label>
         <label class="choice"><input type="checkbox" data-has="iap" aria-describedby="has-hint" checked> <span>Anything digital for sale, subscriptions included</span></label>
-        <label class="choice"><input type="checkbox" data-has="subs" aria-describedby="has-hint" checked> <span>A subscription that renews by itself</span></label>
+        <label class="choice" data-under="iap"><input type="checkbox" data-has="subs" aria-describedby="has-hint" checked> <span>A subscription that renews by itself</span></label>
       </fieldset>
       <fieldset class="check-group" data-group="works">
         <legend><h2 id="works">The build works from start to finish</h2></legend>

@@ -43,14 +43,15 @@
       { ratio: [1, 1], width: [320, 3840] },
       { ratio: [4, 3], width: [427, 3840] },
       { ratio: [10, 16], width: [320, 2400] },
-      { ratio: [16, 10], width: [512, 3840] }
+      { ratio: [16, 10], width: [512, 3840] },
+      { ratio: [3, 4], width: [320, 2880] } // from the help page only: games, or as an extra
     ], safeSide: 960, min: 3, max: 8 },
     { id: "tablet", name: "Tablet, 7-inch and 10-inch", side: [1080, 3840], maxRatio: 2.3, max: 8 },
     { id: "desktop", name: "Chromebook and desktop", shapes: [
       { ratio: [16, 9], width: [1920, 7680] },
       { ratio: [9, 16], width: [1080, 4320] }
     ], min: 4, max: 8 },
-    { id: "wear", name: "Wear OS", shapes: [{ ratio: [1, 1], width: [1, 100000] }], safeSide: 384, min: 1 }
+    { id: "wear", name: "Wear OS", shapes: [{ ratio: [1, 1], width: [384, 3840] }], min: 1 }
   ];
   var PLAY_MAX_BYTES = 8 * 1024 * 1024;
 

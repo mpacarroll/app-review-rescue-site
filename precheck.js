@@ -6,7 +6,7 @@
 
   var KEY = "arr.precheck.v1", SHOW = 5;
 
-  function applies(item, has) { return !item.needs || has[item.needs] !== false; }
+  function applies(item, has) { return (!item.needs || has[item.needs] !== false) && (!item.under || has[item.under] !== false); }
 
   // state: { has: { account: false }, done: ["no-crash"] }. A part of the app that is not
   // mentioned counts as there, so nothing is skipped by accident.
@@ -74,7 +74,8 @@
     }
     function draw() {
       var state = read(), s = score(items, state), w = words(s), list = el("left");
-      each(form.querySelectorAll("[data-needs]"), function (row) { row.hidden = state.has[row.getAttribute("data-needs")] === false; });
+      boxes.forEach(function (b, i) { b.closest("li").hidden = !applies(items[i], state.has); });
+      each(form.querySelectorAll("[data-under]"), function (row) { row.hidden = state.has[row.getAttribute("data-under")] === false; });
       each(form.querySelectorAll("[data-group]"), function (g) { g.hidden = !g.querySelector("li:not([hidden])"); });
       el("tally").textContent = s.done + " of " + s.total + " ticked";
       el("score").textContent = s.percent + "%";

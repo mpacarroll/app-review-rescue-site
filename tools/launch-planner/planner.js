@@ -21,7 +21,17 @@
     return node;
   }
 
+  // A browser can bring back old form values after Back or a reload, later than this
+  // script runs. The review days it brings back belong to the store it brings back.
+  function readStore() {
+    var now = byId("store-google").checked ? "google" : "apple";
+    if (now !== store) reviewFor[now] = byId("review").value;
+    store = now;
+    byId("method-field").hidden = store !== "apple";
+  }
+
   function options() {
+    readStore();
     var o = { store: store, weekends: byId("weekends").checked, report: byId("report").checked, method: byId("method").value };
     if (store !== "apple") o.method = "manual";
     NUMBERS.forEach(function (key) {
@@ -52,7 +62,8 @@
     if (r.fit === "single") return {
       title: "No room for a rejection",
       text: "By your numbers there is time for one review, and nothing to spare if it is rejected. " +
-        (r.spare === 0 ? "Today is the last day to submit." : "The last day to submit is " + P.show(r.dates.last) + ".") +
+        (r.spare < 0 ? "The last working day to submit was " + P.show(r.dates.last) + ", so submit today." :
+          r.spare === 0 ? "Today is the last day to submit." : "The last day to submit is " + P.show(r.dates.last) + ".") +
         " Here is what is still possible.",
       close: true
     };
@@ -192,11 +203,7 @@
     byId("download-status").textContent = "Calendar file made. Open it to add the dates to your calendar.";
   });
 
-  // A browser can bring back old form values after Back or a reload, so read the store again.
-  if (byId("store-google").checked) {
-    store = "google";
-    reviewFor.google = byId("review").value;
-    byId("method-field").hidden = true;
-  }
+  readStore();
+  window.addEventListener("pageshow", readStore);
   byId("planner-app").hidden = false;
 })();

@@ -19,13 +19,18 @@
   var NOT_SECRET = /^(?:in|on|at|is|not|none|no|n\/a|na|required|needed|optional|sent|see|the|a|an|and|or|only|same|as|set|under|above|below|added|reset|given|provided|entered|with|will|you|your|we|to|for|screen|field|manager|blank|empty)$/i;
   var SECRET = /(\b(?:pass(?:word|code|phrase|wd)?|pwd|pw|pin|api[ _-]?key|secret|token)\b["']?[ \t]*(?:[:=][ \t]*|[ \t]is[ \t]*[:=]?[ \t]*))("[^"\n]+"|'[^'\n]+'|\[[^\]\n]*\]|[^\s]+)/gi;
 
+  // "reviewer@example.com / Passw0rd1", with a digit or a symbol in the second part.
+  var PAIR = /([\w.+-]+@[\w-]+\.[\w.]+[ \t]*[\/|][ \t]*)(?!https?:)(?=[^\s,;]*[\d!#$%^&*])([^\s,;]{4,})/gi;
+
   function maskSecrets(text) {
     var found = false;
-    var out = String(text || "").replace(SECRET, function (all, label, value, at, whole) {
+    var out = String(text || "").replace(PAIR, function (all, label) { found = true; return label + PASSWORD_GAP; }).replace(SECRET, function (all, label, value, at, whole) {
       var bare = value.replace(/^["']|["'.,;:]+$/g, "");
       if (!bare || value.charAt(0) === "[" || NOT_SECRET.test(bare)) return all;
       // "is" is ordinary talk unless the next word looks like a secret or ends the line.
       if (/\sis\s*$/i.test(label) && /^[a-z]+$/.test(bare) && !/^[ \t]*(?:\n|$)/.test(whole.slice(at + all.length))) return all;
+      // "PIN: four digits you pick" is a sentence. A PIN or a token is not a plain word.
+      if (/^(?:pin|pass|token|secret|api)\b/i.test(label) && /^[a-z]+$/.test(bare) && /^[ \t]+[a-z]+[ \t]+[a-z]/i.test(whole.slice(at + all.length))) return all;
       found = true;
       return label + PASSWORD_GAP;
     });
@@ -120,7 +125,7 @@
     }
 
     // The app and the build
-    var version = a.version.replace(/^version\s+/i, "").replace(/[.,\s]+$/, "");
+    var version = a.version.replace(/^version\s+/i, "").replace(/^v\.?\s*(?=\d)/i, "").replace(/[.,\s]+$/, "");
     var kind = { "new": "a new app", update: "an update" }[a.kind] || "";
     section("ABOUT THIS BUILD", [
       sentence(a.about),

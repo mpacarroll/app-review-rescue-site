@@ -113,7 +113,8 @@
         /\b(?:we|i)(?:'re| are| am|'m) (?:just |only )?a (?:small|tiny|solo|one-person|one person|poor) (?:team|company|developer|startup|studio|business)\b/i,
         /\b(?:losing|lost|lose) (?:money|customers|revenue|sales)\b/i, /\b(?:have|has|had) mercy\b/i,
         /\b(?:worked|working|spent) (?:so hard|day and night|months|years) on (?:this|it)\b/i,
-        /\bgive us (?:a|one more|another) chance\b/i
+        /\bgive us (?:a|one more|another) chance\b/i,
+        /\b(?:we|i|(?:our|my) (?:company|business|studio|startup|team))\b(?: \w+){0,4} bankrupt(?:cy)?\b/i
       ],
       skip: /\b(?:app|feature|screen|report|chart|alert) (?:shows?|warns?|tells?|helps?)\b/i
     },
@@ -126,7 +127,7 @@
         /\b(?:our|my) (?:lawyers?|attorneys?|legal team) (?:will|is going|are going|may|would|has been|have been|is ready)\b/i, /\bhear from (?:our|my) (?:lawyers?|attorneys?|legal team)\b/i, /\bcontact(?:ing|ed)? (?:our|my) (?:lawyers?|attorneys?)\b/i,
         /\b(?:go|going|talk|talking|speak|contact|contacting|tell) (?:to )?the (?:press|media|newspapers?|regulators?|ftc|european commission)\b/i,
         /\b(?:post|posting|write|tweet|publish|share)(?:ing)? (?:about )?(?:this|your (?:rejection|decision|behavior)|what happened) (?:on|to|all over) (?:twitter|x|social media|reddit|linkedin|hacker news|youtube|our blog|my blog)\b/i,
-        /\bantitrust\b/i, /\breport you (?:to|for)\b/i, /\bor else\b(?=\s*(?:[.!]|we\b|i\b|$))/im, /\byou(?:'ll| will) (?:regret|be sorry)\b/i, /\bthis is your (?:last|final) (?:chance|warning)\b/i
+        /\bantitrust\b/i, /\b(?:forced|obliged|compelled) to (?:\w+ )?legal action\b/i, /\bsee you in court\b/i, /\breport you (?:to|for)\b/i, /\bor else\b(?=\s*(?:[.!]|we\b|i\b|$))/im, /\byou(?:'ll| will) (?:regret|be sorry)\b/i, /\bthis is your (?:last|final) (?:chance|warning)\b/i
       ]
     },
     {
@@ -163,6 +164,7 @@
         /\b(?:version|build|update|release|versions|builds|updates|releases|app|it|this|they|which|\d+(?:\.\d+)+) (?:was|were|has been|have been|had been|has already been|was already|were already|got) (?:already )?(?:approved|accepted)\b/i,
         /\byou(?:'ve| have)? (?:already |previously )?(?:approved|accepted) (?:it|this|the same|our|my|the (?:app|last|previous|earlier))\b/i,
         /\b(?:approved|passed review) (?:many|several|multiple|\d+|two|three|four|five|ten|dozens of) times\b/i,
+        /\b(?:in|on) the (?:app )?store (?:since (?:\w+ )?(?:19|20)\d\d|for (?:over |more than |almost )?(?:\d+|two|three|four|five|six|ten|many|several) years)\b/i,
         /\b(?:previously|already) approved (?:version|build|app|update|by)\b/i,
         /\b(?:never|not) (?:been )?(?:had )?(?:a )?(?:problem|problems|issue|issues|rejected) before\b/i
       ],
@@ -175,6 +177,7 @@
       patterns: [
         /\b(?:we|i)(?:'d| would)? (?:like to |want to |wish to |need to |hereby )?appeal\b(?! to (?:users|people|kids|customers|a|an|all|many))/i,
         /\b(?:this is|consider this|treat this as|as|file|filing|submit|submitting) an? (?:formal |official )?appeal\b/i, /\bappeal (?:this|the|your) (?:rejection|decision|removal)\b/i,
+        /\bplease (?:review|check) (?:(?:this|it|(?:our|my|the) (?:app|update|build)) )?(?:quickly|fast|urgently|asap|as soon as possible)\b/i,
         /\bescalate (?:this|it|our case|my case)? ?to the (?:app )?review board\b/i,
         /\b(?:expedite|expedited|fast[- ]?track|speed up|prioriti[sz]e) (?:the |this |our |my |app )*review\b/i
       ],
@@ -185,7 +188,7 @@
   // "Instagram does it too." Unsure means no flag: sign-in providers, parts of the
   // visitor's own app and names used more than once are left alone. A name we do
   // not know needs "too" or "as well".
-  var NAMED = /\b([A-Z][\w.]*(?: [A-Z][\w.]*)?(?:(?:, | and | or )[A-Z][\w.]*)*) (?:(?:already|all|both) )?(?:(?:does|do) (?:it|this|that|so|the (?:exact )?same)(?: thing)?(?: too| as well)?|(?:has|have) (?:it|this|that|one|the (?:exact )?same)(?: \w+){0,2}(?: too| as well)|also (?:does|do|has|have) (?:it|this|that|one|the (?:exact )?same))\b/g;
+  var NAMED = /\b([A-Z][\w.]*(?: [A-Z][\w.]*)?(?:(?:, | and | or )[A-Z][\w.]*)*) (?:(?:already|all|both) )?(?:(?:does|do) (?:it|this|that|so|the (?:exact )?same)(?: thing)?(?: too| as well)?|(?:has|have) (?:it|this|that|one|the (?:exact )?same)(?: \w+){0,2}(?: too| as well)|(?:is|are) doing (?:exactly )?(?:it|this|that|so|the (?:exact )?same)(?: thing)?(?: too| as well)?|also (?:does|do|has|have) (?:it|this|that|one|the (?:exact )?same))\b/g;
   var KNOWN = /\b(?:Instagram|TikTok|WhatsApp|YouTube|Spotify|Netflix|Uber|Lyft|Snapchat|Airbnb|Duolingo|Reddit|Twitter|Telegram|Discord|Pinterest|Strava|Notion|Temu|Tinder|Bumble|Roblox|LinkedIn|Canva|Slack|Headspace|MyFitnessPal|ChatGPT)\b/;
   var NOT_AN_APP = /\b(?:Google|Apple|Microsoft|Amazon|Android|Our|My|Your|The|This|That|It|They|We|You|He|She|These|Those|Each|Every|Nothing|Everything|Everyone|Users?|People|Version|Build|Update|Settings|Home|Profile|Account|Search|Premium|Pro|Upgrade|Store|Library|Menu|Help|About|Map|Guideline|Step|Tapping|Button|Widget|iPad|iPhone|Mac|Safari|Siri|Face|Touch)\b/;
   var OWN_PART = /\b(?:our|my|screens?|tabs?|buttons?|widgets?|pages?|menu|section|mode|version|build|(?:sign|log)(?:ging|ing)?[ -]?in)\b/i;
@@ -217,6 +220,9 @@
 
   var PASSWORD = [
     /\b(?:password|passcode|passwd|pwd|pw|pass) ?(?:[:=]|is\b(?! (?:in|on|the|not|no|listed|required|needed|shown|now|correct|also|already|there|still|under|reset|hidden|sent|optional|a|an|never|always|entered|saved|provided|included|wrong|invalid|empty|too|at|stored|changed|only|longer|case)\b)) ?(?!in\b|see\b|provided\b|listed\b|the\b|on\b|under\b|as\b|same\b|n\/a\b|none\b|not\b|\[|\(|_|x{3})[^\s,;]{3,}/i,
+    // "The password for the demo account is Abc12345." and "Demo account: reviewer1 / Abc12345".
+    /\b(?:password|passcode|passwd|pwd) (?:for|to|of)(?: [\w'-]+){1,5} is ?:? ?(?!\d+-)(?=[^\s,;]*\d)(?=[^\s,;]*[a-z])[^\s,;]{5,}/i,
+    /\b(?:demo|test|review|reviewer|sample) (?:account|login|user|credentials)(?: details)? ?(?:[:=-]|is) ?[\w.+-]+ ?[\/|] ?(?=[^\s,;]*\d)(?=[^\s,;]*[a-z])[^\s,;]{5,}/i,
     /\b[\w.+-]+@[\w-]+\.[\w.]+ ?(?:\/|\|) ?(?!https?:)[^\s,;]{4,}/
   ];
 
