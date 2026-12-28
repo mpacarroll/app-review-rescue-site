@@ -55,6 +55,8 @@ Sold by MC AI Studio LLC. Independent, and not affiliated with Apple or Google. 
 - [Short answers](https://mpacarroll.github.io/app-review-rescue-site/answers/): 25 common questions
 - [Rejection notice checklist](https://mpacarroll.github.io/app-review-rescue-site/checklist/): free, with a PDF to print
 - [Rejection decoder](https://mpacarroll.github.io/app-review-rescue-site/tools/rejection-decoder/): paste a notice and see which rule it is about. Free, and it runs in the browser
+- [Pre-submission check](https://mpacarroll.github.io/app-review-rescue-site/tools/pre-submission-check/): tick what is true of your app before you submit it to the App Store. Free, and the ticks stay in the browser
+- [Before you submit to the App Store: what to check, and why](https://mpacarroll.github.io/app-review-rescue-site/guides/before-you-submit-app-store/): What App Review looks at first, in plain words: 38 things to check before you submit an app, sorted by guideline, with how to test each one.
 
 ## Optional
 
