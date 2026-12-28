@@ -46,6 +46,16 @@ Sold by MC AI Studio LLC. Independent, and not affiliated with Apple or Google. 
 - [Google Play Repetitive Content (Spam): combine or stand apart](https://mpacarroll.github.io/app-review-rescue-site/guides/play-repetitive-content-spam/): A Google Play Spam notice for Repetitive Content: what Google compares, how to tell if you should combine your apps, and what to say if it is wrong.
 - [Google Play account deletion: the two paths and the form](https://mpacarroll.github.io/app-review-rescue-site/guides/play-account-deletion/): Google Play wants account deletion in the app and at a web link. What counts, what does not, and how to answer the Data deletion questions.
 
+## Worked examples
+
+- [All worked examples](https://mpacarroll.github.io/app-review-rescue-site/articles/): the index page
+- [Your demo account works for you. Here is why it fails for App Review](https://mpacarroll.github.io/app-review-rescue-site/articles/app-review-demo-accounts/): A worked example for an app with two roles, a texted code and a paywall: which accounts to make, what to put in the notes, and what to write back.
+- [Rewrite your paywall one line at a time: a 3.1.2 example](https://mpacarroll.github.io/app-review-rescue-site/articles/rewrite-your-paywall/): A made-up paywall before and after, sentence patterns for trials and yearly plans, and a short test for the price App Review will look for.
+- [Rejected twice: compare the two notices before you touch the code](https://mpacarroll.github.io/app-review-rescue-site/articles/compare-two-rejection-notices/): Two made-up notices, marked up line by line. How to tell a fix that failed from a fix nobody saw, and when an appeal is the wrong form.
+- [How many App Store listings should your product have?](https://mpacarroll.github.io/app-review-rescue-site/articles/how-many-app-store-listings/): Four made-up tour apps, one 4.3(a) notice, and a plan for combining them. Plus what to write if the app is your own work and stands alone.
+- [Put your app next to your website: a 4.2 audit you can do in an hour](https://mpacarroll.github.io/app-review-rescue-site/articles/website-app-audit/): A side-by-side audit for an app rejected as too close to its website, with a made-up climbing gym, a build-or-stop decision and a reply.
+- [Fill in your App Store privacy label from a list, not from memory](https://mpacarroll.github.io/app-review-rescue-site/articles/privacy-label-inventory/): Make a one-page data inventory, then answer Apple's privacy questions from it. With a made-up example for an app that uses four outside kits.
+
 ## Deciding what to do
 
 - [App Store rejection help: what a written fix plan includes](https://mpacarroll.github.io/app-review-rescue-site/help/what-a-fix-plan-includes/): What you should get when you pay someone to read an App Store or Google Play rejection, part by part, with a sample you can read first.
