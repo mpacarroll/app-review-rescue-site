@@ -48,3 +48,4 @@ Sold by MC AI Studio LLC. Independent, and not affiliated with Apple or Google. 
 ## Optional
 
 - [Rejection library](https://mpacarroll.github.io/app-review-rescue-site/library/): 26 guidelines and policies in plain words
+- [Press and brand kit](https://mpacarroll.github.io/app-review-rescue-site/press/): logos, descriptions, offer facts and what may not be claimed

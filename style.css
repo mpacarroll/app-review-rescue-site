@@ -109,6 +109,11 @@ blockquote { margin: 0 0 12px; padding: 8px 16px; border-left: 4px solid var(--s
 .checks { list-style: none; padding: 0; }
 .checks li { position: relative; padding-left: 30px; margin-bottom: 10px; }
 .checks li::before { content: ""; position: absolute; left: 0; top: 5px; width: 15px; height: 15px; border: 1.5px solid var(--muted); border-radius: 3px; }
+.logos { list-style: none; padding: 0; display: grid; gap: 20px; }
+.logos img { display: block; width: 100%; max-width: 30rem; height: auto; border: 1px solid var(--line); border-radius: 8px; margin-bottom: 6px; }
+.logos .logo-light { background: #ffffff; }
+.logos .logo-dark { background: #1b2a4a; }
+.logos .logo-mark { max-width: 8rem; border: 0; }
 .offer { max-width: 42rem; margin: 0 0 16px; }
 .hero .small { max-width: 42rem; margin-bottom: 0; }
 [hidden] { display: none !important; }
