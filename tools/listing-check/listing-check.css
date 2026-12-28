@@ -1,0 +1,28 @@
+/* App Store listing text check (hq#2925). Colors come from style.css. */
+#lc-form textarea { resize: vertical; }
+#lc-keywords, #lc-promo { min-height: 5.5rem; }
+#lc-form .field > .small { margin: 6px 0 0; }
+.lc-over, .lc-error { color: var(--error); font-weight: 600; }
+.lc-error { margin: 0 0 12px; }
+.lc-error:empty { margin: 0; }
+.lc-load { margin: 16px 0 24px; }
+.lc-result { background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--accent); border-radius: 8px; padding: 20px 16px; margin-top: 32px; scroll-margin-top: 16px; }
+.lc-result h2 { margin-top: 0; }
+.lc-result h2:focus { outline: none; }
+.lc-result h3 { font-size: 1.25rem; margin: 28px 0 4px; }
+.lc-result h4 { font-size: 1.0625rem; margin: 0 0 6px; }
+.lc-result h3 + p { margin-top: 0; }
+.lc-list { list-style: none; padding: 0; margin: 16px 0 0; }
+.lc-finding { border-left: 4px solid var(--silver); padding-left: 14px; margin-bottom: 24px; }
+.lc-finding p { margin: 6px 0 0; }
+.lc-quote { overflow-wrap: anywhere; }
+.lc-words { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 8px 0; }
+.lc-words li { max-width: 100%; }
+.lc-jump { background: var(--code-bg); color: var(--ink); border: 1px solid var(--line); font-weight: 400; font-size: 0.95rem; padding: 8px 12px; text-align: left; overflow-wrap: anywhere; max-width: 100%; position: relative; }
+.lc-where { color: var(--muted); }
+#lc-marked h4 { margin-top: 16px; }
+.lc-marked { background: var(--code-bg); border-radius: 6px; padding: 12px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 0.95rem; margin: 0; }
+.lc-marked mark { background: var(--surface); color: var(--ink); border-bottom: 3px solid var(--accent); padding: 1px 2px; }
+.lc-marked sup { font-weight: 700; font-size: 0.75em; line-height: 0; margin-left: 3px; }
+#lc-links { overflow-wrap: anywhere; }
+@media (min-width: 40rem) { .lc-result { padding: 24px; } }
