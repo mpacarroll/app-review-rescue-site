@@ -103,6 +103,9 @@ blockquote { margin: 0 0 12px; padding: 8px 16px; border-left: 4px solid var(--s
 .prose h2 { margin-top: 32px; }
 .guide-list { padding-left: 20px; }
 .guide-list li { margin-bottom: 12px; }
+.table-wrap { overflow-x: auto; margin: 0 0 16px; }
+.table-wrap table { border-collapse: collapse; width: 100%; min-width: 34rem; }
+.table-wrap th, .table-wrap td { text-align: left; vertical-align: top; padding: 8px 12px 8px 0; border-bottom: 1px solid var(--line); }
 .checks { list-style: none; padding: 0; }
 .checks li { position: relative; padding-left: 30px; margin-bottom: 10px; }
 .checks li::before { content: ""; position: absolute; left: 0; top: 5px; width: 15px; height: 15px; border: 1.5px solid var(--muted); border-radius: 3px; }
