@@ -251,7 +251,7 @@
     } else if (api === "28" || api === "36") {
       // A level read from an unmerged or broken manifest is only a hint: Gradle may set another.
       b.state = typed || !unsure ? "later" : "check";
-      b.text.push([L("precise", "The rule"), " is for apps that target Android 17 (API level 37) or higher. ", typed ? "You gave a lower target level." : "The manifest gives a lower target level.", b.state === "check" ? " Confirm it in your Gradle file, which can override the manifest." : " It will matter when you raise it."]);
+      b.text.push([L("precise", "The rule"), " is for apps that target Android 17 (API level 37) or higher. ", typed ? "You gave a lower target level." : "The manifest gives a lower target level.", b.state === "check" ? " Confirm it in your Gradle file, which can override the manifest." : fine === "none" ? " It is only about apps that ask for precise location, which we did not see here." : " It will matter when you raise it."]);
       if (fine !== "none") b.text.push(["The declaration still asks every app with precise location why the button is not enough, so think about the button now."]);
     } else {
       if (split) b.text.push(["The two target levels do not match, so we cannot answer this one. The rule starts at API level 37."]);

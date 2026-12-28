@@ -91,23 +91,6 @@
     return /\b(?:access|read|write|receive|send|process|query|manage|foreground)_[a-z]+(?:_[a-z]+)*\b|^[ \t>*-]*issues? found\b|permissions? (?:policy|declaration)|location permissions|location declaration|contacts? picker|foreground service|call logs?\b|subscriptions? policy|minimum scope|^[ \t>*-]*policy (?:status|issue|violation):/m.test(text);
   }
 
-  // Sentences that state the policy, or what would be true "if", and not what this app did.
-  var POLICY = new RegExp("^[\\s>*\\u2022-]*(?:\\d+\\.\\s+)?(?:" + [
-    "(?:if|unless)\\b(?!.*(?:crash|freez|froze|did not|blank))", "for example", "about (?:this|the|our|google)",
-    "(?:(?:all|most|some|other|these) )?(?:apps|developers|permissions|location permissions|foreground services|subscriptions) (?:that|which|with|must|should|may|can|cannot|need|have to|are)",
-    "(?:google play|google|our polic(?:y|ies))(?: also)? (?:requires?|asks?|does not allow|do not allow|only allows?|limits?|restricts?)", "we (?:do not|don't|only) allow",
-    "(?:the|our|this) [^.]{0,60}\\bpolic(?:y|ies) (?:says?|asks?|requires?|covers?|applies|limits?|explains?|does not allow|allows?|also)"
-  ].join("|") + ")\\b", "i");
-  function lines(text) {
-    return text.replace(/([.?])[ \t]+(?=[A-Z])/g, "$1\n").split("\n");
-  }
-  function said(text) { return lines(text).filter(function (s) { return !POLICY.test(s); }).join("\n"); }
-
-  // "Your app has been suspended", and not "if your app is suspended" or "suspended in the background".
-  function isSuspended(text, play) {
-    return play.SUSPENDED.test(said(text).replace(/\b(?:when|once|after|if)\b[^.\n]*/gi, "").replace(/suspended (?:by the system|in|to|into|while|when)\b/gi, ""));
-  }
-
   // Starts a word, as in the paid report: "geofenc" is in "geofencing". A short one has to be the whole word.
   function starts(text, word) {
     var t = String(text).toLowerCase(), w = word.toLowerCase(), i = t.indexOf(w);
@@ -118,6 +101,21 @@
     return false;
   }
   function any(text, words) { return words.some(function (w) { return starts(text, w); }); }
+
+  // Words Apple uses and Google does not. They decide only when nothing says which store it is.
+  function appleWords(text) {
+    return /\bpurpose strings?\b|\binfo\.plist\b|\beula\b|sign in with apple|\b(?:iphone|ipad)\b/.test(text);
+  }
+
+  // A notice that names no store, and still reads like Google Play. A permission by its Android
+  // name or an "Issue found:" line settles it. Looser words, such as "location permissions",
+  // are in Apple's notices too, so they give way to the wording of an Apple rule.
+  function readsLikePlay(text, low, rules) {
+    if (appleWords(low)) return false;
+    if (/\bapp\b[^\n]{0,80}\b(?:has|have) been suspended\b|\b(?:have|we've|has) suspended your app\b/.test(low) && rules.play.isSuspended(text)) return true;
+    if (!playWords(low)) return false;
+    return /\b(?:access|read|write|receive|send|process|query|manage|foreground)_[a-z]+|^[ \t>*-]*issues? found\s*:/m.test(low) || !byPhrase(low, rules.filter(function (r) { return r.store === "app-store"; })).length;
+  }
 
   function byPhrase(low, rules) {
     // A phrase is [words, points, unless]: it does not count when the "unless" words are there too.
@@ -146,7 +144,7 @@
     // A notice pasted as one line still has its "Next steps" and "About the policy" parts.
     text = text.replace(/([.?])[ \t]+(?=(?:About (?:this|the|our) [^.\n]{0,70}polic|Next steps?\b|What to do\b|How to fix\b|Learn more\b|More information\b|Issues? found\b))/g, "$1\n");
     play.playSections(text).forEach(function (p) {
-      var found = [], s = { heading: p.heading && (said(p.heading) || p.heading), problem: said(p.problem) };
+      var found = [], s = { heading: p.heading && (play.said(p.heading) || p.heading), problem: play.said(p.problem) };
       var low = (s.heading || s.problem).toLowerCase(), topics = play.topics.filter(function (t) { return low.indexOf(t + " policy") >= 0; });
       if (s.heading) {
         found = about(hits(s.heading), topics);
@@ -199,8 +197,8 @@
     });
     if (codes.length) { out.how = "cited"; out.store = "app-store"; return out; }
     if (goodNews(low)) { out.how = "approved"; return out; }
-    var play = rules.play && (out.store === "google-play" || !out.store && (playWords(low) || /\bapp\b[^\n]{0,80}\b(?:has|have) been suspended\b|\b(?:have|we've|has) suspended your app\b/.test(low) && isSuspended(text, rules.play)));
-    if (play) { out.store = "google-play"; out.suspended = !out.account && isSuspended(text, rules.play); }
+    var play = rules.play && (out.store === "google-play" || !out.store && readsLikePlay(text, low, rules));
+    if (play) { out.store = "google-play"; out.suspended = !out.account && rules.play.isSuspended(text); }
     var scored = play ? playRules(text, rules, rules.play) : byPhrase(low, rules.filter(function (r) { return !r.weak && (!out.store || r.store === out.store); })).map(function (r) { return { rule: r }; });
     scored.forEach(function (s) { add(s.rule, "", s.text && s.text.toLowerCase()); });
     out.how = scored.length ? "wording" : low.length < 25 ? "short" : "none";
