@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>App screenshot size checker: App Store and Google Play | App Review Rescue</title>
+  <meta name="description" content="Drop in your app screenshots and see which App Store and Google Play sizes they fit, and what to fix. Free, and no image is uploaded.">
+  <link rel="canonical" href="https://mpacarroll.github.io/app-review-rescue-site/tools/screenshot-check/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="App screenshot size checker: App Store and Google Play">
+  <meta property="og:description" content="Drop in your app screenshots and see which App Store and Google Play sizes they fit, and what to fix. Free, and no image is uploaded.">
+  <meta property="og:url" content="https://mpacarroll.github.io/app-review-rescue-site/tools/screenshot-check/">
+  <link rel="icon" href="/app-review-rescue-site/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/app-review-rescue-site/style.css">
+  <link rel="stylesheet" href="/app-review-rescue-site/tools/screenshot-check/screenshot-check.css">
+  <script src="/app-review-rescue-site/config.js" defer></script>
+  <script src="/app-review-rescue-site/checkout.js" defer></script>
+  <script src="/app-review-rescue-site/tools/screenshot-check/sizes.js" defer></script>
+  <script src="/app-review-rescue-site/tools/screenshot-check/read-image.js" defer></script>
+  <script src="/app-review-rescue-site/tools/screenshot-check/check.js" defer></script>
+  <script src="/app-review-rescue-site/tools/screenshot-check/page.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/app-review-rescue-site/">App Review Rescue</a>
+      <nav aria-label="Main">
+        <a href="/app-review-rescue-site/#how">How it works</a>
+        <a href="/app-review-rescue-site/sample/">Sample report</a>
+        <a href="/app-review-rescue-site/#price">Price</a>
+        <a href="/app-review-rescue-site/guides/" aria-current="page">Guides</a>
+        <a href="/app-review-rescue-site/library/">Library</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap shot-page">
+    <p class="small"><a href="/app-review-rescue-site/guides/">Guides</a> / Screenshot checker</p>
+    <h1>Do your app screenshots fit?</h1>
+    <p class="lede">Drop in your screenshots. You see where each one fits on the App Store and Google Play, what is wrong with the rest, and which required sets are missing.</p>
+    <p><strong>Nothing is uploaded.</strong> Your browser reads the files on your own device. This page does not send or save them. It is free, with no sign-up.</p>
+    <noscript><p class="notice">The checker needs JavaScript. Without it, use the <a href="#sizes">table of sizes</a> below.</p></noscript>
+    <form id="shots" hidden>
+      <div class="shot-drop" id="drop">
+        <label for="files">Your screenshots</label>
+        <span class="hint" id="files-hint">Drop them here or choose them. PNG or JPEG, as many as you like, for both stores at once.</span>
+        <input id="files" type="file" multiple accept="image/png,image/jpeg,.png,.jpg,.jpeg" aria-describedby="files-hint">
+      </div>
+      <p id="status" class="form-status" role="status"></p>
+      <p><button type="button" id="clear" class="button-quiet" hidden>Clear all files</button></p>
+    </form>
+    <div id="output" hidden>
+      <h2>Your sets</h2>
+      <div id="summary"></div>
+      <h2>Your files</h2>
+      <ul id="file-list"></ul>
+    </div>
+
+    <h2 id="sizes">Screenshot sizes, read on December 28, 2026</h2>
+    <p class="small">The stores change these numbers. If a store's own page or upload screen says something else, go by the store.</p>
+    <h3 id="h-apple">App Store sizes</h3>
+    <p id="cap-apple">Width x height in pixels. Exact sizes only, 1 to 10 screenshots for each device size, PNG or JPEG, no alpha channel and no transparency.</p>
+    <div class="table-wrap" tabindex="0" role="region" aria-labelledby="h-apple">
+      <table aria-labelledby="h-apple" aria-describedby="cap-apple">
+        <thead><tr><th scope="col">Set</th><th scope="col">Accepted sizes</th><th scope="col">Required</th></tr></thead>
+        <tbody>
+          <tr data-set="duo"><th scope="row">iPhone Duo</th><td><span>1398 x 2034</span>, <span>2034 x 1398</span>, <span>2007 x 2853</span>, <span>2853 x 2007</span></td><td>From April 2027, for apps using the iOS 27.1 SDK or later</td></tr>
+          <tr data-set="di-large"><th scope="row">iPhone with Dynamic Island (large display)</th><td><span>1260 x 2736</span>, <span>2736 x 1260</span>, <span>1290 x 2796</span>, <span>2796 x 1290</span>, <span>1320 x 2868</span>, <span>2868 x 1320</span></td><td>See the note below</td></tr>
+          <tr data-set="face-large"><th scope="row">iPhone with Face ID (large display)</th><td><span>1284 x 2778</span>, <span>2778 x 1284</span>, <span>1242 x 2688</span>, <span>2688 x 1242</span></td><td>If the large Dynamic Island set is missing</td></tr>
+          <tr data-set="di-medium"><th scope="row">iPhone with Dynamic Island (medium display)</th><td><span>1179 x 2556</span>, <span>2556 x 1179</span>, <span>1206 x 2622</span>, <span>2622 x 1206</span></td><td>Yes, in Apple's list of required sizes</td></tr>
+          <tr data-set="face-medium"><th scope="row">iPhone with Face ID (medium display)</th><td><span>1170 x 2532</span>, <span>2532 x 1170</span>, <span>1125 x 2436</span>, <span>2436 x 1125</span>, <span>1080 x 2340</span>, <span>2340 x 1080</span></td><td>No</td></tr>
+          <tr data-set="home-large"><th scope="row">iPhone with Home Button (large display)</th><td><span>1242 x 2208</span>, <span>2208 x 1242</span></td><td>No</td></tr>
+          <tr data-set="home-medium"><th scope="row">iPhone with Home Button (medium display)</th><td><span>750 x 1334</span>, <span>1334 x 750</span></td><td>No</td></tr>
+          <tr data-set="home-4"><th scope="row">iPhone with Home Button (4&quot; display)</th><td><span>640 x 1096</span>, <span>640 x 1136</span>, <span>1136 x 600</span>, <span>1136 x 640</span></td><td>No</td></tr>
+          <tr data-set="home-35"><th scope="row">iPhone with Home Button (3.5&quot; display)</th><td><span>640 x 920</span>, <span>640 x 960</span>, <span>960 x 600</span>, <span>960 x 640</span></td><td>No</td></tr>
+          <tr data-set="ipad-13"><th scope="row">iPad 13&quot; display</th><td><span>2064 x 2752</span>, <span>2752 x 2064</span>, <span>2048 x 2732</span>, <span>2732 x 2048</span></td><td>Yes, if the app runs on iPad</td></tr>
+          <tr data-set="ipad-129"><th scope="row">iPad 12.9&quot; display</th><td><span>2048 x 2732</span>, <span>2732 x 2048</span></td><td>No</td></tr>
+          <tr data-set="ipad-11"><th scope="row">iPad 11&quot; display</th><td><span>1488 x 2266</span>, <span>2266 x 1488</span>, <span>1512 x 2316</span>, <span>2316 x 1512</span>, <span>1668 x 2420</span>, <span>2420 x 1668</span>, <span>1668 x 2388</span>, <span>2388 x 1668</span>, <span>1640 x 2360</span>, <span>2360 x 1640</span></td><td>No</td></tr>
+          <tr data-set="ipad-105"><th scope="row">iPad 10.5&quot; display</th><td><span>1668 x 2224</span>, <span>2224 x 1668</span></td><td>No</td></tr>
+          <tr data-set="ipad-97"><th scope="row">iPad 9.7&quot; display</th><td><span>1536 x 2008</span>, <span>1536 x 2048</span>, <span>2048 x 1496</span>, <span>2048 x 1536</span>, <span>768 x 1004</span>, <span>768 x 1024</span>, <span>1024 x 748</span>, <span>1024 x 768</span></td><td>No</td></tr>
+          <tr data-set="mac"><th scope="row">Mac</th><td><span>1280 x 800</span>, <span>1440 x 900</span>, <span>2560 x 1600</span>, <span>2880 x 1800</span></td><td>For Mac apps</td></tr>
+          <tr data-set="tv"><th scope="row">Apple TV</th><td><span>1920 x 1080</span>, <span>3840 x 2160</span></td><td>For Apple TV apps</td></tr>
+          <tr data-set="vision"><th scope="row">Apple Vision Pro</th><td><span>3840 x 2160</span></td><td>For Vision Pro apps</td></tr>
+          <tr data-set="watch"><th scope="row">Apple Watch</th><td><span>422 x 514</span>, <span>410 x 502</span>, <span>416 x 496</span>, <span>396 x 484</span>, <span>368 x 448</span>, <span>312 x 390</span></td><td>For Apple Watch apps</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Apple's page says two things about iPhone. Its list of required sizes names the medium Dynamic Island set. The entry for the large Face ID set says that set is required when the large Dynamic Island one is missing. One medium and one large screenshot cover both.</p>
+    <p class="small">Source: <a href="https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications/">Screenshot specifications, App Store Connect Help</a>, read on December 28, 2026.</p>
+    <h3 id="h-play">Google Play sizes</h3>
+    <p id="cap-play">Google gives limits and shapes, not one exact size. JPEG or 24-bit PNG with no alpha, up to 8 MB each.</p>
+    <div class="table-wrap" tabindex="0" role="region" aria-labelledby="h-play">
+      <table aria-labelledby="h-play" aria-describedby="cap-play">
+        <thead><tr><th scope="col">Set</th><th scope="col">Shape and size</th><th scope="col">How many</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Phone</th><td>Each side 320 to 3,840 px. The long side is at most 2.3 times the short side.</td><td>2 to 8</td></tr>
+          <tr><th scope="row">Foldable</th><td>Exactly 1:1, 4:3, 10:16 or 16:10. Google's guide starts at 320 px and its help page at 960 px, so use 960 px or more on each side, up to 3,840 px.</td><td>3 to 8, with at least one each of 1:1, 4:3 and 10:16. Required from April 2027.</td></tr>
+          <tr><th scope="row">Tablet, 7-inch and 10-inch</th><td>Each side 1,080 to 3,840 px. The long side is at most 2.3 times the short side.</td><td>Up to 8 for each</td></tr>
+          <tr><th scope="row">Chromebook and desktop</th><td>Exactly 16:9 and 1,920 to 7,680 px wide, or exactly 9:16 and 1,080 to 4,320 px wide.</td><td>4 to 8</td></tr>
+          <tr><th scope="row">Wear OS</th><td>Exactly 1:1. The help page gives 384 x 384 px as the smallest size in its watch face section.</td><td>At least 1 for a Wear OS app</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">Sources, read on December 28, 2026: <a href="https://developer.android.com/google/play/requirements/screenshots-android-cli">Capture app screenshots for Google Play</a>, <a href="https://developer.android.com/docs/quality-guidelines/wear-app-quality">Wear OS app quality</a> and <a href="https://developer.android.com/blog/posts/google-play-adaptive-quality-standards">the foldable announcement</a>. The file format, the 8 MB limit, 960 px and 384 px are from <a href="https://support.google.com/googleplay/android-developer/answer/9866151?hl=en">Add preview assets</a>, which we read only as search excerpts. Check those four there.</p>
+
+    <h2 id="limits">What this does not check</h2>
+    <ul class="facts">
+      <li>What the pictures show. Apple can reject screenshots that do not show the app in use. See <a href="/app-review-rescue-site/library/guideline-2-3-3/">guideline 2.3.3</a>.</li>
+      <li>Android TV, Android Automotive OS and Android XR screenshots, app previews, icons and the feature graphic.</li>
+      <li>What the store decides. A fit here means the size and format match the table. It is not an approval.</li>
+    </ul>
+
+    <h2 id="help">Get a written plan for your notice</h2>
+    <div class="price-card" data-checkout>
+      <p class="price"><span class="amount">$399</span> <span class="unit">per rejection notice</span></p>
+      <p>Send one notice. Within 2 business days you get a written PDF: what the guideline or policy asks, the most likely cause in your build or listing, the fixes in order, and a reply to paste. If the same build is rejected again within 30 days, one follow-up is free.</p>
+      <p class="cta-row"><span data-checkout-on><a class="button" data-buy href="https://buy.stripe.com/00w5kD2FV0pt0dFcCm18c00">Buy a report, $399</a></span> <a class="button button-quiet" href="/app-review-rescue-site/sample/">Read a sample report</a></p>
+      <p class="small">By paying, you accept the <a href="/app-review-rescue-site/terms/">terms and refund policy</a>.</p>
+      <p class="notice" data-checkout-test hidden>Test mode. No real charge is made.</p>
+      <p class="small">We are not Apple or Google, and no one outside them can promise approval. <a href="/app-review-rescue-site/terms/#refunds">Refund rules</a>.</p>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>App Review Rescue is a service of MC AI Studio LLC, 442 Lorimer St PMB 283, Brooklyn, NY 11206.</p>
+      <p>Not affiliated with or endorsed by Apple Inc. or Google LLC. App Store is a service mark of Apple Inc. Google Play is a trademark of Google LLC.</p>
+      <p><a href="/app-review-rescue-site/terms/">Terms and refunds</a> &middot; <a href="/app-review-rescue-site/privacy/">Privacy</a></p>
+      <p>&copy; 2026 MC AI Studio LLC</p>
+    </div>
+  </footer>
+</body>
+</html>
