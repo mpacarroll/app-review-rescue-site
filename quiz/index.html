@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Would App Review reject it? A ten-app quiz | App Review Rescue</title>
+  <meta name="description" content="Ten made-up apps, and one question each: would App Review likely reject it? A short quiz with Apple's own rules and a link to each one.">
+  <link rel="canonical" href="https://mpacarroll.github.io/app-review-rescue-site/quiz/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Would App Review reject it? A ten-app quiz">
+  <meta property="og:description" content="Ten made-up apps, and one question each: would App Review likely reject it? A short quiz with Apple's own rules and a link to each one.">
+  <meta property="og:url" content="https://mpacarroll.github.io/app-review-rescue-site/quiz/">
+  <link rel="icon" href="/app-review-rescue-site/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/app-review-rescue-site/style.css">
+  <link rel="stylesheet" href="/app-review-rescue-site/quiz/quiz.css">
+  <script src="/app-review-rescue-site/quiz/quiz.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/app-review-rescue-site/">App Review Rescue</a>
+      <nav aria-label="Main">
+        <a href="/app-review-rescue-site/#how">How it works</a>
+        <a href="/app-review-rescue-site/sample/">Sample report</a>
+        <a href="/app-review-rescue-site/#price">Price</a>
+        <a href="/app-review-rescue-site/guides/">Guides</a>
+        <a href="/app-review-rescue-site/library/">Library</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap prose">
+    <h1>Would App Review reject it?</h1>
+    <p class="lede">Ten made-up apps. You are the reviewer. If a card does not mention a problem, assume there is none.</p>
+    <div class="quiz" id="quiz">
+      <div class="quiz-bar" id="quiz-bar" hidden>
+        <p class="quiz-count" id="quiz-count"></p>
+        <div class="quiz-pips" id="quiz-pips" aria-hidden="true"></div>
+      </div>
+      <article class="quiz-card" id="app-soup" data-answer="reject">
+        <div class="quiz-top">
+          <svg class="quiz-icon" viewBox="0 0 48 48" width="56" height="56" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 23h34a17 17 0 0 1-34 0z"/><path d="M16 40h16"/><path d="M17 17c-3-4 3-5 0-9M24 17c-3-4 3-5 0-9M31 17c-3-4 3-5 0-9"/></svg>
+          <div>
+            <p class="quiz-kicker">Made-up submission 1 of 10</p>
+            <h2 class="quiz-name">Soup of the Day</h2>
+          </div>
+        </div>
+        <p class="quiz-what">Shows a cafe's website inside an app frame.</p>
+        <ul class="quiz-facts">
+          <li>There is nothing else in the app.</li>
+          <li>The website is quite good. So is the soup.</li>
+        </ul>
+        <details class="quiz-answer">
+          <summary>Show the answer</summary>
+          <div class="quiz-why">
+          <h3 class="quiz-verdict"><span class="quiz-stamp quiz-stamp-reject">Likely rejected</span></h3>
+          <p>A website in a frame is the case this rule names. A nice website does not change that.</p>
+          <blockquote cite="https://developer.apple.com/app-store/review/guidelines/#4.2"><p>Your app should include features, content, and UI that elevate it beyond a repackaged website.</p></blockquote>
+          <p class="small">From <a href="https://developer.apple.com/app-store/review/guidelines/#4.2">Apple's guideline 4.2</a></p>
+          <p>What could help: something a web page does not do, such as saved orders or an alert when the lentil is back.</p>
+          <p class="quiz-guide">Our page on it: <a href="/app-review-rescue-site/guides/guideline-4-2-minimum-functionality/">Guideline 4.2 rejection: minimum functionality</a></p>
+          </div>
+        </details>
+      </article>
+      <article class="quiz-card" id="app-socks" data-answer="fine">
+        <div class="quiz-top">
+          <svg class="quiz-icon" viewBox="0 0 48 48" width="56" height="56" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6h13v20c0 3-1 5-3 7l-6 6c-3 3-8 3-10 0s-2-7 1-9l5-5z"/><path d="M18 13h13"/><path d="M22 39c-1-4 1-8 5-8"/></svg>
+          <div>
+            <p class="quiz-kicker">Made-up submission 2 of 10</p>
+            <h2 class="quiz-name">Sock Weather</h2>
+          </div>
+        </div>
+        <p class="quiz-what">Looks at your forecast and offers to mail you suitable socks.</p>
+        <ul class="quiz-facts">
+          <li>Real socks, in an envelope, for $9 a pair.</li>
+          <li>You pay with Apple Pay. There is no in-app purchase anywhere.</li>
+        </ul>
+        <details class="quiz-answer">
+          <summary>Show the answer</summary>
+          <div class="quiz-why">
+          <h3 class="quiz-verdict"><span class="quiz-stamp quiz-stamp-fine">Likely fine</span></h3>
+          <p>In-app purchase is for digital things used in the app. Socks go on feet. For goods that ship, Apple requires a different way to pay.</p>
+          <blockquote cite="https://developer.apple.com/app-store/review/guidelines/#3.1.3e"><p>If your app enables people to purchase physical goods or services that will be consumed outside of the app, you must use purchase methods other than in-app purchase to collect those payments, such as Apple Pay or traditional credit card entry.</p></blockquote>
+          <p class="small">From <a href="https://developer.apple.com/app-store/review/guidelines/#3.1.3e">Apple's guideline 3.1.3(e)</a></p>
+          <p>What could sink it: selling the socks through in-app purchase, or selling a digital sock without it.</p>
+          <p class="quiz-guide">Our page on it: <a href="/app-review-rescue-site/guides/guideline-3-1-1-in-app-purchase/">Guideline 3.1.1 rejection: what has to use in-app purchase</a></p>
+          </div>
+        </details>
+      </article>
+      <article class="quiz-card" id="app-uncle" data-answer="reject">
+        <div class="quiz-top">
+          <svg class="quiz-icon" viewBox="0 0 48 48" width="56" height="56" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M24 43S9 30 9 19a15 15 0 0 1 30 0c0 11-15 24-15 24z"/><path d="M18 17h.1M30 17h.1"/><path d="M16 24c3-3 6-2 8 0 2-2 5-3 8 0"/></svg>
+          <div>
+            <p class="quiz-kicker">Made-up submission 3 of 10</p>
+            <h2 class="quiz-name">Where Is My Uncle</h2>
+          </div>
+        </div>
+        <p class="quiz-what">Shows your uncle moving around a live map.</p>
+        <ul class="quiz-facts">
+          <li>The app does not know where your uncle is. It makes the dot up.</li>
+          <li>The first screen says "for entertainment purposes only".</li>
+        </ul>
+        <details class="quiz-answer">
+          <summary>Show the answer</summary>
+          <div class="quiz-why">
+          <h3 class="quiz-verdict"><span class="quiz-stamp quiz-stamp-reject">Likely rejected</span></h3>
+          <p>A label does not rescue a fake tracker. The same rule calls out fake location trackers by name, then closes this exact exit.</p>
+          <blockquote cite="https://developer.apple.com/app-store/review/guidelines/#1.1.6"><p>Stating that the app is “for entertainment purposes” won’t overcome this guideline.</p></blockquote>
+          <p class="small">From <a href="https://developer.apple.com/app-store/review/guidelines/#1.1.6">Apple's guideline 1.1.6</a></p>
+          <p>What could help: a real location, shared by an uncle who agreed to it.</p>
+          </div>
+        </details>
+      </article>
+      <article class="quiz-card" id="app-hedge" data-answer="fine">
+        <div class="quiz-top">
+          <svg class="quiz-icon" viewBox="0 0 48 48" width="56" height="56" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5c7 0 11 5 9 10 6 1 8 9 3 13 2 6-4 9-12 9s-14-3-12-9c-5-4-3-12 3-13-2-5 2-10 9-10z"/><path d="M24 37v7M17 44h14"/><path d="M20 15h.1M28 20h.1M19 25h.1M28 29h.1"/></svg>
+          <div>
+            <p class="quiz-kicker">Made-up submission 4 of 10</p>
+            <h2 class="quiz-name">Hedge Log</h2>
+          </div>
+        </div>
+        <p class="quiz-what">Tracks the shape of your hedge, week by week.</p>
+        <ul class="quiz-facts">
+          <li>It works without an account. You can sign up to sync hedges between devices.</li>
+          <li>Sign-up is the app's own email and password. There is no Sign in with Apple. You can delete the account in Settings.</li>
+        </ul>
+        <details class="quiz-answer">
+          <summary>Show the answer</summary>
+          <div class="quiz-why">
+          <h3 class="quiz-verdict"><span class="quiz-stamp quiz-stamp-fine">Likely fine</span></h3>
+          <p>The rule on login services starts when an app uses someone else's login, such as a social network's. An app with only its own accounts is on Apple's list of exceptions.</p>
+          <blockquote cite="https://developer.apple.com/app-store/review/guidelines/#4.8"><p>Your app exclusively uses your company’s own account setup and sign-in systems.</p></blockquote>
+          <p class="small">From <a href="https://developer.apple.com/app-store/review/guidelines/#4.8">Apple's guideline 4.8</a></p>
+          <p>What could sink it: adding one social login button and no private option beside it.</p>
+          <p class="quiz-guide">Our page on it: <a href="/app-review-rescue-site/library/guideline-4-8/">Guideline 4.8: Login services</a></p>
+          </div>
+        </details>
+      </article>
+      <article class="quiz-card" id="app-moss" data-answer="reject">
+        <div class="quiz-top">
+          <svg class="quiz-icon" viewBox="0 0 48 48" width="56" height="56" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 6h24a3 3 0 0 1 3 3v30a3 3 0 0 1-3 3H11z"/><path d="M17 6v36"/><path d="M22 27c0-4 5-4 5-1 1-3 6-2 5 2 2 1 1 4-1 4h-8c-3 0-3-4-1-5z"/><path d="M23 14h9"/></svg>
+          <div>
+            <p class="quiz-kicker">Made-up submission 5 of 10</p>
+            <h2 class="quiz-name">Moss Diary</h2>
+          </div>
+        </div>
+        <p class="quiz-what">A shared journal for people who raise moss.</p>
+        <ul class="quiz-facts">
+          <li>You make an account in the app, in about ten seconds.</li>
+          <li>To delete it, you email the moss team and wait. Moss people are not fast.</li>
+        </ul>
+        <details class="quiz-answer">
+          <summary>Show the answer</summary>
+          <div class="quiz-why">
+          <h3 class="quiz-verdict"><span class="quiz-stamp quiz-stamp-reject">Likely rejected</span></h3>
+          <p>Easy in, slow out. If people can make an account in the app, the way to delete it has to be in the app too. An email address is not that.</p>
+          <blockquote cite="https://developer.apple.com/app-store/review/guidelines/#5.1.1v"><p>If your app supports account creation, you must also offer account deletion within the app.</p></blockquote>
+          <p class="small">From <a href="https://developer.apple.com/app-store/review/guidelines/#5.1.1v">Apple's guideline 5.1.1(v)</a></p>
+          <p>What could help: a Delete account button in Settings that works.</p>
+          <p class="quiz-guide">Our page on it: <a href="/app-review-rescue-site/guides/guideline-5-1-1-privacy/">Guideline 5.1.1 rejection: privacy policy and data collection</a></p>
+          </div>
+        </details>
+      </article>
+      <article class="quiz-card" id="app-parrot" data-answer="reject">
+        <div class="quiz-top">
+          <svg class="quiz-icon" viewBox="0 0 48 48" width="56" height="56" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 42V19a11 11 0 0 1 22 0v2c0 12-9 21-22 21z"/><path d="M15 17c-5 0-8 3-7 9 3 0 5-1 7-3"/><path d="M22 17h.1"/><path d="M24 26c5 0 8 2 9 6"/></svg>
+          <div>
+            <p class="quiz-kicker">Made-up submission 6 of 10</p>
+            <h2 class="quiz-name">Parrot Portal</h2>
+          </div>
+        </div>
+        <p class="quiz-what">Vet records and vocabulary lists for parrot owners.</p>
+        <ul class="quiz-facts">
+          <li>The first screen is a sign-in form, and nothing works until you are past it.</li>
+          <li>The notes to App Review say, in full: "Ask the parrot."</li>
+        </ul>
+        <details class="quiz-answer">
+          <summary>Show the answer</summary>
+          <div class="quiz-why">
+          <h3 class="quiz-verdict"><span class="quiz-stamp quiz-stamp-reject">Likely rejected</span></h3>
+          <p>Nobody at App Review has the parrot. If they cannot sign in, they cannot check the app, so a login needs a working test account in the notes.</p>
+          <blockquote cite="https://developer.apple.com/app-store/review/guidelines/#2.1"><p>include demo account info (and turn on your back-end service!) if your app includes a login</p></blockquote>
+          <p class="small">From <a href="https://developer.apple.com/app-store/review/guidelines/#2.1">Apple's guideline 2.1(a)</a></p>
+          <p>What could help: a demo account that works, with a few made-up parrots already in it.</p>
+          <p class="quiz-guide">Our page on it: <a href="/app-review-rescue-site/guides/guideline-2-1-demo-account/">Guideline 2.1 rejection: demo account and sign-in problems</a></p>
+          </div>
+        </details>
+      </article>
+      <article class="quiz-card" id="app-cloud" data-answer="fine">
+        <div class="quiz-top">
+          <svg class="quiz-icon" viewBox="0 0 48 48" width="56" height="56" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 36a8 8 0 0 1-1-16 11 11 0 0 1 21-2 9 9 0 0 1 1 18z"/><path d="M17 22l5 2M31 22l-5 2"/><path d="M20 31c2-2 6-2 8 0"/></svg>
+          <div>
+            <p class="quiz-kicker">Made-up submission 7 of 10</p>
+            <h2 class="quiz-name">Cloud Grudge</h2>
+          </div>
+        </div>
+        <p class="quiz-what">Keeps a list of clouds that have wronged you.</p>
+        <ul class="quiz-facts">
+          <li>Every App Store screenshot has a large caption on top and an arrow drawn over the app.</li>
+          <li>One caption reads "Tap here to hold the grudge". The app behind it is real and current.</li>
+        </ul>
+        <details class="quiz-answer">
+          <summary>Show the answer</summary>
+          <div class="quiz-why">
+          <h3 class="quiz-verdict"><span class="quiz-stamp quiz-stamp-fine">Likely fine</span></h3>
+          <p>Screenshots do not have to be bare. They have to show the app in use, and captions and arrows on top are allowed.</p>
+          <blockquote cite="https://developer.apple.com/app-store/review/guidelines/#2.3.3"><p>They may also include text and image overlays</p></blockquote>
+          <p class="small">From <a href="https://developer.apple.com/app-store/review/guidelines/#2.3.3">Apple's guideline 2.3.3</a></p>
+          <p>What could sink it: five screenshots of the logo, the sign-in page and an angry sky.</p>
+          <p class="quiz-guide">Our page on it: <a href="/app-review-rescue-site/guides/guideline-2-3-accurate-metadata/">Guideline 2.3 rejection: accurate metadata</a></p>
+          </div>
+        </details>
+      </article>
+      <article class="quiz-card" id="app-goose" data-answer="reject">
+        <div class="quiz-top">
+          <svg class="quiz-icon" viewBox="0 0 48 48" width="56" height="56" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 9c5-3 10 0 9 6-1 5-4 7-3 11"/><path d="M13 9l-6 3 6 2"/><path d="M19 26c6-4 13-2 22-6-1 11-7 17-16 17-7 0-10-6-6-11z"/><path d="M24 37v6M30 36v7"/><path d="M16 11h.1"/></svg>
+          <div>
+            <p class="quiz-kicker">Made-up submission 8 of 10</p>
+            <h2 class="quiz-name">Downward Goose</h2>
+          </div>
+        </div>
+        <p class="quiz-what">Live yoga by video. Bring your own goose.</p>
+        <ul class="quiz-facts">
+          <li>One teacher, thirty students, thirty geese, all in real time.</li>
+          <li>You pay $12 a class on a card form inside the app. There is no in-app purchase.</li>
+        </ul>
+        <details class="quiz-answer">
+          <summary>Show the answer</summary>
+          <div class="quiz-why">
+          <h3 class="quiz-verdict"><span class="quiz-stamp quiz-stamp-reject">Likely rejected</span></h3>
+          <p>A live class with a real teacher feels like it should be exempt. The exemption is for one person and one other person. A class is one to many, so it needs in-app purchase.</p>
+          <blockquote cite="https://developer.apple.com/app-store/review/guidelines/#3.1.3d"><p>One-to-few and one-to-many real-time services must use in-app purchase.</p></blockquote>
+          <p class="small">From <a href="https://developer.apple.com/app-store/review/guidelines/#3.1.3d">Apple's guideline 3.1.3(d)</a></p>
+          <p>What could help: in-app purchase for classes. Private lessons, one teacher and one student, may use the card form. Rules on links to a web checkout differ by country.</p>
+          <p class="quiz-guide">Our page on it: <a href="/app-review-rescue-site/guides/guideline-3-1-1-in-app-purchase/">Guideline 3.1.1 rejection: what has to use in-app purchase</a></p>
+          </div>
+        </details>
+      </article>
+      <article class="quiz-card" id="app-toad" data-answer="fine">
+        <div class="quiz-top">
+          <svg class="quiz-icon" viewBox="0 0 48 48" width="56" height="56" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 27c0-7 6-11 15-11s15 4 15 11-6 10-15 10S9 34 9 27z"/><path d="M12 19a5 5 0 1 1 8-3M36 19a5 5 0 1 0-8-3"/><path d="M15 27c5 5 13 5 18 0"/><path d="M5 43c4-3 7 0 10 0s6-3 9 0 6-3 9 0 6-3 10 0"/></svg>
+          <div>
+            <p class="quiz-kicker">Made-up submission 9 of 10</p>
+            <h2 class="quiz-name">Tide Toad</h2>
+          </div>
+        </div>
+        <p class="quiz-what">A free tide table, read to you by a toad.</p>
+        <ul class="quiz-facts">
+          <li>A tip jar buys the toad an imaginary fly, through in-app purchase.</li>
+          <li>The fly unlocks nothing. The toad says thank you.</li>
+        </ul>
+        <details class="quiz-answer">
+          <summary>Show the answer</summary>
+          <div class="quiz-why">
+          <h3 class="quiz-verdict"><span class="quiz-stamp quiz-stamp-fine">Likely fine</span></h3>
+          <p>Asking for a tip is allowed, even when the buyer gets nothing but thanks. It goes through in-app purchase, as this one does.</p>
+          <blockquote cite="https://developer.apple.com/app-store/review/guidelines/#3.1.1"><p>Apps may use in-app purchase currencies to enable customers to “tip” the developer or digital content providers in the app.</p></blockquote>
+          <p class="small">From <a href="https://developer.apple.com/app-store/review/guidelines/#3.1.1">Apple's guideline 3.1.1</a></p>
+          <p>What could sink it: sending people from the tip jar to a card form of the app's own.</p>
+          <p class="quiz-guide">Our page on it: <a href="/app-review-rescue-site/guides/guideline-3-1-1-in-app-purchase/">Guideline 3.1.1 rejection: what has to use in-app purchase</a></p>
+          </div>
+        </details>
+      </article>
+      <article class="quiz-card" id="app-bench" data-answer="reject">
+        <div class="quiz-top">
+          <svg class="quiz-icon" viewBox="0 0 48 48" width="56" height="56" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14h36M6 21h36M5 29h38"/><path d="M10 29v11M38 29v11M10 14v15M38 14v15"/></svg>
+          <div>
+            <p class="quiz-kicker">Made-up submission 10 of 10</p>
+            <h2 class="quiz-name">Good Benches of Tulsa</h2>
+          </div>
+        </div>
+        <p class="quiz-what">Every bench in Tulsa, rated for shade and view.</p>
+        <ul class="quiz-facts">
+          <li>Careful work, and it runs well.</li>
+          <li>The same developer has Good Benches of Boise, Good Benches of Fargo and 38 more. Same app, different benches.</li>
+        </ul>
+        <details class="quiz-answer">
+          <summary>Show the answer</summary>
+          <div class="quiz-why">
+          <h3 class="quiz-verdict"><span class="quiz-stamp quiz-stamp-reject">Likely rejected</span></h3>
+          <p>Nothing is wrong with the app. The trouble is that it is one product with 41 listings. Apple's own example is a map app for every city.</p>
+          <blockquote cite="https://developer.apple.com/app-store/review/guidelines/#4.3"><p>Don’t create multiple Bundle IDs of the same app</p></blockquote>
+          <p class="small">From <a href="https://developer.apple.com/app-store/review/guidelines/#4.3">Apple's guideline 4.3(a)</a></p>
+          <p>What could help: one Good Benches app, with the cities inside it.</p>
+          <p class="quiz-guide">Our page on it: <a href="/app-review-rescue-site/guides/guideline-4-3a-spam/">What Guideline 4.3(a) Spam means, and what to do next</a></p>
+          </div>
+        </details>
+      </article>
+      <div class="quiz-end" id="quiz-end">
+        <div id="quiz-result" hidden>
+          <h2 class="quiz-score" id="quiz-score" tabindex="-1"></h2>
+          <p id="quiz-line"></p>
+          <div id="quiz-missed" hidden>
+            <h3>The ones you missed</h3>
+            <ul class="quiz-missed" id="quiz-missed-list"></ul>
+          </div>
+          <label for="quiz-share-text">Your result, with no spoilers</label>
+          <textarea class="quiz-share-text" id="quiz-share-text" rows="5" readonly spellcheck="false"></textarea>
+          <p class="cta-row">
+            <button type="button" id="quiz-copy">Copy result</button>
+            <button type="button" class="button-quiet" id="quiz-share" hidden>Share</button>
+            <button type="button" class="button-quiet" id="quiz-again">Play again</button>
+          </p>
+          <p class="small quiz-status" id="quiz-status" role="status"></p>
+        </div>
+        <p class="small">Holding a real rejection notice? <a href="/app-review-rescue-site/">App Review Rescue</a> is a written report on one notice for $399, sent within 2 business days. No one outside Apple can promise approval.</p>
+      </div>
+    </div>
+    <div class="quiz-notes">
+      <h2>How the answers were picked</h2>
+      <p>The answers say "likely" because only Apple decides. Each one rests on the line quoted from <a href="https://developer.apple.com/app-store/review/guidelines/">Apple's App Store Review Guidelines</a>, read on December 28, 2026. That version was last updated on October 16, 2026. Apple changes the rules, so read the current text before you act on one.</p>
+      <p>The apps, developers and geese are invented. If a name matches a real app, that is an accident. Your answers stay on this page and are not saved.</p>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>App Review Rescue is a service of MC AI Studio LLC, 442 Lorimer St PMB 283, Brooklyn, NY 11206.</p>
+      <p>Not affiliated with or endorsed by Apple Inc. or Google LLC. App Store is a service mark of Apple Inc. Google Play is a trademark of Google LLC.</p>
+      <p><a href="/app-review-rescue-site/terms/">Terms and refunds</a> &middot; <a href="/app-review-rescue-site/privacy/">Privacy</a></p>
+      <p>&copy; 2026 MC AI Studio LLC</p>
+    </div>
+  </footer>
+</body>
+</html>
