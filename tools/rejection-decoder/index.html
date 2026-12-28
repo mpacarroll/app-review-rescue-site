@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>App rejection decoder: which rule is your notice about? | App Review Rescue</title>
+  <meta name="description" content="Paste an App Store or Google Play rejection notice and see which rule it is about, in plain words. Free, and the text stays in your browser.">
+  <link rel="canonical" href="https://mpacarroll.github.io/app-review-rescue-site/tools/rejection-decoder/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="App rejection decoder: which rule is your notice about?">
+  <meta property="og:description" content="Paste an App Store or Google Play rejection notice and see which rule it is about, in plain words. Free, and the text stays in your browser.">
+  <meta property="og:url" content="https://mpacarroll.github.io/app-review-rescue-site/tools/rejection-decoder/">
+  <link rel="icon" href="/app-review-rescue-site/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/app-review-rescue-site/style.css">
+  <script src="/app-review-rescue-site/config.js" defer></script>
+  <script src="/app-review-rescue-site/checkout.js" defer></script>
+  <script src="/app-review-rescue-site/decoder-rules.js" defer></script>
+  <script src="/app-review-rescue-site/decoder.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/app-review-rescue-site/">App Review Rescue</a>
+      <nav aria-label="Main">
+        <a href="/app-review-rescue-site/#how">How it works</a>
+        <a href="/app-review-rescue-site/sample/">Sample report</a>
+        <a href="/app-review-rescue-site/#price">Price</a>
+        <a href="/app-review-rescue-site/guides/" aria-current="page">Guides</a>
+        <a href="/app-review-rescue-site/library/">Library</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap prose">
+    <p class="small"><a href="/app-review-rescue-site/guides/">Guides</a> / Rejection decoder</p>
+    <h1>Which rule is your rejection about?</h1>
+    <p class="lede">Paste the notice from App Store Connect or Play Console. You get the rule in plain words, what usually causes it, and the guide to read next.</p>
+    <p><strong>The text stays in your browser.</strong> This page does not send it anywhere or save it. It matches words against a list and uses no AI. It is free, with no sign-up.</p>
+    <noscript><p class="notice">The decoder needs JavaScript. Without it, find your rule in the <a href="/app-review-rescue-site/guides/">guides</a> or the <a href="/app-review-rescue-site/library/">library</a>.</p></noscript>
+    <form id="decoder" hidden>
+      <div class="field">
+        <label for="notice">Your rejection notice</label>
+        <span class="hint" id="notice-hint">The whole message works best. The line that names the guideline or policy matters most.</span>
+        <textarea id="notice" rows="9" aria-describedby="notice-hint" spellcheck="false" autocomplete="off"></textarea>
+      </div>
+      <p class="cta-row"><button type="submit">Decode the notice</button> <button type="button" id="clear" class="button-quiet">Clear</button></p>
+    </form>
+    <div id="result" role="region" aria-labelledby="result-title" hidden></div>
+    <h2 id="limits">What this can and cannot tell you</h2>
+    <ul class="facts">
+      <li>If the notice names a guideline number, that is what you see. The number is right even when the reason in the notice is short.</li>
+      <li>If there is no number, it goes by the wording. That is a guess.</li>
+      <li>It cannot see your app, so it cannot say what is wrong in your build. Repeat the reviewer's steps before you change anything.</li>
+      <li>It covers 26 rules. Read the store's own page for the current wording.</li>
+    </ul>
+    <p>Next, work through the free <a href="/app-review-rescue-site/checklist/">rejection notice checklist</a>, or look at <a href="/app-review-rescue-site/guides/">all 20 guides</a>.</p>
+
+    <h2 id="help">Get a written plan for your notice</h2>
+    <div class="price-card" data-checkout>
+      <p class="price"><span class="amount">$399</span> <span class="unit">per rejection notice</span></p>
+      <p>Send one notice. Within 2 business days you get a written PDF: what the guideline or policy asks, the most likely cause in your build or listing, the fixes in order, and a reply to paste. If the same build is rejected again within 30 days, one follow-up is free.</p>
+      <p class="cta-row"><span data-checkout-on><a class="button" data-buy href="https://buy.stripe.com/00w5kD2FV0pt0dFcCm18c00">Buy a report, $399</a></span> <a class="button button-quiet" href="/app-review-rescue-site/sample/">Read a sample report</a></p>
+      <p class="notice" data-checkout-test hidden>Test mode. No real charge is made.</p>
+      <p class="small">We are not Apple or Google, and no one outside them can promise approval. <a href="/app-review-rescue-site/terms/#refunds">Refund rules</a>.</p>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>App Review Rescue is a service of MC AI Studio LLC, 442 Lorimer St PMB 283, Brooklyn, NY 11206.</p>
+      <p>Not affiliated with or endorsed by Apple Inc. or Google LLC. App Store is a service mark of Apple Inc. Google Play is a trademark of Google LLC.</p>
+      <p><a href="/app-review-rescue-site/terms/">Terms and refunds</a> &middot; <a href="/app-review-rescue-site/privacy/">Privacy</a></p>
+      <p>&copy; 2026 MC AI Studio LLC</p>
+    </div>
+  </footer>
+</body>
+</html>
