@@ -1,0 +1,78 @@
+/* Paywall check (hq#2783). Uses the colors in style.css. */
+html { scroll-padding-bottom: 8rem; }
+.pw { --ok: #1c6b3a; --bad: var(--error); }
+@media (prefers-color-scheme: dark) { .pw { --ok: #8fdcab; } }
+.pw > h2 { margin-top: 40px; }
+.pw > p { max-width: 44rem; }
+.pw > .prose { margin-top: 40px; }
+.pw-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.pw-cols { display: grid; gap: 24px; }
+.pw-cols > *, .pw-own-cols > * { min-width: 0; }
+
+.pw-phone { background: var(--surface); border: 8px solid var(--silver); border-radius: 36px; padding: 14px 18px 18px; max-width: 20rem; margin: 0 auto; min-height: 31rem; display: flex; flex-direction: column; text-align: center; line-height: 1.4; }
+.pw-phone p { margin: 0 0 8px; }
+.pw-phone .pw-top { min-height: 32px; text-align: left; margin: 0; }
+.pw-x { display: inline-flex; width: 32px; height: 32px; align-items: center; justify-content: center; border-radius: 50%; background: var(--code-bg); font-size: 1.3rem; line-height: 1; }
+.pw-phone .pw-title { font-size: 1.4rem; font-weight: 700; margin-bottom: 2px; }
+.pw-phone .pw-length, .pw-phone .pw-small { color: var(--muted); font-size: 0.95rem; }
+.pw-phone ul { text-align: left; margin: 6px 0 14px; padding-left: 20px; font-size: 0.95rem; }
+.pw-phone .pw-big { font-size: 1.6rem; font-weight: 700; margin: auto 0 0; }
+.pw-phone .pw-trial { font-size: 0.95rem; margin: 6px 0; }
+.pw-phone .pw-button { background: var(--accent); color: var(--accent-ink); font-weight: 600; border-radius: 12px; padding: 11px; margin: 8px 0 12px; }
+.pw-phone .pw-fine { font-size: 0.82rem; color: var(--muted); margin-bottom: 4px; }
+.pw-phone .pw-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 12px; min-height: 1.4em; font-size: 0.82rem; margin: 8px 0 0; }
+.pw-links span { text-decoration: underline; }
+.pw-listing { max-width: 20rem; margin: 12px auto 0; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; font-size: 0.88rem; line-height: 1.45; min-height: 8.4rem; }
+.pw-listing p { margin: 0 0 6px; overflow-wrap: anywhere; }
+.pw-listing-name { font-weight: 600; }
+
+.pw-list h3 { font-size: 1.2rem; margin-top: 24px; }
+.pw-list > .cta-row { margin-top: 0; }
+.pw-setup { margin-bottom: 8px; }
+.pw-setup legend { margin-bottom: 0; }
+.pw-rules { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+.pw-rules-practice { border-style: dashed; }
+.pw-rules > li { padding: 8px 14px; border-top: 1px solid var(--silver); }
+.pw-rules > li:first-child { border-top: 0; }
+.pw-head { display: flex; gap: 12px; justify-content: space-between; align-items: center; }
+.pw-name { margin: 0; font-weight: 600; }
+.pw-how { margin: 0; }
+label.pw-name { font-weight: 600; }
+.pw-status { flex: none; max-width: 7.5rem; font-size: 0.88rem; font-weight: 600; border: 1.5px solid currentColor; border-radius: 4px; padding: 1px 8px; text-align: center; line-height: 1.35; }
+.pw-status:empty { display: none; }
+.pw-met { color: var(--ok); }
+.pw-missing { color: var(--bad); background: var(--bg); border-style: dashed; }
+.pw-na { color: var(--muted); }
+.pw-rules summary { cursor: pointer; padding: 10px 0; font-size: 0.95rem; text-decoration: underline; text-underline-offset: 3px; }
+.pw-rules summary:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.pw-rules blockquote { margin: 4px 0; background: none; padding: 0 12px; }
+.pw-rules blockquote p { margin: 0; }
+.pw-rules details .small { margin: 0 0 10px; }
+
+.pw-summary { position: sticky; bottom: 0; z-index: 1; display: flex; flex-wrap: wrap; gap: 2px 24px; justify-content: space-between; align-items: center; margin-top: 16px; background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--accent); border-radius: 8px 8px 0 0; padding: 8px 14px; font-size: 0.95rem; line-height: 1.4; }
+.pw-summary p { margin: 0; }
+.pw-summary > div { flex: 1 1 18rem; }
+.pw-summary a { padding: 8px 0; }
+/* On a phone the bar stays one line high. The names are still read out, and the list marks each one. */
+@media (max-width: 40rem) {
+  .pw-summary > div { flex: 1 1 0; }
+  #pw-missing, #pw-tips { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+
+.pw-own-cols { display: grid; gap: 24px; }
+.pw-pair { display: grid; gap: 0 16px; grid-template-columns: 1fr 1fr; align-items: start; }
+.pw-error { color: var(--error); margin: 6px 0 0; font-weight: 600; }
+.pw input[aria-invalid] { border: 2px solid var(--error); }
+.pw .field .hint { margin: 6px 0 0; }
+.pw-row { margin-bottom: 16px; }
+.pw-row h4 { margin: 0; font-size: 1rem; }
+.pw-row-head { display: flex; gap: 12px; justify-content: space-between; align-items: center; }
+.pw-row-head button { padding: 6px 14px; }
+.pw-row pre { margin: 6px 0; font: inherit; }
+.pw-row .small { margin: 0; }
+
+@media (min-width: 52rem) {
+  .pw-cols { grid-template-columns: 20rem 1fr; gap: 40px; }
+  .pw-own-cols { grid-template-columns: 22rem 1fr; gap: 40px; }
+}
+@media (min-width: 52rem) and (min-height: 50rem) { .pw-side { position: sticky; top: 12px; align-self: start; } }
