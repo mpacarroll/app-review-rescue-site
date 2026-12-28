@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>App made with AI or a template rejected: what the notice means | App Review Rescue</title>
+  <meta name="description" content="You made an app with an AI tool, an app builder or a template, and App Review rejected it. What 4.2, 4.3(a) and 2.1 mean, and what you can fix without code.">
+  <link rel="canonical" href="https://mpacarroll.github.io/app-review-rescue-site/for/ai-built-apps/">
+  <meta property="og:site_name" content="App Review Rescue">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="App made with AI or a template rejected: what the notice means">
+  <meta property="og:description" content="You made an app with an AI tool, an app builder or a template, and App Review rejected it. What 4.2, 4.3(a) and 2.1 mean, and what you can fix without code.">
+  <meta property="og:url" content="https://mpacarroll.github.io/app-review-rescue-site/for/ai-built-apps/">
+  <meta property="og:image" content="https://mpacarroll.github.io/app-review-rescue-site/share/for-ai-built-apps.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="App Review Rescue. App Store and Google Play rejections: App made with AI or a template rejected: what the notice means">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="App made with AI or a template rejected: what the notice means">
+  <meta name="twitter:description" content="You made an app with an AI tool, an app builder or a template, and App Review rejected it. What 4.2, 4.3(a) and 2.1 mean, and what you can fix without code.">
+  <meta name="twitter:image" content="https://mpacarroll.github.io/app-review-rescue-site/share/for-ai-built-apps.png">
+  <meta name="twitter:image:alt" content="App Review Rescue. App Store and Google Play rejections: App made with AI or a template rejected: what the notice means">
+  <link rel="icon" href="/app-review-rescue-site/favicon-48.png" type="image/png" sizes="48x48">
+  <link rel="icon" href="/app-review-rescue-site/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/app-review-rescue-site/apple-touch-icon.png">
+  <link rel="stylesheet" href="/app-review-rescue-site/style.css">
+  <script src="/app-review-rescue-site/config.js" defer></script>
+  <script src="/app-review-rescue-site/checkout.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/app-review-rescue-site/">App Review Rescue</a>
+      <nav aria-label="Main">
+        <a href="/app-review-rescue-site/#how">How it works</a>
+        <a href="/app-review-rescue-site/sample/">Sample report</a>
+        <a href="/app-review-rescue-site/#price">Price</a>
+        <a href="/app-review-rescue-site/guides/">Guides</a>
+        <a href="/app-review-rescue-site/library/">Library</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero wrap">
+      <h1>You made an app with AI or a template, and Apple rejected it.</h1>
+      <p class="lede">You do not need to read code to answer most of a rejection notice. This page explains the words, the three rules to check first, and what you can do yourself. If the notice still makes no sense, we can write you a plan.</p>
+      <p class="offer"><strong>$399, paid once, for one notice.</strong> Written report in two business days. One free follow-up if the same build is rejected again within 30 days.</p>
+      <p class="cta-row" data-checkout>
+        <a class="button button-quiet" href="#rules">Find your rule</a>
+        <span data-checkout-on><a class="button" data-buy href="https://buy.stripe.com/00w5kD2FV0pt0dFcCm18c00">Buy a report, $399</a></span>
+      </p>
+      <p class="small">Full refund any time before we deliver. We never sign in to your accounts. Not Apple or Google, and we cannot guarantee approval.</p>
+    </section>
+
+    <div class="wrap"><div class="prose">
+    <h2 id="allowed">Is an app made with AI allowed?</h2>
+    <p>We read Apple's guidelines on December 28, 2026 and found no rule against using AI to write an app. One rule comes close, though. <strong>Guideline 4.2.6</strong> says an app from "a commercialized template or app generation service" is rejected unless the provider of the app's content submits it directly.</p>
+    <p>In plain words: if it is your business and your content, submit it from your own developer account. Do not let the tool's company or a reseller submit it for you. Apple does not say on that page which AI tools count as an app generation service, so if your notice cites 4.2.6, answer that point directly.</p>
+
+    <h2 id="words">Words in the notice</h2>
+    <dl class="faq">
+      <dt>Guideline number</dt>
+      <dd>The rule the reviewer used, such as 4.3(a). It is the most useful part of the notice. Find it before you do anything else.</dd>
+      <dt>Build, or binary</dt>
+      <dd>The finished app file your tool made and sent to Apple. Changing your project does nothing for the reviewer until you make and send a new build.</dd>
+      <dt>Bundle ID</dt>
+      <dd>The app's permanent ID, such as com.example.garden. Two apps with different bundle IDs are two apps to Apple, even if they are the same inside.</dd>
+      <dt>Metadata</dt>
+      <dd>What the store page says: name, description, keywords and screenshots. You can change this without code.</dd>
+      <dt>Demo account</dt>
+      <dd>A test sign-in you give the reviewer. If your app has a login and you leave this out, they cannot get past the first screen.</dd>
+      <dt>Back end</dt>
+      <dd>The online part that holds accounts and data. If it is asleep, over its free limit or still in test mode, the app on the phone looks broken.</dd>
+    </dl>
+
+    <h2 id="rules">Three rules to check first</h2>
+    <p>The rules are Apple's. The signs to look for are our own reading of how they apply to an app like yours. They are not Apple's figures.</p>
+
+    <h3 id="r21">2.1, App Completeness: it did not work for them</h3>
+    <p>Apple wants a final version, tested on a real device, with no placeholder text, and a demo account if there is a login. Start here, because it is often the easiest to fix.</p>
+    <ul>
+      <li><strong>Signs:</strong> it worked in the tool's preview but you never opened it on a phone. There are sample names, stock pictures or a button that does nothing. Sign-in needs a code sent to your own phone.</li>
+      <li><strong>You can do without code:</strong> install the same build on a phone, make a new account and tap every button. Write down each dead end. Check that the back end is awake and not over its limit. Put a working demo account in App Review Information.</li>
+      <li><strong>Needs your tool or a developer:</strong> removing dead screens and fixing crashes.</li>
+    </ul>
+    <p><a href="/app-review-rescue-site/guides/guideline-2-1-app-completeness/">Full guide to 2.1</a></p>
+
+    <h3 id="r42">4.2, Minimum Functionality: it does too little as an app</h3>
+    <p>Apple asks for something that goes "beyond a repackaged website". A new icon does not change that.</p>
+    <ul>
+      <li><strong>Signs:</strong> the app is your website inside a frame. It has one small feature. It is mostly text or links.</li>
+      <li><strong>You can do without code:</strong> write down what a person can do in the app that they cannot do on your site. If the list is empty, that is your answer. Decide whether a website is enough. It needs no App Review.</li>
+      <li><strong>Needs your tool or a developer:</strong> one real function in the first minute of use, such as work that is saved without a connection, or use of the camera.</li>
+    </ul>
+    <p><a href="/app-review-rescue-site/guides/guideline-4-2-minimum-functionality/">Full guide to 4.2</a></p>
+
+    <h3 id="r43">4.3(a), Spam: it looks like another app</h3>
+    <p>The published rule is about sending in the same app under several bundle IDs. Notices also go to apps that share a template or code with other people's apps, so you can get one for your first and only app.</p>
+    <ul>
+      <li><strong>Signs:</strong> the starter screens are still there. Your screenshots look like the template's. You made one app per city, team or topic.</li>
+      <li><strong>You can do without code:</strong> put your first three screens beside the template's and mark what is the same. Replace the store screenshots and description. If you have several versions, pick one to keep. Write one sentence that starts "Only this app lets you".</li>
+      <li><strong>Needs your tool or a developer:</strong> replacing the stock screens, and moving what is yours to the first screen.</li>
+    </ul>
+    <p>New colors and a new name alone rarely change the answer. <a href="/app-review-rescue-site/guides/guideline-4-3a-spam/">Full guide to 4.3(a)</a></p>
+
+    <h2 id="also">Two more things to check while you are there</h2>
+    <ul>
+      <li><strong>Accounts.</strong> If people can make an account in your app, they must be able to delete it in the app too (5.1.1(v)).</li>
+      <li><strong>AI inside the app.</strong> If your app sends what people type or upload to an outside AI service, you must say so clearly and get their permission before you share personal data (5.1.2(i)).</li>
+    </ul>
+
+    <h2 id="prompt">Words to give your AI tool</h2>
+    <p>Asking a tool to "fix the rejection" invites guesses. Ask for a list first, then choose. Fill in the brackets:</p>
+    <pre>App Review rejected this app. The notice says:
+[paste the notice]
+
+Do not change anything yet. List:
+1. Every screen or button that does nothing, or shows sample text or sample data.
+2. Every screen that is still the starter template's, unchanged.
+3. Every step that needs a sign-in, a code or an outside service, and what the person sees if it fails.
+4. Which items on this list match the words in the notice.</pre>
+    <p>Then ask for one fix at a time. When the tool says it is done, make a new build and check it on a phone yourself. "Done" from the tool is not proof. Leave passwords and keys out of what you paste.</p>
+    <p class="small">Rules read in <a href="https://developer.apple.com/app-store/review/guidelines/">Apple's App Store Review Guidelines</a> on December 28, 2026. Apple changes them from time to time, so read the current text before you act. On Google Play the rules have other names. See the <a href="/app-review-rescue-site/guides/#google-play">Google Play guides</a>.</p>
+
+    <h2 id="report">What our report adds</h2>
+    <p>This page covers what is common. A report is about your notice and your app: which cause fits, what to change first and a reply to send. The fix plan is in plain words, so you can hand it to your tool or to a developer. The <a href="/app-review-rescue-site/sample/">sample report</a> is for a made-up template app with both a 4.3(a) and a 2.1 notice.</p>
+
+    <h2 id="not">Do not buy this if</h2>
+    <ul>
+      <li>You have not been rejected yet. We work from a notice. Use the free <a href="/app-review-rescue-site/checklist/">checklist</a> and the guides.</li>
+      <li>The notice names one thing you can see is wrong, such as a demo account that does not work. Fix it and reply.</li>
+      <li>You cannot change the app, because the subscription ended or the person who built it has gone. Sort that out first, or the plan will sit unused.</li>
+      <li>You want someone to fix the app for you. We write the plan. We do not touch your project.</li>
+      <li>You want to keep the template as it is and get it through. We will not help dress up a copy.</li>
+      <li>$399 is more than the app is worth to you. The guides are free and cover the same rules.</li>
+    </ul>
+
+    <h2 id="help">Get a plan for your notice</h2>
+    <p>You send the whole notice, the app name, what it does, which kind of tool made it and what you have tried. No code and no passwords.</p>
+    <div class="price-card" data-checkout>
+      <p class="price"><span class="amount">$399</span> <span class="unit">per rejection notice</span></p>
+      <p>Send one notice. Within 2 business days you get a written PDF: what the guideline or policy asks, the most likely cause in your build or listing, the fixes in order, and a reply to paste. If the same build is rejected again within 30 days, one follow-up is free.</p>
+      <p class="cta-row"><span data-checkout-on><a class="button" data-buy href="https://buy.stripe.com/00w5kD2FV0pt0dFcCm18c00">Buy a report, $399</a></span> <a class="button button-quiet" href="/app-review-rescue-site/sample/">Read a sample report</a></p>
+      <p class="small">By paying, you accept the <a href="/app-review-rescue-site/terms/">terms and refund policy</a>.</p>
+      <p class="notice" data-checkout-test hidden>Test mode. No real charge is made.</p>
+      <p class="small">We are not Apple or Google, and no one outside them can promise approval. <a href="/app-review-rescue-site/terms/#refunds">Refund rules</a>.</p>
+    </div>
+
+    <h2 id="more">Read next</h2>
+    <ul>
+      <li><a href="/app-review-rescue-site/help/fix-it-yourself-or-get-a-report/">Fix it yourself or pay for a report?</a> A short test</li>
+      <li><a href="/app-review-rescue-site/for/launch-dates/">App rejected close to launch: what to do today</a></li>
+      <li><a href="/app-review-rescue-site/library/">26 App Store and Google Play rules in plain words</a></li>
+    </ul>
+    </div></div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>App Review Rescue is a service of MC AI Studio LLC, 442 Lorimer St PMB 283, Brooklyn, NY 11206.</p>
+      <p>Not affiliated with or endorsed by Apple Inc. or Google LLC. App Store is a service mark of Apple Inc. Google Play is a trademark of Google LLC.</p>
+      <p><a href="/app-review-rescue-site/terms/">Terms and refunds</a> &middot; <a href="/app-review-rescue-site/privacy/">Privacy</a> &middot; <a href="/app-review-rescue-site/press/">Press</a></p>
+      <p>&copy; 2026 MC AI Studio LLC</p>
+    </div>
+  </footer>
+</body>
+</html>

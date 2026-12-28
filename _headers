@@ -8,3 +8,6 @@
 
 /sample/*
   X-Robots-Tag: noindex
+
+/thanks/*
+  X-Robots-Tag: noindex

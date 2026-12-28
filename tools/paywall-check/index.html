@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paywall check: what an App Store subscription screen must show</title>
+  <meta name="description" content="Switch parts of a sample paywall on and off, see which of Apple's rules each one answers, then write the disclosure lines for your own price and trial.">
+  <link rel="canonical" href="https://mpacarroll.github.io/app-review-rescue-site/tools/paywall-check/">
+  <meta property="og:site_name" content="App Review Rescue">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Paywall check: what an App Store subscription screen must show">
+  <meta property="og:description" content="Switch parts of a sample paywall on and off, see which of Apple's rules each one answers, then write the disclosure lines for your own price and trial.">
+  <meta property="og:url" content="https://mpacarroll.github.io/app-review-rescue-site/tools/paywall-check/">
+  <meta property="og:image" content="https://mpacarroll.github.io/app-review-rescue-site/share/tools-paywall-check.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="App Review Rescue. Free tool: Paywall check: what an App Store subscription screen must show">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Paywall check: what an App Store subscription screen must show">
+  <meta name="twitter:description" content="Switch parts of a sample paywall on and off, see which of Apple's rules each one answers, then write the disclosure lines for your own price and trial.">
+  <meta name="twitter:image" content="https://mpacarroll.github.io/app-review-rescue-site/share/tools-paywall-check.png">
+  <meta name="twitter:image:alt" content="App Review Rescue. Free tool: Paywall check: what an App Store subscription screen must show">
+  <link rel="icon" href="/app-review-rescue-site/favicon-48.png" type="image/png" sizes="48x48">
+  <link rel="icon" href="/app-review-rescue-site/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/app-review-rescue-site/apple-touch-icon.png">
+  <link rel="stylesheet" href="/app-review-rescue-site/style.css">
+  <link rel="stylesheet" href="/app-review-rescue-site/tools/paywall-check/paywall-check.css">
+  <script src="/app-review-rescue-site/config.js" defer></script>
+  <script src="/app-review-rescue-site/checkout.js" defer></script>
+  <script src="/app-review-rescue-site/tools/paywall-check/paywall-check.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/app-review-rescue-site/">App Review Rescue</a>
+      <nav aria-label="Main">
+        <a href="/app-review-rescue-site/#how">How it works</a>
+        <a href="/app-review-rescue-site/sample/">Sample report</a>
+        <a href="/app-review-rescue-site/#price">Price</a>
+        <a href="/app-review-rescue-site/guides/">Guides</a>
+        <a href="/app-review-rescue-site/library/">Library</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap pw">
+    <p class="small"><a href="/app-review-rescue-site/guides/">Guides</a> / Paywall check</p>
+    <h1>Paywall check for Guideline 3.1.2</h1>
+    <p class="lede">See what Apple's own text asks a subscription screen to show. Then get the lines for your price and trial.</p>
+    <p>This is a list to compare your screen against. It does not look at your app, and a full list does not mean Apple will approve it. Nothing you type leaves this page.</p>
+    <p><a href="#sample">Try the sample screen</a> &middot; <a href="#lines">Write your own lines</a> &middot; <a href="#sources">What we read</a></p>
+    <noscript><p class="notice">The switches and the line writer need JavaScript. The rules and Apple's text below work without it.</p></noscript>
+
+    <h2 id="sample">Try the sample screen</h2>
+    <p>The app, its price and its addresses are made up. Switch a part off and watch the screen and the list.</p>
+    <form id="pw-switches" autocomplete="off">
+      <div class="pw-cols">
+        <div class="pw-side">
+          <div class="pw-phone" role="group" aria-label="Drawing of the sample paywall. Its buttons and links do nothing.">
+            <p class="pw-top"><span id="pw-s-close" class="pw-x"><span aria-hidden="true">&times;</span><span class="pw-sr">Close</span></span></p>
+            <p class="pw-title" id="pw-s-title">Sample Trails Plus</p>
+            <p class="pw-length" id="pw-s-length">1-year subscription</p>
+            <ul id="pw-s-gets">
+              <li>Offline maps for every saved trail</li>
+              <li>New trail guides each month</li>
+            </ul>
+            <p class="pw-big" id="pw-s-big">$59.99 per year</p>
+            <p class="pw-small" id="pw-s-small">About $5.00 per month</p>
+            <p class="pw-trial" id="pw-s-trial">Free for 7 days, then $59.99 per year.</p>
+            <p class="pw-button" id="pw-s-button">Start free trial</p>
+            <p class="pw-fine" id="pw-s-renews">Payment starts automatically when the trial ends. Renews automatically until you cancel.</p>
+            <p class="pw-fine" id="pw-s-cancel">Cancel any time from Settings in this app.</p>
+            <p class="pw-links"><span id="pw-s-restore">Restore Purchases</span> <span id="pw-s-terms">Terms of Use</span> <span id="pw-s-privacy">Privacy Policy</span></p>
+          </div>
+          <div class="pw-listing" role="group" aria-label="Sample App Store listing">
+            <p class="pw-listing-name">In the App Store listing</p>
+            <p id="pw-s-listingTerms">Description: Terms of Use at https://example.com/terms</p>
+            <p id="pw-s-listingPrivacy">Privacy Policy URL: https://example.com/privacy</p>
+            <p id="pw-s-nolisting" hidden>No links to the terms or the privacy policy.</p>
+          </div>
+        </div>
+        <div class="pw-list">
+          <p class="cta-row"><button type="button" id="pw-gaps" disabled>Show a screen with gaps</button> <button type="button" class="button-quiet" id="pw-finished" disabled>Switch everything on</button></p>
+          <fieldset class="pw-setup">
+            <legend>Price layout</legend>
+            <label class="choice"><input type="radio" name="pw-price" value="full" disabled> <span>$59.99 per year only</span></label>
+            <label class="choice"><input type="radio" name="pw-price" value="full-first" checked disabled> <span>$59.99 per year large, $5.00 per month small</span></label>
+            <label class="choice"><input type="radio" name="pw-price" value="month-first" disabled> <span>$5.00 per month large, $59.99 per year small</span></label>
+            <label class="choice"><input type="radio" name="pw-price" value="month" disabled> <span>$5.00 per month only, still billed by the year</span></label>
+          </fieldset>
+          <fieldset class="pw-setup">
+            <legend>Free trial</legend>
+            <label class="choice"><input type="checkbox" data-part="trial" checked disabled> <span>This app offers a 7-day free trial</span></label>
+          </fieldset>
+          <h3 id="apple-text">In Apple's text</h3>
+          <p class="small">Each of these answers a line Apple has published. Open one to read it.</p>
+          <ul class="pw-rules pw-rules-apple">
+          <li>
+            <div class="pw-head">
+              <div><label class="choice pw-name"><input type="checkbox" data-part="title" checked disabled> <span>Name of the subscription</span></label></div>
+              <span class="pw-status" id="pw-status-title"></span>
+            </div>
+            <details><summary>What Apple says<span class="pw-sr"> about: Name of the subscription</span></summary>
+              <blockquote cite="https://developer.apple.com/support/terms/apple-developer-program-license-agreement/#S2.3"><p>Title of auto-renewing subscription, which may be the same as the in-app product name</p></blockquote>
+              <p class="small"><a href="https://developer.apple.com/support/terms/apple-developer-program-license-agreement/#S2.3">License Agreement, Schedule 2, 3.8(b)</a></p>
+            </details>
+          </li>
+          <li>
+            <div class="pw-head">
+              <div><label class="choice pw-name"><input type="checkbox" data-part="length" checked disabled> <span>How long it lasts</span></label></div>
+              <span class="pw-status" id="pw-status-length"></span>
+            </div>
+            <details><summary>What Apple says<span class="pw-sr"> about: How long it lasts</span></summary>
+              <blockquote cite="https://developer.apple.com/support/terms/apple-developer-program-license-agreement/#S2.3"><p>Length of subscription</p></blockquote>
+              <p class="small"><a href="https://developer.apple.com/support/terms/apple-developer-program-license-agreement/#S2.3">License Agreement, Schedule 2, 3.8(b)</a></p>
+            </details>
+          </li>
+          <li>
+            <div class="pw-head">
+              <div><label class="choice pw-name"><input type="checkbox" data-part="gets" checked disabled> <span>What the person gets</span></label></div>
+              <span class="pw-status" id="pw-status-gets"></span>
+            </div>
+            <details><summary>What Apple says<span class="pw-sr"> about: What the person gets</span></summary>
+              <blockquote cite="https://developer.apple.com/app-store/review/guidelines/#3.1.2c"><p>Before asking a customer to subscribe, you should clearly describe what the user will get for the price.</p></blockquote>
+              <p class="small"><a href="https://developer.apple.com/app-store/review/guidelines/#3.1.2c">Guideline 3.1.2(c)</a></p>
+            </details>
+          </li>
+          <li>
+            <div class="pw-head">
+              <div><p class="pw-name">Full price is shown</p>
+              <p class="small pw-how">Set by the price layout above.</p></div>
+              <span class="pw-status" id="pw-status-full"></span>
+            </div>
+            <details><summary>What Apple says<span class="pw-sr"> about: Full price is shown</span></summary>
+              <blockquote cite="https://developer.apple.com/support/terms/apple-developer-program-license-agreement/#S2.3"><p>Price of subscription, and price per unit if appropriate</p></blockquote>
+              <p class="small"><a href="https://developer.apple.com/support/terms/apple-developer-program-license-agreement/#S2.3">License Agreement, Schedule 2, 3.8(b)</a></p>
+              <blockquote cite="https://developer.apple.com/app-store/subscriptions/#clear-description"><p>Full renewal price, shown clearly and prominently, and localized in available currencies</p></blockquote>
+              <p class="small"><a href="https://developer.apple.com/app-store/subscriptions/#clear-description">Apple's subscriptions page</a></p>
+            </details>
+          </li>
+          <li>
+            <div class="pw-head">
+              <div><p class="pw-name">Billed amount is the largest price</p>
+              <p class="small pw-how">Set by the price layout above.</p></div>
+              <span class="pw-status" id="pw-status-largest"></span>
+            </div>
+            <details><summary>What Apple says<span class="pw-sr"> about: Billed amount is the largest price</span></summary>
+              <blockquote cite="https://developer.apple.com/app-store/subscriptions/#clear-description"><p>In the purchase flow, the amount that will be billed must be the most prominent pricing element in the layout.</p></blockquote>
+              <p class="small"><a href="https://developer.apple.com/app-store/subscriptions/#clear-description">Apple's subscriptions page</a></p>
+              <p class="small">A per-month figure is allowed. The same page says it goes in a "subordinate position and size".</p>
+            </details>
+          </li>
+          <li>
+            <div class="pw-head">
+              <div><label class="choice pw-name"><input type="checkbox" data-part="trialLength" checked disabled data-trial-only> <span>Trial: how long it lasts</span></label></div>
+              <span class="pw-status" id="pw-status-trialLength"></span>
+            </div>
+            <details><summary>What Apple says<span class="pw-sr"> about: Trial: how long it lasts</span></summary>
+              <blockquote cite="https://developer.apple.com/app-store/subscriptions/#clear-description"><p>In the purchase flow for a free trial, clearly indicate how long the free trial lasts and the price billed once the free trial is over.</p></blockquote>
+              <p class="small"><a href="https://developer.apple.com/app-store/subscriptions/#clear-description">Apple's subscriptions page</a></p>
+            </details>
+          </li>
+          <li>
+            <div class="pw-head">
+              <div><label class="choice pw-name"><input type="checkbox" data-part="trialAfter" checked disabled data-trial-only> <span>Trial: the price when it ends</span></label></div>
+              <span class="pw-status" id="pw-status-trialAfter"></span>
+            </div>
+            <details><summary>What Apple says<span class="pw-sr"> about: Trial: the price when it ends</span></summary>
+              <blockquote cite="https://developer.apple.com/app-store/subscriptions/#clear-description"><p>In the purchase flow for a free trial, clearly indicate how long the free trial lasts and the price billed once the free trial is over.</p></blockquote>
+              <p class="small"><a href="https://developer.apple.com/app-store/subscriptions/#clear-description">Apple's subscriptions page</a></p>
+              <p class="small">If only the per-month price is shown, this line repeats it, so it does not name the amount billed.</p>
+            </details>
+          </li>
+          <li>
+            <div class="pw-head">
+              <div><label class="choice pw-name"><input type="checkbox" data-part="restore" checked disabled> <span>Restore purchases or sign in</span></label></div>
+              <span class="pw-status" id="pw-status-restore"></span>
+            </div>
+            <details><summary>What Apple says<span class="pw-sr"> about: Restore purchases or sign in</span></summary>
+              <blockquote cite="https://developer.apple.com/app-store/subscriptions/#clear-description"><p>A way for current subscribers to sign in or restore purchases</p></blockquote>
+              <p class="small"><a href="https://developer.apple.com/app-store/subscriptions/#clear-description">Apple's subscriptions page</a></p>
+              <p class="small">Apple lists this among the details for the sign-up screen. Either one answers it.</p>
+            </details>
+          </li>
+          <li>
+            <div class="pw-head">
+              <div><label class="choice pw-name"><input type="checkbox" data-part="terms" checked disabled> <span>Terms of Use link in the app</span></label></div>
+              <span class="pw-status" id="pw-status-terms"></span>
+            </div>
+            <details><summary>What Apple says<span class="pw-sr"> about: Terms of Use link in the app</span></summary>
+              <blockquote cite="https://developer.apple.com/support/terms/apple-developer-program-license-agreement/#S2.3"><p>Links to Your Privacy Policy and Terms of Use must be accessible within Your Licensed Application.</p></blockquote>
+              <p class="small"><a href="https://developer.apple.com/support/terms/apple-developer-program-license-agreement/#S2.3">License Agreement, Schedule 2, 3.8(b)</a></p>
+              <p class="small">This says inside the app. It does not say which screen. The sample app has the link nowhere else, so switching it off counts as missing.</p>
+            </details>
+          </li>
+          <li>
+            <div class="pw-head">
+              <div><label class="choice pw-name"><input type="checkbox" data-part="privacy" checked disabled> <span>Privacy Policy link in the app</span></label></div>
+              <span class="pw-status" id="pw-status-privacy"></span>
+            </div>
+            <details><summary>What Apple says<span class="pw-sr"> about: Privacy Policy link in the app</span></summary>
+              <blockquote cite="https://developer.apple.com/support/terms/apple-developer-program-license-agreement/#S2.3"><p>Links to Your Privacy Policy and Terms of Use must be accessible within Your Licensed Application.</p></blockquote>
+              <p class="small"><a href="https://developer.apple.com/support/terms/apple-developer-program-license-agreement/#S2.3">License Agreement, Schedule 2, 3.8(b)</a></p>
+              <blockquote cite="https://developer.apple.com/app-store/review/guidelines/#5.1.1"><p>All apps must include a link to their privacy policy in the App Store Connect metadata field and within the app in an easily accessible manner.</p></blockquote>
+              <p class="small"><a href="https://developer.apple.com/app-store/review/guidelines/#5.1.1">Guideline 5.1.1(i)</a></p>
+              <p class="small">As with the terms, the text does not name the screen.</p>
+            </details>
+          </li>
+          <li>
+            <div class="pw-head">
+              <div><label class="choice pw-name"><input type="checkbox" data-part="listingTerms" checked disabled> <span>Terms of Use link in the App Store listing</span></label></div>
+              <span class="pw-status" id="pw-status-listingTerms"></span>
+            </div>
+            <details><summary>What Apple says<span class="pw-sr"> about: Terms of Use link in the App Store listing</span></summary>
+              <blockquote cite="https://developer.apple.com/app-store/subscriptions/#clear-description"><p>Please note that your app and App Store metadata must include links to your Terms of Use and Privacy Policy.</p></blockquote>
+              <p class="small"><a href="https://developer.apple.com/app-store/subscriptions/#clear-description">Apple's subscriptions page</a></p>
+              <p class="small">With Apple's standard license agreement, the product page does not show an agreement link (<a href="https://developer.apple.com/help/app-store-connect/manage-app-information/provide-a-custom-license-agreement">App Store Connect Help</a>). Putting the link in the description is our way to cover that.</p>
+            </details>
+          </li>
+          <li>
+            <div class="pw-head">
+              <div><label class="choice pw-name"><input type="checkbox" data-part="listingPrivacy" checked disabled> <span>Privacy Policy link in the App Store listing</span></label></div>
+              <span class="pw-status" id="pw-status-listingPrivacy"></span>
+            </div>
+            <details><summary>What Apple says<span class="pw-sr"> about: Privacy Policy link in the App Store listing</span></summary>
+              <blockquote cite="https://developer.apple.com/app-store/review/guidelines/#5.1.1"><p>All apps must include a link to their privacy policy in the App Store Connect metadata field and within the app in an easily accessible manner.</p></blockquote>
+              <p class="small"><a href="https://developer.apple.com/app-store/review/guidelines/#5.1.1">Guideline 5.1.1(i)</a></p>
+              <p class="small">The field is named Privacy Policy URL (<a href="https://developer.apple.com/help/app-store-connect/reference/app-information/app-and-compliance-information">App Store Connect Help</a>).</p>
+            </details>
+          </li>
+          </ul>
+          <h3 id="good-practice">Good practice, not a listed item</h3>
+          <p class="small">We recommend these. We did not find them in Apple's lists of what the screen must show, and each note says why.</p>
+          <ul class="pw-rules pw-rules-practice">
+          <li>
+            <div class="pw-head">
+              <div><label class="choice pw-name"><input type="checkbox" data-part="renews" checked disabled> <span>Says that it renews</span></label></div>
+              <span class="pw-status" id="pw-status-renews"></span>
+            </div>
+            <details><summary>What Apple says<span class="pw-sr"> about: Says that it renews</span></summary>
+              <blockquote cite="https://developer.apple.com/design/human-interface-guidelines/apple-in-app-purchase"><p>It's particularly important to make sure people know that when the free trial is over, a payment will be automatically initiated for the next subscription period.</p></blockquote>
+              <p class="small"><a href="https://developer.apple.com/design/human-interface-guidelines/apple-in-app-purchase">Human Interface Guidelines</a></p>
+              <blockquote cite="https://developer.apple.com/support/terms/apple-developer-program-license-agreement/#S2.3"><p>You must do so in compliance with all legal and regulatory requirements.</p></blockquote>
+              <p class="small"><a href="https://developer.apple.com/support/terms/apple-developer-program-license-agreement/#S2.3">License Agreement, Schedule 2, 3.10</a></p>
+              <p class="small">The parts of Schedule 2 and the subscriptions page quoted here do not list a renewal sentence. Apple's design guide presses the point for trials, and laws where you sell may ask for more.</p>
+            </details>
+          </li>
+          <li>
+            <div class="pw-head">
+              <div><label class="choice pw-name"><input type="checkbox" data-part="cancel" checked disabled> <span>Says where to cancel</span></label></div>
+              <span class="pw-status" id="pw-status-cancel"></span>
+            </div>
+            <details><summary>What Apple says<span class="pw-sr"> about: Says where to cancel</span></summary>
+              <blockquote cite="https://developer.apple.com/design/human-interface-guidelines/apple-in-app-purchase"><p>Always make it easy for customers to cancel an auto-renewable subscription.</p></blockquote>
+              <p class="small"><a href="https://developer.apple.com/design/human-interface-guidelines/apple-in-app-purchase">Human Interface Guidelines</a></p>
+              <p class="small">Apple says this about managing a subscription, not about the sign-up screen.</p>
+            </details>
+          </li>
+          <li>
+            <div class="pw-head">
+              <div><label class="choice pw-name"><input type="checkbox" data-part="close" checked disabled> <span>A clear way to close the screen</span></label></div>
+              <span class="pw-status" id="pw-status-close"></span>
+            </div>
+            <details><summary>What Apple says<span class="pw-sr"> about: A clear way to close the screen</span></summary>
+              <blockquote cite="https://developer.apple.com/design/human-interface-guidelines/apple-in-app-purchase"><p>If you create a custom sign-up view instead of using a modal sheet, design a complete, efficient flow and include a Close or Cancel button that lets people return to your free content.</p></blockquote>
+              <p class="small"><a href="https://developer.apple.com/design/human-interface-guidelines/apple-in-app-purchase">Human Interface Guidelines</a></p>
+              <p class="small">Apple wrote this about Apple Watch apps. In the pages we read, we found no line that asks for it on an iPhone paywall. We advise it anyway.</p>
+            </details>
+          </li>
+          </ul>
+        </div>
+      </div>
+      <div class="pw-summary" id="pw-summary" hidden>
+        <div role="status"><p><strong id="pw-count"></strong></p><p id="pw-missing"></p><p id="pw-tips"></p></div>
+        <a href="#sample">Back to the screen</a>
+      </div>
+    </form>
+
+    <h2 id="lines">Write your own lines</h2>
+    <p>Change the example numbers to yours. The lines are a starting point to adapt, not legal advice.</p>
+    <form id="pw-own" hidden autocomplete="off" novalidate>
+      <div class="pw-own-cols">
+      <div class="pw-fields">
+        <div class="pw-pair">
+          <div class="field"><label for="pw-price">Full price</label><input type="text" inputmode="decimal" id="pw-price" value="59.99" aria-describedby="pw-price-error"><p class="pw-error" id="pw-price-error" hidden></p></div>
+          <div class="field"><label for="pw-currency">Currency</label><select id="pw-currency"><option value="USD" selected>USD, US dollar</option><option value="EUR">EUR, euro</option><option value="GBP">GBP, British pound</option><option value="CAD">CAD, Canadian dollar</option><option value="AUD">AUD, Australian dollar</option><option value="JPY">JPY, Japanese yen</option><option value="INR">INR, Indian rupee</option><option value="BRL">BRL, Brazilian real</option><option value="MXN">MXN, Mexican peso</option><option value="KRW">KRW, South Korean won</option><option value="CHF">CHF, Swiss franc</option><option value="SEK">SEK, Swedish krona</option></select></div>
+          <div class="field"><label for="pw-period">Billed every</label><select id="pw-period"><option value="week">1 week</option><option value="month">1 month</option><option value="month2">2 months</option><option value="month3">3 months</option><option value="month6">6 months</option><option value="year" selected>1 year</option></select></div>
+          <div class="field"><label for="pw-trial">Free trial</label><select id="pw-trial"><option value="none">No free trial</option><option value="day3">3 days</option><option value="week1" selected>1 week</option><option value="week2">2 weeks</option><option value="month1">1 month</option><option value="month2">2 months</option><option value="month3">3 months</option><option value="month6">6 months</option><option value="year1">1 year</option></select></div>
+        </div>
+        <div class="field"><label for="pw-name">Subscription name (optional)</label><input type="text" id="pw-name" maxlength="80"></div>
+        <div class="field"><label for="pw-gets">What people get (optional)</label><input type="text" id="pw-gets" maxlength="200" aria-describedby="pw-gets-hint"><span class="hint" id="pw-gets-hint">For example: offline maps and new trail guides each month</span></div>
+        <div class="field"><label for="pw-terms">Terms of Use address (optional)</label><input type="text" inputmode="url" id="pw-terms" aria-describedby="pw-terms-hint pw-terms-error"><p class="pw-error" id="pw-terms-error" hidden></p><span class="hint" id="pw-terms-hint">No terms of your own? App Store Connect Help links to <a href="https://www.apple.com/legal/internet-services/itunes/appstore/dev/stdeula/">Apple's standard license agreement</a>.</span></div>
+        <div class="field"><label for="pw-privacy">Privacy Policy address (optional)</label><input type="text" inputmode="url" id="pw-privacy" aria-describedby="pw-privacy-error"><p class="pw-error" id="pw-privacy-error" hidden></p></div>
+        <p class="form-status" id="pw-own-status" role="status"></p>
+      </div>
+      <div id="pw-lines">
+        <h3>On the subscription screen</h3>
+        <div class="pw-row" id="pw-row-heading">
+          <div class="pw-row-head"><h4>Name, length and contents</h4> <button type="button" class="button-quiet" data-copy="pw-o-heading" data-name="Name, length and contents">Copy<span class="pw-sr"> Name, length and contents</span></button></div>
+          <pre id="pw-o-heading"></pre>
+          <p class="small">Fill in anything in brackets.</p>
+        </div>
+        <div class="pw-row" id="pw-row-price">
+          <div class="pw-row-head"><h4>Billed price</h4> <button type="button" class="button-quiet" data-copy="pw-o-price" data-name="Billed price">Copy<span class="pw-sr"> Billed price</span></button></div>
+          <pre id="pw-o-price"></pre>
+          <p class="small">Make this the largest price on the screen.</p>
+        </div>
+        <div class="pw-row" id="pw-row-breakdown">
+          <div class="pw-row-head"><h4>Per-month price (optional)</h4> <button type="button" class="button-quiet" data-copy="pw-o-breakdown" data-name="Per-month price (optional)">Copy<span class="pw-sr"> Per-month price (optional)</span></button></div>
+          <pre id="pw-o-breakdown"></pre>
+          <p class="small">Keep it smaller than the billed price and below it.</p>
+          <p class="small" id="pw-o-math"></p>
+        </div>
+        <div class="pw-row" id="pw-row-trial">
+          <div class="pw-row-head"><h4>Trial line</h4> <button type="button" class="button-quiet" data-copy="pw-o-trial" data-name="Trial line">Copy<span class="pw-sr"> Trial line</span></button></div>
+          <pre id="pw-o-trial"></pre>
+          <p class="small">Put it next to the button that starts the trial. Show it only to people who can still use the offer.</p>
+        </div>
+        <div class="pw-row" id="pw-row-renewal">
+          <div class="pw-row-head"><h4>Renewal line</h4> <button type="button" class="button-quiet" data-copy="pw-o-renewal" data-name="Renewal line">Copy<span class="pw-sr"> Renewal line</span></button></div>
+          <pre id="pw-o-renewal"></pre>
+          <p class="small">Good practice. Keep it readable, close to the button.</p>
+        </div>
+        <div class="pw-row" id="pw-row-links">
+          <div class="pw-row-head"><h4>Links</h4> <button type="button" class="button-quiet" data-copy="pw-o-links" data-name="Links">Copy<span class="pw-sr"> Links</span></button></div>
+          <pre id="pw-o-links"></pre>
+          <p class="small">Each one has to work. Sign in can stand in for Restore Purchases.</p>
+        </div>
+        <h3>In the App Store listing</h3>
+        <div class="pw-row" id="pw-row-listing">
+          <div class="pw-row-head"><h4>Description text</h4> <button type="button" class="button-quiet" data-copy="pw-o-listing" data-name="Description text">Copy<span class="pw-sr"> Description text</span></button></div>
+          <pre id="pw-o-listing"></pre>
+          <p class="small">Apple's page asks for the two links here. The other lines are good practice. The price differs by country, so check each one or leave the price line out. The privacy address also goes in the Privacy Policy URL field.</p>
+        </div>
+        <p class="form-status" id="pw-copy-status" role="status"></p>
+        <p class="small">In the app, do not type the price in by hand. StoreKit's <a href="https://developer.apple.com/documentation/storekit/product/displayprice">displayPrice</a> is "the localized string representation of the product price, suitable for display."</p>
+      </div>
+      </div>
+    </form>
+
+    <div class="prose">
+    <h2 id="limits">What this check leaves out</h2>
+    <ul>
+      <li>Whether the subscription is worth its price or works as described. Guideline 3.1.2(a) asks for ongoing value and a period of at least seven days.</li>
+      <li>Discounted offers that are not free, and monthly plans with a 12-month commitment. Those need more lines than this page writes.</li>
+      <li>Consumer law where you sell. Some places have their own rules for renewals and cancellation.</li>
+      <li>Your real screen. Look at it on your smallest supported iPhone with larger text turned on.</li>
+    </ul>
+    <p>Already rejected? The <a href="/app-review-rescue-site/guides/guideline-3-1-2-subscriptions/">3.1.2 guide</a> has a checklist and a reply to adapt.</p>
+
+    <h2 id="sources">What we read</h2>
+    <p>We read these on December 28, 2026. Apple changes them, so check the current text before you act.</p>
+    <ul>
+      <li><a href="https://developer.apple.com/app-store/review/guidelines/#3.1.2">App Store Review Guidelines, 3.1.2 and 5.1.1(i)</a>. The page said it was last updated on October 16, 2026.</li>
+      <li><a href="https://developer.apple.com/app-store/subscriptions/#clear-description">Auto-renewable subscriptions</a>, the section "Clearly describing subscriptions"</li>
+      <li><a href="https://developer.apple.com/support/terms/apple-developer-program-license-agreement/#S2.3">Apple Developer Program License Agreement, Schedule 2</a>, sections 3.8 and 3.10</li>
+      <li><a href="https://developer.apple.com/design/human-interface-guidelines/apple-in-app-purchase">Human Interface Guidelines, Apple In-App Purchase</a></li>
+      <li><a href="https://developer.apple.com/help/app-store-connect/manage-subscriptions/set-up-introductory-offers-for-auto-renewable-subscriptions/">App Store Connect Help, introductory offers</a>, for the free trial lengths</li>
+    </ul>
+
+    <h2 id="help">Get a written plan for your notice</h2>
+    <div class="price-card" data-checkout>
+      <p class="price"><span class="amount">$399</span> <span class="unit">per rejection notice</span></p>
+      <p>Send one notice. Within 2 business days you get a written PDF: what the guideline or policy asks, the most likely cause in your build or listing, the fixes in order, and a reply to paste. If the same build is rejected again within 30 days, one follow-up is free.</p>
+      <p class="cta-row"><span data-checkout-on><a class="button" data-buy href="https://buy.stripe.com/00w5kD2FV0pt0dFcCm18c00">Buy a report, $399</a></span> <a class="button button-quiet" href="/app-review-rescue-site/sample/">Read a sample report</a></p>
+      <p class="small">By paying, you accept the <a href="/app-review-rescue-site/terms/">terms and refund policy</a>.</p>
+      <p class="notice" data-checkout-test hidden>Test mode. No real charge is made.</p>
+      <p class="small">We are not Apple or Google, and no one outside them can promise approval. <a href="/app-review-rescue-site/terms/#refunds">Refund rules</a>.</p>
+    </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>App Review Rescue is a service of MC AI Studio LLC, 442 Lorimer St PMB 283, Brooklyn, NY 11206.</p>
+      <p>Not affiliated with or endorsed by Apple Inc. or Google LLC. App Store is a service mark of Apple Inc. Google Play is a trademark of Google LLC.</p>
+      <p><a href="/app-review-rescue-site/terms/">Terms and refunds</a> &middot; <a href="/app-review-rescue-site/privacy/">Privacy</a> &middot; <a href="/app-review-rescue-site/press/">Press</a></p>
+      <p>&copy; 2026 MC AI Studio LLC</p>
+    </div>
+  </footer>
+</body>
+</html>

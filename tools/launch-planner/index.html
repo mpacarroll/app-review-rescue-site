@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>App launch date planner: when to submit for review</title>
+  <meta name="description" content="Pick a launch date and get a dated plan for App Store or Google Play review, with room for one rejection. Free, and you can add it to your calendar.">
+  <link rel="canonical" href="https://mpacarroll.github.io/app-review-rescue-site/tools/launch-planner/">
+  <meta property="og:site_name" content="App Review Rescue">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="App launch date planner: when to submit for review">
+  <meta property="og:description" content="Pick a launch date and get a dated plan for App Store or Google Play review, with room for one rejection. Free, and you can add it to your calendar.">
+  <meta property="og:url" content="https://mpacarroll.github.io/app-review-rescue-site/tools/launch-planner/">
+  <meta property="og:image" content="https://mpacarroll.github.io/app-review-rescue-site/share/tools-launch-planner.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="App Review Rescue. Free tool: App launch date planner: when to submit for review">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="App launch date planner: when to submit for review">
+  <meta name="twitter:description" content="Pick a launch date and get a dated plan for App Store or Google Play review, with room for one rejection. Free, and you can add it to your calendar.">
+  <meta name="twitter:image" content="https://mpacarroll.github.io/app-review-rescue-site/share/tools-launch-planner.png">
+  <meta name="twitter:image:alt" content="App Review Rescue. Free tool: App launch date planner: when to submit for review">
+  <link rel="icon" href="/app-review-rescue-site/favicon-48.png" type="image/png" sizes="48x48">
+  <link rel="icon" href="/app-review-rescue-site/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/app-review-rescue-site/apple-touch-icon.png">
+  <link rel="stylesheet" href="/app-review-rescue-site/style.css">
+  <link rel="stylesheet" href="/app-review-rescue-site/tools/launch-planner/planner.css">
+  <script src="/app-review-rescue-site/config.js" defer></script>
+  <script src="/app-review-rescue-site/checkout.js" defer></script>
+  <script src="/app-review-rescue-site/tools/launch-planner/plan.js" defer></script>
+  <script src="/app-review-rescue-site/tools/launch-planner/planner.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/app-review-rescue-site/">App Review Rescue</a>
+      <nav aria-label="Main">
+        <a href="/app-review-rescue-site/#how">How it works</a>
+        <a href="/app-review-rescue-site/sample/">Sample report</a>
+        <a href="/app-review-rescue-site/#price">Price</a>
+        <a href="/app-review-rescue-site/guides/">Guides</a>
+        <a href="/app-review-rescue-site/library/">Library</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap prose">
+    <p class="small"><a href="/app-review-rescue-site/guides/">Guides</a> / Launch date planner</p>
+    <h1>When to submit your app for a fixed launch date</h1>
+    <p class="lede">Pick the launch date. The planner works backward and leaves room for one rejection and one resubmission. It is free, and nothing you enter leaves your browser.</p>
+
+    <noscript><p class="notice">The planner needs JavaScript. The worked example and the rules below do not, so you can count the days by hand.</p></noscript>
+
+    <div id="planner-app" hidden>
+      <form id="planner" novalidate>
+        <fieldset>
+          <legend>Store</legend>
+          <div class="stores">
+            <label class="choice"><input type="radio" name="store" id="store-apple" value="apple" checked> App Store</label>
+            <label class="choice"><input type="radio" name="store" id="store-google" value="google"> Google Play</label>
+          </div>
+        </fieldset>
+        <div class="two">
+          <div class="field">
+            <label for="launch">Launch date</label>
+            <input type="date" id="launch" required aria-describedby="form-error">
+          </div>
+          <div class="field">
+            <label for="app-name">App name for the calendar (optional)</label>
+            <input type="text" id="app-name" maxlength="60" autocomplete="off">
+          </div>
+        </div>
+        <div class="field" id="method-field">
+          <label for="method">How the approved version goes out</label>
+          <select id="method">
+            <option value="manual">I release it (manual release)</option>
+            <option value="scheduled">No earlier than a date I set</option>
+            <option value="phased">Phased release (updates only)</option>
+          </select>
+        </div>
+        <details open>
+          <summary>The numbers behind the plan</summary>
+          <p class="small">These are our starting assumptions, not store promises. Change any of them.</p>
+          <div class="two">
+            <div class="field">
+              <label for="review">Days to allow for each review</label>
+              <input type="number" id="review" inputmode="numeric" min="1" max="60" step="1" value="3" aria-describedby="form-error">
+            </div>
+            <div class="field">
+              <label for="fix">Working days to fix a rejection</label>
+              <input type="number" id="fix" inputmode="numeric" min="0" max="60" step="1" value="3" aria-describedby="form-error">
+            </div>
+            <div class="field">
+              <label for="ready">Working days to have the demo account and notes ready before you submit</label>
+              <input type="number" id="ready" inputmode="numeric" min="0" max="60" step="1" value="2" aria-describedby="form-error">
+            </div>
+            <div class="field">
+              <label for="release">Days between release and launch</label>
+              <input type="number" id="release" inputmode="numeric" min="0" max="30" step="1" value="1" aria-describedby="form-error">
+            </div>
+          </div>
+          <label class="choice"><input type="checkbox" id="weekends"> My team works weekends</label>
+          <label class="choice"><input type="checkbox" id="report"> Leave 2 business days for a written report after a rejection (optional, $399)</label>
+          <p><button type="button" class="button-quiet" id="reset">Put the starting numbers back</button> <span class="small" id="reset-status" role="status"></span></p>
+        </details>
+        <p id="form-error" role="alert" hidden></p>
+        <button type="submit">Make my plan</button>
+      </form>
+
+      <section id="results" aria-labelledby="result-title" hidden>
+        <h2 id="result-title" tabindex="-1"></h2>
+        <p id="result-text" role="status"></p>
+        <div id="possible" hidden>
+          <h3>What is still possible</h3>
+          <ul id="possible-list"></ul>
+          <p><button type="button" class="button-quiet" id="use-earliest"></button></p>
+          <h3>Free, and first</h3>
+          <ul id="guides-apple">
+            <li><a href="/app-review-rescue-site/guides/guideline-2-1-demo-account/">Set up a demo account that works</a></li>
+            <li><a href="/app-review-rescue-site/guides/guideline-2-3-1-notes-for-review/">Write the Notes for Review</a></li>
+            <li><a href="/app-review-rescue-site/checklist/">Checklist for any rejection notice</a></li>
+          </ul>
+          <ul id="guides-google">
+            <li><a href="/app-review-rescue-site/guides/play-broken-functionality/">Give the reviewer access that works</a></li>
+            <li><a href="/app-review-rescue-site/guides/play-policy-violation-notice/">What each Google Play notice means</a></li>
+            <li><a href="/app-review-rescue-site/checklist/">Checklist for any rejection notice</a></li>
+          </ul>
+        </div>
+        <p id="holiday-note" class="notice" hidden>A review in this plan touches December 20 to 26. In 2024 Apple warned that <a href="https://developer.apple.com/news/?id=iwvebnw2">reviews may take longer on those dates</a>. We saw no such notice for 2026 among the headlines on Apple's news page on December 28, 2026. Adding days to the review allowance is safer.</p>
+        <ol id="steps" class="plan"></ol>
+        <p><button type="button" id="download">Add to my calendar (.ics)</button></p>
+        <p class="small" id="calendar-note"></p>
+        <p class="small" id="download-status" role="status"></p>
+      </section>
+    </div>
+
+    <h2 id="example">A worked example</h2>
+    <p>A made-up App Store launch on Tuesday, March 16, 2027, with the starting numbers and manual release:</p>
+    <div class="table-wrap">
+      <table class="example">
+        <thead><tr><th scope="col">Date</th><th scope="col">What happens</th></tr></thead>
+        <tbody>
+          <tr><td>Wednesday, March 3, 2027</td><td>Demo account and review notes ready</td></tr>
+          <tr><td>Friday, March 5, 2027</td><td>First submission</td></tr>
+          <tr><td>Tuesday, March 9, 2027</td><td>If it is rejected, know by here</td></tr>
+          <tr><td>Friday, March 12, 2027</td><td>Last day to submit</td></tr>
+          <tr><td>Monday, March 15, 2027</td><td>Release it yourself</td></tr>
+          <tr><td>Tuesday, March 16, 2027</td><td>Launch day</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="rules">How the dates are worked out</h2>
+    <ul>
+      <li>Review days are calendar days. Fix and preparation days are working days, Monday to Friday unless you say your team works weekends.</li>
+      <li>A date when your team has to act moves back to Friday if it lands on a weekend. A date Apple releases for you does not move.</li>
+      <li>Public holidays are not counted. Add days for the ones you take.</li>
+      <li>Dates are plain calendar days where you are, with no clock time. If you launch at a set hour, or in several countries, leave an extra day.</li>
+      <li>The plan covers one rejection. A second one needs more time than this.</li>
+    </ul>
+
+    <h2 id="stores">What the stores say about time</h2>
+    <h3>App Store</h3>
+    <ul>
+      <li>Apple says it typically reviews <a href="https://developer.apple.com/distribute/app-review/">at least 50% of submissions in less than 24 hours and 90% in less than 48 hours</a>. That leaves some that take longer, so the planner starts at 3 days. An incomplete submission can take longer or not pass.</li>
+      <li>Review also takes longer for an app that is <a href="https://developer.apple.com/app-store/review/guidelines/#after-you-submit">repeatedly rejected for the same guideline</a>.</li>
+      <li>After you release a version yourself, it <a href="https://developer.apple.com/help/app-store-connect/manage-your-apps-availability/select-an-app-store-version-release-option/">may take up to 24 hours to appear</a>. That is why the planner releases a day before launch.</li>
+      <li>Phased release is for <a href="https://developer.apple.com/help/app-store-connect/update-your-app/release-a-version-update-in-phases/">version updates</a>. It goes from 1% to 100% of users with automatic updates on over 7 days. Anyone can still download the update by hand on day 1.</li>
+    </ul>
+    <p class="small">Read on December 28, 2026. Apple changes these pages, so check them before you set a date.</p>
+    <h3>Google Play</h3>
+    <p>We do not quote a Google review time here, because we could not open Google's page on December 28, 2026. The 7 days in the planner are our own allowance. Read <a href="https://support.google.com/googleplay/android-developer/answer/9859751">Google's page on publishing your app</a>, then change the number to fit.</p>
+
+    <h2 id="help">If a rejection lands inside your plan</h2>
+    <p>Start with the <a href="/app-review-rescue-site/checklist/">free checklist</a> and the <a href="/app-review-rescue-site/guides/">guide for your notice</a>. Many notices you can fix alone. There is nothing to buy before you have a rejection notice. If you have one and want a written plan, this is what we sell.</p>
+    <div class="price-card" data-checkout>
+      <p class="price"><span class="amount">$399</span> <span class="unit">per rejection notice</span></p>
+      <p>Send one notice. Within 2 business days you get a written PDF: what the guideline or policy asks, the most likely cause in your build or listing, the fixes in order, and a reply to paste. If the same build is rejected again within 30 days, one follow-up is free.</p>
+      <p class="cta-row"><span data-checkout-on><a class="button" data-buy href="https://buy.stripe.com/00w5kD2FV0pt0dFcCm18c00">Buy a report, $399</a></span> <a class="button button-quiet" href="/app-review-rescue-site/sample/">Read a sample report</a></p>
+      <p class="small">By paying, you accept the <a href="/app-review-rescue-site/terms/">terms and refund policy</a>.</p>
+      <p class="notice" data-checkout-test hidden>Test mode. No real charge is made.</p>
+      <p class="small">We are not Apple or Google, and no one outside them can promise approval. <a href="/app-review-rescue-site/terms/#refunds">Refund rules</a>.</p>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>App Review Rescue is a service of MC AI Studio LLC, 442 Lorimer St PMB 283, Brooklyn, NY 11206.</p>
+      <p>Not affiliated with or endorsed by Apple Inc. or Google LLC. App Store is a service mark of Apple Inc. Google Play is a trademark of Google LLC.</p>
+      <p><a href="/app-review-rescue-site/terms/">Terms and refunds</a> &middot; <a href="/app-review-rescue-site/privacy/">Privacy</a> &middot; <a href="/app-review-rescue-site/press/">Press</a></p>
+      <p>&copy; 2026 MC AI Studio LLC</p>
+    </div>
+  </footer>
+</body>
+</html>

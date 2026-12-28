@@ -55,7 +55,17 @@ Sold by MC AI Studio LLC. Independent, and not affiliated with Apple or Google. 
 - [Short answers](https://mpacarroll.github.io/app-review-rescue-site/answers/): 25 common questions
 - [Rejection notice checklist](https://mpacarroll.github.io/app-review-rescue-site/checklist/): free, with a PDF to print
 - [Rejection decoder](https://mpacarroll.github.io/app-review-rescue-site/tools/rejection-decoder/): paste a notice and see which rule it is about. Free, and it runs in the browser
+- [Pre-submission check](https://mpacarroll.github.io/app-review-rescue-site/tools/pre-submission-check/): tick what is true of your app before you submit it to the App Store. Free, and the ticks stay in the browser
+- [Before you submit to the App Store: what to check, and why](https://mpacarroll.github.io/app-review-rescue-site/guides/before-you-submit-app-store/): What App Review looks at first, in plain words: 38 things to check before you submit an app, sorted by guideline, with how to test each one.
+- [App rejected while building for a client](https://mpacarroll.github.io/app-review-rescue-site/for/agencies/): What to tell the client today, who should send the reply, and a written report you can forward.
+- [App made with AI or a template rejected](https://mpacarroll.github.io/app-review-rescue-site/for/ai-built-apps/): What 4.2, 4.3(a) and 2.1 mean, and what you can fix without code.
+- [App rejected close to launch](https://mpacarroll.github.io/app-review-rescue-site/for/launch-dates/): What to do today in order, how to ask Apple for an expedited review, and when a report is too slow to help.
+- [Launch date planner](https://mpacarroll.github.io/app-review-rescue-site/tools/launch-planner/): free, a dated plan for App Store or Google Play review with room for one rejection
+- [App Review notes builder](https://mpacarroll.github.io/app-review-rescue-site/tools/review-notes/): Answer short questions and get a note for App Store Connect, inside Apple's 4,000 byte limit, with a list of what is missing. Free, in the browser.
+- [Paywall check](https://mpacarroll.github.io/app-review-rescue-site/tools/paywall-check/): switch parts of a sample subscription screen on and off, read the Apple rule behind each, and write disclosure lines for a price and trial. Free, and it runs in the browser
 
 ## Optional
 
 - [Rejection library](https://mpacarroll.github.io/app-review-rescue-site/library/): 26 guidelines and policies in plain words
+- [Press and brand kit](https://mpacarroll.github.io/app-review-rescue-site/press/): logos, descriptions, offer facts and what may not be claimed
+- [Would App Review reject it?](https://mpacarroll.github.io/app-review-rescue-site/quiz/): a ten-app quiz with Apple's rule for each answer
