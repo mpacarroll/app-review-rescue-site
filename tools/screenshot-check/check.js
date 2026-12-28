@@ -14,12 +14,15 @@
     });
   }
 
+  function isShape(w, h, ratio) { return w * ratio[1] === h * ratio[0]; }
+  var WEAR_SIDE = R.PLAY.filter(function (s) { return s.id === "wear"; })[0].shapes[0].width[0];
+
   function inside(n, range) { return n >= range[0] && n <= range[1]; }
 
   function playFits(slot, w, h) {
     if (slot.shapes) {
       return slot.shapes.some(function (s) {
-        return w * s.ratio[1] === h * s.ratio[0] && inside(w, s.width);
+        return isShape(w, h, s.ratio) && inside(w, s.width);
       });
     }
     return inside(w, slot.side) && inside(h, slot.side) && Math.max(w, h) <= slot.maxRatio * Math.min(w, h);
@@ -123,11 +126,15 @@
     }
     p.slots.forEach(function (slot) {
       if (slot.safeSide && Math.min(w, h) < slot.safeSide) {
-        p.notes.push(slot.id === "foldable"
-          ? "For Foldable, Google's two pages give different lowest sizes. " + slot.safeSide + " px or more on each side meets both."
-          : "For Wear OS, Google's help page gives 384 x 384 as the smallest size in its watch face section. This is smaller.");
+        p.notes.push("For Foldable, Google's two pages give different lowest sizes. " + slot.safeSide + " px or more on each side meets both.");
+      }
+      if (slot.id === "foldable" && isShape(w, h, [3, 4])) {
+        p.notes.push("For Foldable, Google's help page takes 3:4 from games, or as an extra. Its developer guide does not list that shape, so any other app still needs a 4:3 one.");
       }
     });
+    if (w === h && w < WEAR_SIDE) {
+      p.notes.push("It is too small for Wear OS, which asks for at least " + px(WEAR_SIDE, WEAR_SIDE) + ".");
+    }
     if (!a.sets.length) a.advice = appleAdvice(w, h);
     if (!p.slots.length) p.advice = playAdvice(w, h);
     out.apple = a;
@@ -217,11 +224,17 @@
       : { state: "missing", text: "Phone: " + (phone ? "1 file fits" : "none fit") + ", and Google asks for at least 2." });
     var shapes = [[1, 1], [4, 3], [10, 16]];
     var fold = pick("foldable", "ok");
-    var gone = shapes.filter(function (s) {
-      return !fold.some(function (r) { return r.image.width * s[1] === r.image.height * s[0]; });
-    }).map(function (s) { return s.join(":"); });
+    function have(s) {
+      return fold.some(function (r) { return isShape(r.image.width, r.image.height, s); });
+    }
+    var left = shapes.filter(function (s) { return !have(s); });
+    var gone = left.map(function (s) { return s.join(":"); });
+    // Google's help page lets a game turn the last two shapes on their side. The square one has no substitute.
+    var enoughForGame = left.length > 0 && have([1, 1]) && left.every(function (s) { return have([s[1], s[0]]); });
     needs.push(!gone.length
       ? { state: "ok", text: "Foldable: you have the 1:1, 4:3 and 10:16 shapes. Google requires foldable screenshots from April 2027." }
+      : enoughForGame
+      ? { state: "warn", text: "Foldable: enough for a game, by Google's help page. Any other app still needs " + gone.join(", ") + ". Required from April 2027." }
       : { state: "info", text: "Foldable: required from April 2027. Still to make: " + gone.join(", ") + "." });
     return { rows: rows, needs: needs };
   }
