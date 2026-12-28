@@ -190,11 +190,17 @@
   if (typeof module !== "undefined" && module.exports) module.exports = { decode: decode, cited: cited, guidesFor: guidesFor, render: render };
   if (root && root.document) {
     var doc = root.document, run = function () {
-      var form = doc.getElementById("decoder"), box = doc.getElementById("result"), area = doc.getElementById("notice");
+      var form = doc.getElementById("decoder"), box = doc.getElementById("result"), area = doc.getElementById("notice"), offer = doc.getElementById("offer");
       if (!form) return;
       form.hidden = false;
-      form.addEventListener("submit", function (e) { e.preventDefault(); render(doc, box, decode(area.value, root.ARR_RULES || []), "../../"); });
-      doc.getElementById("clear").addEventListener("click", function () { area.value = ""; box.textContent = ""; box.hidden = true; area.focus(); });
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var res = decode(area.value, root.ARR_RULES || []);
+        render(doc, box, res, "../../");
+        // The paid report comes after the free answer, and never for an account notice, which it does not cover.
+        offer.hidden = res.how !== "cited" && res.how !== "wording" || res.account;
+      });
+      doc.getElementById("clear").addEventListener("click", function () { area.value = ""; box.textContent = ""; box.hidden = true; offer.hidden = true; area.focus(); });
     };
     if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", run); else run();
   }
