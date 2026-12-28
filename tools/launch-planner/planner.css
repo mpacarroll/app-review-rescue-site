@@ -1,0 +1,29 @@
+/* Launch date planner only (hq#2780). Colors come from the shared style.css. */
+input[type="date"], input[type="number"] {
+  width: 100%; font: inherit; color: var(--ink); background: var(--surface);
+  border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; min-height: 44px;
+}
+#planner { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 24px; margin: 24px 0; }
+#planner [aria-invalid="true"] { border: 2px solid var(--error); }
+.two { display: grid; gap: 0 24px; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); align-items: end; }
+.stores { display: flex; flex-wrap: wrap; gap: 0 28px; }
+#planner details { border-top: 1px solid var(--line); padding-top: 8px; margin-bottom: 20px; }
+#planner summary { cursor: pointer; font-weight: 600; padding: 10px 0; }
+summary:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+#form-error { color: var(--error); font-weight: 600; }
+#results { padding: 0; }
+#result-title { outline: none; }
+.plan { list-style: none; padding: 0; margin: 24px 0; border-left: 3px solid var(--silver); }
+.plan li { position: relative; padding: 0 0 22px 24px; }
+.plan li::before { content: ""; position: absolute; left: -9px; top: 6px; width: 15px; height: 15px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px var(--bg); }
+.plan li.gone::before { background: var(--bg); border: 2px solid var(--line); }
+.plan li:last-child { padding-bottom: 0; }
+.plan p { margin: 0; }
+.plan h3 { margin: 0; font-size: 1.15rem; }
+.plan .when { font-weight: 600; color: var(--muted); }
+.plan .goal .when { color: var(--ink); }
+.flag { display: inline-block; font-size: 0.85rem; border: 1px solid var(--line); border-radius: 4px; padding: 0 6px; margin-left: 4px; }
+#possible { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 8px; padding: 20px 20px 8px; margin: 24px 0; }
+#possible h3 { margin-top: 12px; }
+#possible li { margin-bottom: 8px; }
+.table-wrap .example { min-width: 0; }
