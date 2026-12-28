@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Google Play closed test planner: 12 testers, 14 days</title>
+  <meta name="description" content="Enter when your testers opted in and get the earliest day to apply for production access, a day-by-day plan, and a form for the questions Google asks.">
+  <link rel="canonical" href="https://mpacarroll.github.io/app-review-rescue-site/tools/closed-test-planner/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Google Play closed test planner: 12 testers, 14 days">
+  <meta property="og:description" content="Enter when your testers opted in and get the earliest day to apply for production access, a day-by-day plan, and a form for the questions Google asks.">
+  <meta property="og:url" content="https://mpacarroll.github.io/app-review-rescue-site/tools/closed-test-planner/">
+  <link rel="icon" href="/app-review-rescue-site/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/app-review-rescue-site/style.css">
+  <link rel="stylesheet" href="/app-review-rescue-site/tools/closed-test-planner/planner.css">
+  <script src="/app-review-rescue-site/config.js" defer></script>
+  <script src="/app-review-rescue-site/checkout.js" defer></script>
+  <script src="/app-review-rescue-site/tools/closed-test-planner/plan.js" defer></script>
+  <script src="/app-review-rescue-site/tools/closed-test-planner/planner.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/app-review-rescue-site/">App Review Rescue</a>
+      <nav aria-label="Main">
+        <a href="/app-review-rescue-site/#how">How it works</a>
+        <a href="/app-review-rescue-site/sample/">Sample report</a>
+        <a href="/app-review-rescue-site/#price">Price</a>
+        <a href="/app-review-rescue-site/guides/">Guides</a>
+        <a href="/app-review-rescue-site/library/">Library</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap prose">
+    <p class="small"><a href="/app-review-rescue-site/guides/">Guides</a> / Closed test planner</p>
+    <h1>When can you apply for production access on Google Play?</h1>
+    <p class="lede">Enter when your testers opted in. You get the earliest day to apply, what happens if someone leaves, and a plan for the 14 days. It is free, and nothing you enter leaves your browser.</p>
+
+    <h2 id="who">Does this apply to you?</h2>
+    <p>Google's rule covers <strong>personal developer accounts created after November 13, 2023</strong>. You need a closed test with at least 12 testers opted in when you apply, and opted in without a break for the 14 days before that. An internal test does not count toward it.</p>
+    <p class="small">Source: <a href="https://support.google.com/googleplay/android-developer/answer/14151465">Google, app testing requirements for new personal developer accounts</a>, read on December 28, 2026. Google can change it, so check the page before you plan around a date.</p>
+
+    <noscript><p class="notice">The planner needs JavaScript. Without it, find the day your 12th tester opted in and add 14 days. The worked example below shows how.</p></noscript>
+
+    <div id="planner-app" hidden>
+      <h2 id="plan">Your testers</h2>
+      <p>Add one group for each day people opted in. Someone who left and came back goes in a new group with the new date, because their 14 days start again. Dates in the future are fine if you are still planning.</p>
+      <form id="planner" novalidate>
+        <div id="groups"></div>
+        <p><button type="button" class="button-quiet" id="add">Add another group</button></p>
+        <p id="form-error" role="alert" hidden></p>
+        <button type="submit">Find my date</button>
+      </form>
+
+      <section id="results" aria-labelledby="result-title" hidden>
+        <h2 id="result-title" tabindex="-1"></h2>
+        <div id="result-text"></div>
+        <div id="schedule">
+          <h2>Your 14 days</h2>
+          <p class="small">The 12 testers, the 14 days and the usual answer time are Google's. The rest of the schedule is our suggestion.</p>
+          <ol id="steps" class="plan"></ol>
+          <p><button type="button" class="button-quiet" id="log">Download a blank daily log (CSV)</button></p>
+          <p class="small">One row a day for the tester count, the feedback and what you changed. Those notes are what the application asks about.</p>
+          <p class="small" id="log-status" role="status"></p>
+        </div>
+      </section>
+    </div>
+
+    <h2 id="example">A worked example</h2>
+    <p>Made up. Ten testers opt in on Monday, January 4, 2027, and one of them leaves. Five more opt in on Friday, January 8.</p>
+    <div class="table-wrap">
+      <table class="example">
+        <thead><tr><th scope="col">Date</th><th scope="col">What happens</th></tr></thead>
+        <tbody>
+          <tr><td>Monday, January 4, 2027</td><td>Nine testers who stay. Not enough, so the 14 days have not started.</td></tr>
+          <tr><td>Friday, January 8, 2027</td><td>Fourteen testers. The 12th is in, and the count starts.</td></tr>
+          <tr><td>Friday, January 22, 2027</td><td>Earliest day to apply. Two testers could have left without moving it.</td></tr>
+          <tr><td>Friday, January 29, 2027</td><td>Google has usually answered by now.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="questions-title">The questions Google asks</h2>
+    <p>The application has three parts. These are its questions in our words. Draft here, then copy your answers into Play Console, where leaving a page before you press Next loses what you typed.</p>
+    <noscript><p class="notice">The form needs JavaScript. The questions are on <a href="https://support.google.com/googleplay/android-developer/answer/14151465">Google's page</a>.</p></noscript>
+    <form id="answers" hidden>
+      <p class="notice">This page does not save your answers. Copy or download them before you close it.</p>
+      <div id="questions"></div>
+      <p class="cta-row"><button type="button" id="copy">Copy my answers</button> <button type="button" class="button-quiet" id="save">Download as text</button></p>
+      <p class="small" id="copy-status" role="status"></p>
+    </form>
+
+    <h2 id="lose-days">What costs people days</h2>
+    <ul class="facts">
+      <li><strong>Exactly 12 testers.</strong> One person leaving puts you under. Ask a few more than you need.</li>
+      <li><strong>Opted in is not the same as invited.</strong> Each tester has to accept through the opt-in link, and <a href="https://support.google.com/googleplay/android-developer/answer/9845334">the link shows only once the test is published</a>. The first time, that can take several hours to reach testers.</li>
+      <li><strong>Testers who go quiet.</strong> Google says too little tester engagement is a reason it may ask you to keep testing.</li>
+      <li><strong>Nothing written down.</strong> You have to sum up the feedback and say what you changed because of it.</li>
+      <li><strong>Counting the last day too early.</strong> Google does not say what hour the 14 days end. If your 12th tester opted in late in the day, apply late in the day or the next morning.</li>
+    </ul>
+    <p>We do not supply testers. Google suggests friends, family, colleagues and communities where your real users are.</p>
+
+    <h2 id="limits">What this cannot tell you</h2>
+    <ul class="facts">
+      <li>It counts the numbers you type. Play Console has the real count.</li>
+      <li>Reaching the date lets you apply. It does not mean Google will say yes.</li>
+      <li>Production access is not approval of your app. Your release is still reviewed, and Google says <a href="https://support.google.com/googleplay/android-developer/answer/9859751">some reviews take up to seven days, or longer in exceptional cases</a>.</li>
+    </ul>
+
+    <h2 id="help">If Google rejects the app itself</h2>
+    <p>You do not need to buy anything to run a closed test. If you later get a policy notice, start with the free guides to <a href="/app-review-rescue-site/guides/play-policy-violation-notice/">what each notice means</a> and <a href="/app-review-rescue-site/guides/play-broken-functionality/">finding what the reviewer saw</a>. If you want a written plan for that notice, this is what we sell.</p>
+    <div class="price-card" data-checkout>
+      <p class="price"><span class="amount">$399</span> <span class="unit">per rejection notice</span></p>
+      <p>Send one notice. Within 2 business days you get a written PDF: what the guideline or policy asks, the most likely cause in your build or listing, the fixes in order, and a reply to paste. If the same build is rejected again within 30 days, one follow-up is free.</p>
+      <p class="cta-row"><span data-checkout-on><a class="button" data-buy href="https://buy.stripe.com/00w5kD2FV0pt0dFcCm18c00">Buy a report, $399</a></span> <a class="button button-quiet" href="/app-review-rescue-site/sample/">Read a sample report</a></p>
+      <p class="small">By paying, you accept the <a href="/app-review-rescue-site/terms/">terms and refund policy</a>.</p>
+      <p class="small">We are not Apple or Google, and no one outside them can promise approval. <a href="/app-review-rescue-site/terms/#refunds">Refund rules</a>.</p>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>App Review Rescue is a service of MC AI Studio LLC, 442 Lorimer St PMB 283, Brooklyn, NY 11206.</p>
+      <p>Not affiliated with or endorsed by Apple Inc. or Google LLC. App Store is a service mark of Apple Inc. Google Play is a trademark of Google LLC.</p>
+      <p><a href="/app-review-rescue-site/terms/">Terms and refunds</a> &middot; <a href="/app-review-rescue-site/privacy/">Privacy</a></p>
+      <p>&copy; 2026 MC AI Studio LLC</p>
+    </div>
+  </footer>
+</body>
+</html>
