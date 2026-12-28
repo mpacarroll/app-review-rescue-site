@@ -1,0 +1,65 @@
+/* The rejection quiz (hq#2781). Loaded after /style.css and used only by /quiz/. */
+.quiz { --quiz-ok: #1c6638; margin: 24px 0 0; scroll-margin-top: 12px; }
+@media (prefers-color-scheme: dark) { .quiz { --quiz-ok: #a3dcb5; } }
+
+.quiz-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 16px; margin: 0 0 10px; }
+.quiz-count { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+.quiz-pips { display: flex; gap: 5px; }
+.quiz-pip { width: 16px; height: 16px; border: 2px solid var(--silver); border-radius: 3px; }
+.quiz-pip-now { border-color: var(--ink); }
+.quiz-pip-right { border-color: var(--ink); background: var(--ink); }
+.quiz-pip-wrong { border-color: var(--ink); background: linear-gradient(to top right, transparent 43%, var(--ink) 43%, var(--ink) 57%, transparent 57%); }
+
+.quiz-card, .quiz-js .quiz-end {
+  background: var(--surface); border: 1px solid var(--line); border-top: 6px solid var(--accent);
+  border-radius: 8px; padding: 20px; margin: 0 0 24px;
+}
+.quiz-top { display: flex; gap: 16px; align-items: center; margin: 0 0 14px; }
+.quiz-icon { flex: none; padding: 8px; border-radius: 13px; background: var(--accent); color: var(--accent-ink); }
+.quiz-kicker { margin: 0; color: var(--muted); font-size: 0.95rem; }
+.quiz .quiz-name { margin: 0; font-size: 1.6rem; line-height: 1.2; }
+.quiz-name:focus, .quiz-verdict:focus, .quiz-score:focus { outline: none; }
+.quiz-what { margin: 0 0 8px; font-size: 1.15rem; }
+.quiz-facts { margin: 0 0 16px; padding-left: 20px; }
+.quiz-facts li { margin-bottom: 4px; }
+.quiz-answer summary { min-height: 44px; padding: 8px 0; font-weight: 600; cursor: pointer; }
+.quiz-answer summary:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+.quiz-ask { margin: 0 0 8px; font-weight: 600; }
+.quiz-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.quiz-choices button { min-height: 56px; padding: 10px 8px; background: transparent; color: var(--ink); }
+.quiz-choices button:hover { background: var(--accent); color: var(--accent-ink); }
+
+.quiz-why { border-top: 1px dashed var(--line); padding-top: 18px; }
+.quiz-why p { margin: 0 0 12px; }
+.quiz-why blockquote { margin-bottom: 6px; background: var(--bg); }
+.quiz-why blockquote p { margin: 0; }
+.quiz-verdict { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin: 0 0 16px; font-size: 1.25rem; scroll-margin-top: 20px; }
+.quiz-stamp { display: inline-block; padding: 4px 12px; border: 3px double currentColor; border-radius: 6px; font-size: 1.15rem; font-weight: 700; transform: rotate(-2.5deg); }
+.quiz-stamp-reject { color: var(--error); }
+.quiz-stamp-fine { color: var(--quiz-ok); }
+
+.quiz .quiz-score { margin: 0 0 8px; font-size: 2rem; }
+.quiz-end h3 { margin-top: 20px; }
+.quiz-missed { padding-left: 20px; }
+.quiz-missed li { margin-bottom: 10px; }
+.quiz textarea.quiz-share-text { min-height: 0; resize: none; margin-bottom: 12px; font-size: 1rem; }
+.quiz-status { min-height: 1.6em; margin: 0 0 12px; }
+.quiz-js .quiz-end > p:last-child { margin: 0; padding-top: 14px; border-top: 1px solid var(--silver); }
+.quiz-notes h2 { font-size: 1.2rem; }
+
+/* Before quiz.js has dealt the first card, do not flash all ten. */
+.quiz-js .quiz:not(.quiz-ready) { visibility: hidden; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .quiz-ready .quiz-card { animation: quiz-deal 0.22s ease-out; }
+  .quiz-ready .quiz-stamp { animation: quiz-stamp 0.2s ease-in; }
+  @keyframes quiz-deal { from { opacity: 0; transform: translateY(10px); } }
+  @keyframes quiz-stamp { from { opacity: 0; transform: rotate(-2.5deg) scale(1.7); } }
+}
+@media (max-width: 26rem) {
+  .quiz { margin-top: 16px; }
+  .quiz-pips { gap: 3px; }
+  .quiz-pip { width: 12px; height: 12px; border-width: 1.5px; }
+  .quiz-card, .quiz-js .quiz-end { padding: 16px; }
+}

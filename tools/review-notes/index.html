@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>App Review notes builder | App Review Rescue</title>
+  <meta name="description" content="Answer short questions and get a clear App Review note to paste into App Store Connect, inside Apple's 4,000 byte limit, with a list of what is missing.">
+  <link rel="canonical" href="https://mpacarroll.github.io/app-review-rescue-site/tools/review-notes/">
+  <meta property="og:site_name" content="App Review Rescue">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="App Review notes builder: write the note for App Store Connect">
+  <meta property="og:description" content="Answer short questions and get a clear App Review note to paste into App Store Connect, inside Apple's 4,000 byte limit, with a list of what is missing.">
+  <meta property="og:url" content="https://mpacarroll.github.io/app-review-rescue-site/tools/review-notes/">
+  <meta property="og:image" content="https://mpacarroll.github.io/app-review-rescue-site/share/tools-review-notes.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="App Review Rescue. Free tool: App Review notes builder: write the note for App Store Connect">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="App Review notes builder: write the note for App Store Connect">
+  <meta name="twitter:description" content="Answer short questions and get a clear App Review note to paste into App Store Connect, inside Apple's 4,000 byte limit, with a list of what is missing.">
+  <meta name="twitter:image" content="https://mpacarroll.github.io/app-review-rescue-site/share/tools-review-notes.png">
+  <meta name="twitter:image:alt" content="App Review Rescue. Free tool: App Review notes builder: write the note for App Store Connect">
+  <link rel="icon" href="/app-review-rescue-site/favicon-48.png" type="image/png" sizes="48x48">
+  <link rel="icon" href="/app-review-rescue-site/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/app-review-rescue-site/apple-touch-icon.png">
+  <link rel="stylesheet" href="/app-review-rescue-site/style.css">
+  <link rel="stylesheet" href="/app-review-rescue-site/tools/review-notes/notes.css">
+  <script src="/app-review-rescue-site/config.js" defer></script>
+  <script src="/app-review-rescue-site/checkout.js" defer></script>
+  <script src="/app-review-rescue-site/tools/review-notes/notes.js" defer></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"App Review notes builder","description":"Answer short questions and get a clear App Review note to paste into App Store Connect, inside Apple's 4,000 byte limit, with a list of what is missing.","url":"https://mpacarroll.github.io/app-review-rescue-site/tools/review-notes/","applicationCategory":"DeveloperApplication","operatingSystem":"Any","inLanguage":"en-US","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"MC AI Studio LLC"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Free tools","item":"https://mpacarroll.github.io/app-review-rescue-site/tools/"},{"@type":"ListItem","position":2,"name":"App Review notes builder","item":"https://mpacarroll.github.io/app-review-rescue-site/tools/review-notes/"}]}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/app-review-rescue-site/">App Review Rescue</a>
+      <nav aria-label="Main">
+        <a href="/app-review-rescue-site/#how">How it works</a>
+        <a href="/app-review-rescue-site/sample/">Sample report</a>
+        <a href="/app-review-rescue-site/#price">Price</a>
+        <a href="/app-review-rescue-site/questions/">Questions</a>
+        <a href="/app-review-rescue-site/guides/">Guides</a>
+        <a href="/app-review-rescue-site/tools/" aria-current="page">Free tools</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap prose">
+    <p class="small"><a href="/app-review-rescue-site/tools/">Free tools</a> / App Review notes builder</p>
+    <h1>App Review notes builder</h1>
+    <p class="lede">Answer short questions and get a note a reviewer can follow, ready to paste into App Store Connect. You also get a list of what is still missing.</p>
+    <p>Free, with no sign-up. Your answers stay in this tab. Nothing is sent or saved, so closing the page clears them.</p>
+    <noscript><p class="notice">This builder needs JavaScript. Without it, use the <a href="/app-review-rescue-site/guides/guideline-2-3-1-notes-for-review/">guide to the Notes for Review</a>, which has a sample to copy.</p></noscript>
+
+    <div id="rn-app" hidden>
+    <div class="cta-row rn-load">
+      <button type="button" class="button-quiet" id="rn-load">Load a made-up example</button>
+      <button type="button" class="button-quiet" id="rn-clear">Clear all answers</button>
+    </div>
+    <p class="notice" id="rn-example-on" hidden>This is a made-up example. The app and the accounts are not real. Clear it to write your own.</p>
+    <p class="small" id="rn-form-status" role="status"></p>
+
+    <form id="rn-form" autocomplete="off">
+      <h2 id="questions">Questions</h2>
+      <p>Skip anything you do not know yet. It goes on the missing list.</p>
+      <div class="rn-part">
+        <h3>1. The app and this build</h3>
+        <fieldset>
+          <legend>Is this a new app or an update?</legend>
+          <label class="choice"><input type="radio" name="kind" id="kind-new" value="new"> New app</label>
+          <label class="choice"><input type="radio" name="kind" id="kind-update" value="update"> Update</label>
+        </fieldset>
+        <div class="field">
+          <label for="about">What does the app do, and who is it for?</label>
+          <span class="hint" id="about-hint">One or two sentences.</span>
+          <textarea id="about" rows="3" aria-describedby="about-hint"></textarea>
+        </div>
+        <div class="field">
+          <label for="version">Version and build number</label>
+          <span class="hint" id="version-hint">For example: 2.4 (build 118)</span>
+          <input type="text" id="version" autocomplete="off" aria-describedby="version-hint">
+        </div>
+        <div class="field">
+          <label for="devices">Devices and system versions you tested on</label>
+          <span class="hint" id="devices-hint">For example: iPhone 15 with iOS 26.1</span>
+          <input type="text" id="devices" autocomplete="off" aria-describedby="devices-hint">
+        </div>
+        <div class="field">
+          <label for="services">Outside services the app needs to work (optional)</label>
+          <span class="hint" id="services-hint">Such as sign-in, payment, data or AI services.</span>
+          <input type="text" id="services" autocomplete="off" aria-describedby="services-hint">
+        </div>
+      </div>
+      <div class="rn-part">
+        <h3>2. What to look at</h3>
+        <div class="rn-follow" data-show="changes" hidden>
+        <div class="field">
+          <label for="changes">What changed since the last version?</label>
+          <span class="hint" id="changes-hint">One change per line. Say what it is and where to find it.</span>
+          <textarea id="changes" rows="3" aria-describedby="changes-hint"></textarea>
+        </div>
+        </div>
+        <div class="field">
+          <label for="steps">How does the reviewer reach the main features?</label>
+          <span class="hint" id="steps-hint">One tap per line, starting from the first screen.</span>
+          <textarea id="steps" rows="3" aria-describedby="steps-hint"></textarea>
+        </div>
+      </div>
+      <div class="rn-part">
+        <h3>3. Signing in</h3>
+        <fieldset>
+          <legend>Does the app need a sign-in?</legend>
+          <label class="choice"><input type="radio" name="signin" id="signin-none" value="none"> No</label>
+          <label class="choice"><input type="radio" name="signin" id="signin-some" value="some"> For some features</label>
+          <label class="choice"><input type="radio" name="signin" id="signin-all" value="all"> For the whole app</label>
+        </fieldset>
+        <div class="rn-follow" data-show="signinWhat" hidden>
+        <div class="field">
+          <label for="signinWhat">Which features need it?</label>
+          <input type="text" id="signinWhat" autocomplete="off">
+        </div>
+        </div>
+        <div class="rn-follow" data-show="access" hidden>
+        <fieldset>
+          <legend>How will the reviewer get in?</legend>
+          <label class="choice"><input type="radio" name="access" id="access-account" value="account"> With a demo account</label>
+          <label class="choice"><input type="radio" name="access" id="access-demo" value="demo"> With a demo mode built into the app</label>
+        </fieldset>
+        </div>
+        <div class="rn-follow" data-show="account" hidden>
+        <p class="notice">Do not type a password anywhere on this page. The note gets a marked gap, and you fill it in in App Store Connect.</p>
+        <div class="field"><label class="choice"><input type="checkbox" name="ready" id="ready" value="yes"> The demo account does not expire and has sample data in it</label></div>
+        <fieldset>
+          <legend>Does the sign-in ask for a code as well?</legend>
+          <label class="choice"><input type="radio" name="code" id="code-none" value="none"> No</label>
+          <label class="choice"><input type="radio" name="code" id="code-fixed" value="fixed"> Yes, and a fixed code works for this account</label>
+          <label class="choice"><input type="radio" name="code" id="code-sent" value="sent"> Yes, and it goes to a phone or inbox</label>
+        </fieldset>
+        <div class="field">
+          <label for="roles">Other accounts the reviewer needs (optional)</label>
+          <span class="hint" id="roles-hint">One per line: the kind of account and its username. No passwords.</span>
+          <textarea id="roles" rows="3" aria-describedby="roles-hint"></textarea>
+        </div>
+        </div>
+        <div class="rn-follow" data-show="demo" hidden>
+        <div class="field">
+          <label for="demoHow">How does the reviewer open the demo mode?</label>
+          <input type="text" id="demoHow" autocomplete="off">
+        </div>
+        <fieldset>
+          <legend>Has Apple already approved the demo mode?</legend>
+          <label class="choice"><input type="radio" name="demoApproved" id="demoApproved-yes" value="yes"> Yes</label>
+          <label class="choice"><input type="radio" name="demoApproved" id="demoApproved-no" value="no"> Not yet</label>
+        </fieldset>
+        </div>
+        <fieldset>
+          <legend>Do people need an invite or approval to get in?</legend>
+          <label class="choice"><input type="radio" name="invite" id="invite-no" value="no"> No</label>
+          <label class="choice"><input type="radio" name="invite" id="invite-yes" value="yes"> Yes</label>
+        </fieldset>
+        <div class="rn-follow" data-show="inviteHow" hidden>
+        <div class="field">
+          <label for="inviteHow">How does the reviewer get past that step?</label>
+          <span class="hint" id="inviteHow-hint">For example: the demo account is already approved.</span>
+          <textarea id="inviteHow" rows="3" aria-describedby="inviteHow-hint"></textarea>
+        </div>
+        </div>
+      </div>
+      <div class="rn-part">
+        <h3>4. Paid features</h3>
+        <fieldset>
+          <legend>Is anything in the app paid?</legend>
+          <label class="choice"><input type="radio" name="paid" id="paid-none" value="none"> No</label>
+          <label class="choice"><input type="radio" name="paid" id="paid-once" value="once"> Yes, in-app purchases</label>
+          <label class="choice"><input type="radio" name="paid" id="paid-sub" value="sub"> Yes, an auto-renewable subscription</label>
+          <label class="choice"><input type="radio" name="paid" id="paid-outside" value="outside"> Yes, but people pay outside the app</label>
+        </fieldset>
+        <div class="rn-follow" data-show="paidWhat" hidden>
+        <div class="field">
+          <label for="paidWhat">What is paid, and what does it open?</label>
+          <input type="text" id="paidWhat" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="paidHow">How does the reviewer reach it?</label>
+          <span class="hint" id="paidHow-hint">The taps to the purchase screen, or how they get in without paying.</span>
+          <input type="text" id="paidHow" autocomplete="off" aria-describedby="paidHow-hint">
+        </div>
+        </div>
+        <div class="rn-follow" data-show="expired" hidden>
+        <fieldset>
+          <legend>Do you have a demo account with an expired subscription?<span class="hint">Apple asks for one so it can test the whole purchase.</span></legend>
+          <label class="choice"><input type="radio" name="expired" id="expired-main" value="main"> Yes, it is the main demo account</label>
+          <label class="choice"><input type="radio" name="expired" id="expired-other" value="other"> Yes, a separate account</label>
+          <label class="choice"><input type="radio" name="expired" id="expired-no" value="no"> No</label>
+        </fieldset>
+        </div>
+        <div class="rn-follow" data-show="expiredUser" hidden>
+        <div class="field">
+          <label for="expiredUser">Username of that account</label>
+          <span class="hint" id="expiredUser-hint">No password.</span>
+          <input type="text" id="expiredUser" autocomplete="off" aria-describedby="expiredUser-hint">
+        </div>
+        </div>
+        <div class="rn-follow" data-show="paidLimits" hidden>
+        <div class="field">
+          <label for="paidLimits">Any purchase the reviewer may not see, and why (optional)</label>
+          <span class="hint" id="paidLimits-hint">For example: a plan sold only in one country or on one device.</span>
+          <textarea id="paidLimits" rows="3" aria-describedby="paidLimits-hint"></textarea>
+        </div>
+        </div>
+      </div>
+      <div class="rn-part">
+        <h3>5. Hardware</h3>
+        <fieldset>
+          <legend>Does the app need extra hardware?<span class="hint">Such as a sensor, a lock or a printer.</span></legend>
+          <label class="choice"><input type="radio" name="hardware" id="hardware-no" value="no"> No</label>
+          <label class="choice"><input type="radio" name="hardware" id="hardware-yes" value="yes"> Yes</label>
+        </fieldset>
+        <div class="rn-follow" data-show="hardware" hidden>
+        <div class="field">
+          <label for="hardwareWhat">What hardware?</label>
+          <input type="text" id="hardwareWhat" autocomplete="off">
+        </div>
+        <fieldset>
+          <legend>Do you have a video of the app working with it?<span class="hint">Apple asks for a video of a real device pairing with the hardware, not a screen recording.</span></legend>
+          <label class="choice"><input type="radio" name="video" id="video-attached" value="attached"> Yes, I will attach it</label>
+          <label class="choice"><input type="radio" name="video" id="video-link" value="link"> Yes, at a link</label>
+          <label class="choice"><input type="radio" name="video" id="video-no" value="no"> Not yet</label>
+        </fieldset>
+        </div>
+        <div class="rn-follow" data-show="videoLink" hidden>
+        <div class="field">
+          <label for="videoLink">Link to the video</label>
+          <span class="hint" id="videoLink-hint">Open it signed out to make sure it plays.</span>
+          <input type="text" id="videoLink" autocomplete="off" aria-describedby="videoLink-hint">
+        </div>
+        </div>
+      </div>
+      <div class="rn-part">
+        <h3>6. Regions and times</h3>
+        <fieldset>
+          <legend>Is anything limited by region or time?<span class="hint">Such as one country, opening hours or a live event.</span></legend>
+          <label class="choice"><input type="radio" name="limits" id="limits-no" value="no"> No, it works the same everywhere, at any time</label>
+          <label class="choice"><input type="radio" name="limits" id="limits-yes" value="yes"> Yes</label>
+        </fieldset>
+        <div class="rn-follow" data-show="limitsWhat" hidden>
+        <div class="field">
+          <label for="limitsWhat">What is limited, and how can the reviewer still see it?</label>
+          <span class="hint" id="limitsWhat-hint">One per line.</span>
+          <textarea id="limitsWhat" rows="3" aria-describedby="limitsWhat-hint"></textarea>
+        </div>
+        </div>
+      </div>
+      <div class="rn-part">
+        <h3>7. Background use and permissions</h3>
+        <fieldset>
+          <legend>Does the app run in the background or ask for sensitive permissions?<span class="hint">Such as location, camera, microphone, contacts, photos, health data, or audio that keeps playing.</span></legend>
+          <label class="choice"><input type="radio" name="perms" id="perms-no" value="no"> No</label>
+          <label class="choice"><input type="radio" name="perms" id="perms-yes" value="yes"> Yes</label>
+        </fieldset>
+        <div class="rn-follow" data-show="permsWhat" hidden>
+        <div class="field">
+          <label for="permsWhat">What is each one for, and where can the reviewer see it?</label>
+          <span class="hint" id="permsWhat-hint">One per line.</span>
+          <textarea id="permsWhat" rows="3" aria-describedby="permsWhat-hint"></textarea>
+        </div>
+        </div>
+      </div>
+      <div class="rn-part">
+        <h3>8. Hidden or switched off</h3>
+        <fieldset>
+          <legend>Is anything in this build hidden or not switched on?<span class="hint">Such as a feature waiting on a server switch, a date or an account type.</span></legend>
+          <label class="choice"><input type="radio" name="hidden" id="hidden-no" value="no"> No</label>
+          <label class="choice"><input type="radio" name="hidden" id="hidden-yes" value="yes"> Yes</label>
+        </fieldset>
+        <div class="rn-follow" data-show="hiddenWhat" hidden>
+        <div class="field">
+          <label for="hiddenWhat">What is it, why, and how can the reviewer see it?</label>
+          <span class="hint" id="hiddenWhat-hint">One per line.</span>
+          <textarea id="hiddenWhat" rows="3" aria-describedby="hiddenWhat-hint"></textarea>
+        </div>
+        </div>
+      </div>
+    </form>
+    <p class="hp" id="rn-alert" role="status"></p>
+
+    <div class="rn-result">
+      <h2 id="your-note">Your note</h2>
+      <p id="rn-empty">The note appears here as you answer.</p>
+      <label for="rn-note">Text for the Notes field</label>
+      <textarea id="rn-note" readonly aria-describedby="rn-size"></textarea>
+      <p class="small" id="rn-size"></p>
+      <p class="cta-row"><button type="button" id="rn-copy">Copy the note</button></p>
+      <p class="form-status" id="rn-status" role="status"></p>
+
+      <div id="rn-missing-box" hidden>
+        <h3>Still missing: <span id="rn-missing-count">0</span></h3>
+        <ul id="rn-missing"></ul>
+      </div>
+      <p id="rn-complete" hidden><strong>Every question is answered.</strong> Now follow the note yourself on a clean install, one line at a time.</p>
+      <div id="rn-todo-box" hidden>
+        <h3>Do this in App Store Connect</h3>
+        <ul id="rn-todo"></ul>
+      </div>
+    </div>
+    </div>
+
+    <h2 id="where">Where the note goes</h2>
+    <p>In App Store Connect, open the app version and find App Review Information. Apple's help page lists these parts:</p>
+    <ul>
+      <li><strong>Sign-in required:</strong> the username and password of a demo account. Apple says it must not expire.</li>
+      <li><strong>Contact:</strong> a name, email and phone number.</li>
+      <li><strong>Notes:</strong> up to 4000 bytes, in any language. Accounts beyond the first go here.</li>
+    </ul>
+    <p>There is also an Attachment section for files. App Review can see all of this. Customers cannot.</p>
+    <p>The limit is in bytes, not characters. A plain English letter is one byte. An accented letter is usually two, and a Chinese or Japanese character is usually three. Apple does not say which text encoding it counts, so we count UTF-8, the common one.</p>
+
+    <h2 id="sources">What Apple asks for</h2>
+    <p>The questions follow these Apple pages. We read them on December 28, 2026. Apple changes them from time to time, so check the current text.</p>
+    <ul>
+      <li><a href="https://developer.apple.com/help/app-store-connect/reference/app-information/platform-version-information/">Platform version information</a>: the field names, the 4000 byte limit and the demo account.</li>
+      <li><a href="https://developer.apple.com/help/app-review/before-submitting-for-review/complete-review/">Provide information for a complete review</a>: what changed, tested devices, outside services, codes, expired subscriptions, the hardware video and regions.</li>
+      <li><a href="https://developer.apple.com/app-store/review/guidelines/#app-completeness">Guideline 2.1</a>: demo accounts, demo mode with prior approval, and purchases a reviewer cannot find.</li>
+      <li><a href="https://developer.apple.com/app-store/review/guidelines/#accurate-metadata">Guideline 2.3.1(a)</a>: name every change. Generic descriptions will be rejected.</li>
+      <li><a href="https://developer.apple.com/app-store/review/guidelines/">Guideline 2.5.19</a>: no hidden, dormant or undocumented features.</li>
+      <li><a href="https://developer.apple.com/distribute/app-review/">App Review</a>: the Attachment section and demo videos.</li>
+    </ul>
+    <p>The question on background use and permissions is our addition. It is there because a reviewer has to find the reason for each one. Some apps also need documents, such as medical, financial, gambling or crypto apps. <a href="https://developer.apple.com/help/app-review/before-submitting-for-review/complete-review/">Apple lists them</a>.</p>
+    <p>A clear note helps a reviewer see your app. It does not promise approval.</p>
+
+    <h2 id="related">Related guides</h2>
+    <ul>
+      <li><a href="/app-review-rescue-site/guides/guideline-2-1-demo-account/">Guideline 2.1: demo account and sign-in problems</a></li>
+      <li><a href="/app-review-rescue-site/guides/guideline-2-3-1-notes-for-review/">Guideline 2.3.1(a): new features and the Notes for Review</a></li>
+      <li><a href="/app-review-rescue-site/guides/guideline-5-6-hidden-features/">Guideline 5.6: hidden features and what to do</a></li>
+    </ul>
+
+    <h2 id="help">Already rejected? Get a written plan</h2>
+    <div class="price-card" data-checkout>
+      <p class="price"><span class="amount">$399</span> <span class="unit">per rejection notice</span></p>
+      <p>Send one notice. Within 2 business days you get a written PDF: what the guideline or policy asks, the most likely cause in your build or listing, the fixes in order, and a reply to paste. If the same build is rejected again within 30 days, one follow-up is free.</p>
+      <p class="cta-row"><span data-checkout-on><a class="button" data-buy href="https://buy.stripe.com/00w5kD2FV0pt0dFcCm18c00">Buy a report, $399</a></span> <a class="button button-quiet" href="/app-review-rescue-site/sample/">Read a sample report</a></p>
+      <p class="small">By paying, you accept the <a href="/app-review-rescue-site/terms/">terms and refund policy</a>.</p>
+      <p class="small">We are not Apple or Google, and no one outside them can promise approval. <a href="/app-review-rescue-site/questions/">Refunds, timing and what you get</a>. <a href="/app-review-rescue-site/terms/#refunds">Refund rules</a>.</p>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>App Review Rescue is a service of MC AI Studio LLC, 442 Lorimer St PMB 283, Brooklyn, NY 11206.</p>
+      <p>Not affiliated with or endorsed by Apple Inc. or Google LLC. App Store is a service mark of Apple Inc. Google Play is a trademark of Google LLC.</p>
+      <p><a href="/app-review-rescue-site/terms/">Terms and refunds</a> &middot; <a href="/app-review-rescue-site/privacy/">Privacy</a> &middot; <a href="/app-review-rescue-site/press/">Press</a></p>
+      <p>&copy; 2026 MC AI Studio LLC</p>
+    </div>
+  </footer>
+</body>
+</html>

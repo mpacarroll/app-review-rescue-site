@@ -6,15 +6,29 @@
   <title>What Guideline 2.1 App Completeness means, and what to do next | App Review Rescue</title>
   <meta name="description" content="An App Store 2.1 rejection, in plain words: what the rule asks for, the usual causes (demo account, crash, placeholder content) and how to answer it.">
   <link rel="canonical" href="https://mpacarroll.github.io/app-review-rescue-site/guides/guideline-2-1-app-completeness/">
+  <meta property="og:site_name" content="App Review Rescue">
   <meta property="og:type" content="article">
   <meta property="og:title" content="What Guideline 2.1 App Completeness means, and what to do next">
   <meta property="og:description" content="An App Store 2.1 rejection, in plain words: what the rule asks for, the usual causes (demo account, crash, placeholder content) and how to answer it.">
   <meta property="og:url" content="https://mpacarroll.github.io/app-review-rescue-site/guides/guideline-2-1-app-completeness/">
+  <meta property="og:image" content="https://mpacarroll.github.io/app-review-rescue-site/share/guides-guideline-2-1-app-completeness.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="App Review Rescue. App Store guide, 2.1: What Guideline 2.1 App Completeness means, and what to do next">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="What Guideline 2.1 App Completeness means, and what to do next">
+  <meta name="twitter:description" content="An App Store 2.1 rejection, in plain words: what the rule asks for, the usual causes (demo account, crash, placeholder content) and how to answer it.">
+  <meta name="twitter:image" content="https://mpacarroll.github.io/app-review-rescue-site/share/guides-guideline-2-1-app-completeness.png">
+  <meta name="twitter:image:alt" content="App Review Rescue. App Store guide, 2.1: What Guideline 2.1 App Completeness means, and what to do next">
+  <link rel="icon" href="/app-review-rescue-site/favicon-48.png" type="image/png" sizes="48x48">
   <link rel="icon" href="/app-review-rescue-site/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/app-review-rescue-site/apple-touch-icon.png">
   <link rel="stylesheet" href="/app-review-rescue-site/style.css">
   <script src="/app-review-rescue-site/config.js" defer></script>
   <script src="/app-review-rescue-site/checkout.js" defer></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"What Guideline 2.1 App Completeness means, and what to do next","description":"An App Store 2.1 rejection, in plain words: what the rule asks for, the usual causes (demo account, crash, placeholder content) and how to answer it.","datePublished":"2026-12-25","dateModified":"2026-12-25","inLanguage":"en-US","mainEntityOfPage":"https://mpacarroll.github.io/app-review-rescue-site/guides/guideline-2-1-app-completeness/","author":{"@type":"Organization","name":"MC AI Studio LLC"},"publisher":{"@type":"Organization","name":"MC AI Studio LLC"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Guides","item":"https://mpacarroll.github.io/app-review-rescue-site/guides/"},{"@type":"ListItem","position":2,"name":"What Guideline 2.1 App Completeness means, and what to do next","item":"https://mpacarroll.github.io/app-review-rescue-site/guides/guideline-2-1-app-completeness/"}]}</script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -25,8 +39,9 @@
         <a href="/app-review-rescue-site/#how">How it works</a>
         <a href="/app-review-rescue-site/sample/">Sample report</a>
         <a href="/app-review-rescue-site/#price">Price</a>
+        <a href="/app-review-rescue-site/questions/">Questions</a>
         <a href="/app-review-rescue-site/guides/" aria-current="page">Guides</a>
-        <a href="/app-review-rescue-site/library/">Library</a>
+        <a href="/app-review-rescue-site/tools/">Free tools</a>
       </nav>
     </div>
   </header>
@@ -59,9 +74,14 @@
       <li><strong>Read the notice for the device and steps.</strong> Apple often names the device, the system version and what the reviewer tapped. Repeat those steps on a clean install before you change anything.</li>
       <li><strong>Fix the cause, not the symptom.</strong> Give a demo account that works without a phone code and will not expire during review, keep the back end on, and remove anything that reads as unfinished.</li>
       <li><strong>Make the review notes do the work.</strong> Say where to sign in, what the demo account can see, and where each in-app purchase lives. Short and specific beats long.</li>
-      <li><strong>Reply, then resubmit.</strong> In App Store Connect, say in a few plain sentences what you changed and how the reviewer can see it. Attach a short screen recording if the path is not obvious.</li>
+      <li><strong>Reply. Resubmit only if the build changed.</strong> In App Store Connect, say in a few plain sentences what you changed and how the reviewer can see it. Attach a short screen recording if the path is not obvious. If a demo account, a server or the listing was the whole fix, Apple says <a href="https://developer.apple.com/help/app-review/after-submitting-for-review/review-status">a reply is enough</a>, and a resubmission starts a new review.</li>
     </ol>
     <p>If the reviewer's steps do not reproduce for you, say so plainly, with the device and version you tested on, and ask what they saw.</p>
+
+    <h2 id="example">See it worked through</h2>
+    <ul>
+      <li><a href="/app-review-rescue-site/articles/app-review-demo-accounts/">Your demo account works for you. Here is why it fails for App Review</a><br><span class="small">A worked example for an app with two roles, a texted code and a paywall: which accounts to make, what to put in the notes, and what to write back.</span></li>
+    </ul>
 
     <h2 id="library">Read the rule in plain words</h2>
     <ul>
@@ -81,15 +101,14 @@
       <p>Send one notice. Within 2 business days you get a written PDF: what the guideline or policy asks, the most likely cause in your build or listing, the fixes in order, and a reply to paste. If the same build is rejected again within 30 days, one follow-up is free.</p>
       <p class="cta-row"><span data-checkout-on><a class="button" data-buy href="https://buy.stripe.com/00w5kD2FV0pt0dFcCm18c00">Buy a report, $399</a></span> <a class="button button-quiet" href="/app-review-rescue-site/sample/">Read a sample report</a></p>
       <p class="small">By paying, you accept the <a href="/app-review-rescue-site/terms/">terms and refund policy</a>.</p>
-      <p class="notice" data-checkout-test hidden>Test mode. No real charge is made.</p>
-      <p class="small">We are not Apple or Google, and no one outside them can promise approval. <a href="/app-review-rescue-site/terms/#refunds">Refund rules</a>.</p>
+      <p class="small">We are not Apple or Google, and no one outside them can promise approval. <a href="/app-review-rescue-site/questions/">Refunds, timing and what you get</a>. <a href="/app-review-rescue-site/terms/#refunds">Refund rules</a>.</p>
     </div>
   </main>
   <footer class="site-footer">
     <div class="wrap">
       <p>App Review Rescue is a service of MC AI Studio LLC, 442 Lorimer St PMB 283, Brooklyn, NY 11206.</p>
       <p>Not affiliated with or endorsed by Apple Inc. or Google LLC. App Store is a service mark of Apple Inc. Google Play is a trademark of Google LLC.</p>
-      <p><a href="/app-review-rescue-site/terms/">Terms and refunds</a> &middot; <a href="/app-review-rescue-site/privacy/">Privacy</a></p>
+      <p><a href="/app-review-rescue-site/terms/">Terms and refunds</a> &middot; <a href="/app-review-rescue-site/privacy/">Privacy</a> &middot; <a href="/app-review-rescue-site/press/">Press</a></p>
       <p>&copy; 2026 MC AI Studio LLC</p>
     </div>
   </footer>

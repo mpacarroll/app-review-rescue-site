@@ -1,12 +1,60 @@
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en-US">
-  <title>App Review Rescue: rejection library</title>
-  <subtitle>26 App Store guidelines and Google Play policies that rejections cite, in plain words.</subtitle>
+  <title>App Review Rescue: rejection library and articles</title>
+  <subtitle>26 App Store guidelines and Google Play policies that rejections cite, in plain words, and 6 worked examples.</subtitle>
   <id>https://mpacarroll.github.io/app-review-rescue-site/library/</id>
   <link rel="self" type="application/atom+xml" href="https://mpacarroll.github.io/app-review-rescue-site/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://mpacarroll.github.io/app-review-rescue-site/library/"/>
-  <updated>2026-12-25T12:00:00Z</updated>
+  <updated>2026-12-28T12:00:00Z</updated>
   <author><name>MC AI Studio LLC</name></author>
+  <entry>
+    <title>Your demo account works for you. Here is why it fails for App Review</title>
+    <id>https://mpacarroll.github.io/app-review-rescue-site/articles/app-review-demo-accounts/</id>
+    <link rel="alternate" type="text/html" href="https://mpacarroll.github.io/app-review-rescue-site/articles/app-review-demo-accounts/"/>
+    <updated>2026-12-28T12:00:00Z</updated>
+    <category term="Worked example"/>
+    <summary>A worked example for an app with two roles, a texted code and a paywall: which accounts to make, what to put in the notes, and what to write back.</summary>
+  </entry>
+  <entry>
+    <title>Rewrite your paywall one line at a time: a 3.1.2 example</title>
+    <id>https://mpacarroll.github.io/app-review-rescue-site/articles/rewrite-your-paywall/</id>
+    <link rel="alternate" type="text/html" href="https://mpacarroll.github.io/app-review-rescue-site/articles/rewrite-your-paywall/"/>
+    <updated>2026-12-28T12:00:00Z</updated>
+    <category term="Worked example"/>
+    <summary>A made-up paywall before and after, sentence patterns for trials and yearly plans, and a short test for the price App Review will look for.</summary>
+  </entry>
+  <entry>
+    <title>Rejected twice: compare the two notices before you touch the code</title>
+    <id>https://mpacarroll.github.io/app-review-rescue-site/articles/compare-two-rejection-notices/</id>
+    <link rel="alternate" type="text/html" href="https://mpacarroll.github.io/app-review-rescue-site/articles/compare-two-rejection-notices/"/>
+    <updated>2026-12-28T12:00:00Z</updated>
+    <category term="Worked example"/>
+    <summary>Two made-up notices, marked up line by line. How to tell a fix that failed from a fix nobody saw, and when an appeal is the wrong form.</summary>
+  </entry>
+  <entry>
+    <title>How many App Store listings should your product have?</title>
+    <id>https://mpacarroll.github.io/app-review-rescue-site/articles/how-many-app-store-listings/</id>
+    <link rel="alternate" type="text/html" href="https://mpacarroll.github.io/app-review-rescue-site/articles/how-many-app-store-listings/"/>
+    <updated>2026-12-28T12:00:00Z</updated>
+    <category term="Worked example"/>
+    <summary>Four made-up tour apps, one 4.3(a) notice, and a plan for combining them. Plus what to write if the app is your own work and stands alone.</summary>
+  </entry>
+  <entry>
+    <title>Put your app next to your website: a 4.2 audit you can do in an hour</title>
+    <id>https://mpacarroll.github.io/app-review-rescue-site/articles/website-app-audit/</id>
+    <link rel="alternate" type="text/html" href="https://mpacarroll.github.io/app-review-rescue-site/articles/website-app-audit/"/>
+    <updated>2026-12-28T12:00:00Z</updated>
+    <category term="Worked example"/>
+    <summary>A side-by-side audit for an app rejected as too close to its website, with a made-up climbing gym, a build-or-stop decision and a reply.</summary>
+  </entry>
+  <entry>
+    <title>Fill in your App Store privacy label from a list, not from memory</title>
+    <id>https://mpacarroll.github.io/app-review-rescue-site/articles/privacy-label-inventory/</id>
+    <link rel="alternate" type="text/html" href="https://mpacarroll.github.io/app-review-rescue-site/articles/privacy-label-inventory/"/>
+    <updated>2026-12-28T12:00:00Z</updated>
+    <category term="Worked example"/>
+    <summary>Make a one-page data inventory, then answer Apple's privacy questions from it. With a made-up example for an app that uses four outside kits.</summary>
+  </entry>
   <entry>
     <title>Guideline 1.5: Developer information</title>
     <id>https://mpacarroll.github.io/app-review-rescue-site/library/guideline-1-5/</id>
@@ -69,7 +117,7 @@
     <link rel="alternate" type="text/html" href="https://mpacarroll.github.io/app-review-rescue-site/library/guideline-3-1-2/"/>
     <updated>2026-12-25T12:00:00Z</updated>
     <category term="App Store"/>
-    <summary>A subscription has to give ongoing value, and the purchase screen has to say clearly what the person gets, how much it costs, how often it renews, and how to cancel, with working links to terms and privacy.</summary>
+    <summary>A subscription has to give ongoing value, and the purchase screen has to say clearly what the person gets, how much it costs, and how often it renews, with working links to terms and privacy.</summary>
   </entry>
   <entry>
     <title>Guideline 4.0: Design</title>
@@ -184,12 +232,12 @@
     <summary>New apps and updates must target a recent Android API level, which Google raises on a published schedule.</summary>
   </entry>
   <entry>
-    <title>Google Play: Minimum functionality and broken apps</title>
+    <title>Google Play: Broken functionality and limited content</title>
     <id>https://mpacarroll.github.io/app-review-rescue-site/library/play-broken-functionality/</id>
     <link rel="alternate" type="text/html" href="https://mpacarroll.github.io/app-review-rescue-site/library/play-broken-functionality/"/>
     <updated>2026-12-25T12:00:00Z</updated>
     <category term="Google Play"/>
-    <summary>The app must install, open and work, and must offer more than a wrapped website or a single static screen.</summary>
+    <summary>The app must install, open and work, and must offer more than static text or a single screen. An app that only shows a website without its owner's permission breaks Google's Spam policy.</summary>
   </entry>
   <entry>
     <title>Google Play: Account deletion</title>
