@@ -182,6 +182,31 @@
     }
   ];
 
+  // "Instagram does it too." Unsure means no flag: sign-in providers, parts of the
+  // visitor's own app and names used more than once are left alone. A name we do
+  // not know needs "too" or "as well".
+  var NAMED = /\b([A-Z][\w.]*(?: [A-Z][\w.]*)?(?:(?:, | and | or )[A-Z][\w.]*)*) (?:(?:already|all|both) )?(?:(?:does|do) (?:it|this|that|so|the (?:exact )?same)(?: thing)?(?: too| as well)?|(?:has|have) (?:it|this|that|one|the (?:exact )?same)(?: \w+){0,2}(?: too| as well)|also (?:does|do|has|have) (?:it|this|that|one|the (?:exact )?same))\b/g;
+  var KNOWN = /\b(?:Instagram|TikTok|WhatsApp|YouTube|Spotify|Netflix|Uber|Lyft|Snapchat|Airbnb|Duolingo|Reddit|Twitter|Telegram|Discord|Pinterest|Strava|Notion|Temu|Tinder|Bumble|Roblox|LinkedIn|Canva|Slack|Headspace|MyFitnessPal|ChatGPT)\b/;
+  var NOT_AN_APP = /\b(?:Google|Apple|Microsoft|Amazon|Android|Our|My|Your|The|This|That|It|They|We|You|He|She|These|Those|Each|Every|Nothing|Everything|Everyone|Users?|People|Version|Build|Update|Settings|Home|Profile|Account|Search|Premium|Pro|Upgrade|Store|Library|Menu|Help|About|Map|Guideline|Step|Tapping|Button|Widget|iPad|iPhone|Mac|Safari|Siri|Face|Touch)\b/;
+  var OWN_PART = /\b(?:our|my|screens?|tabs?|buttons?|widgets?|pages?|menu|section|mode|version|build|(?:sign|log)(?:ging|ing)?[ -]?in)\b/i;
+
+  function namedApps(text) {
+    var hits = [], m;
+    NAMED.lastIndex = 0;
+    while ((m = NAMED.exec(text))) {
+      var lead = /^(?:But|And|Even|Also|Because|Since|While|Yet|So) /.exec(m[1]);
+      var skip = lead ? lead[0].length : 0;
+      var name = m[1].slice(skip);
+      if (!KNOWN.test(name)) {
+        if (!/ (?:too|as well)$/.test(m[0]) || NOT_AN_APP.test(name) || OWN_PART.test(sentenceAt(text, m.index)) || text.split(name).length > 2) continue;
+        if (name === "Facebook" && SIGNIN_WORDS.test(text)) continue;
+      }
+      hits.push({ start: m.index + skip, end: m.index + m[0].length });
+    }
+    return hits;
+  }
+  var SIGNIN_WORDS = /\b(?:sign|log)(?:ging|ing)?[ -]?in\b/i;
+
   var PLACEHOLDERS = [
     /\[\[[^\]\n]{0,120}\]\]/, /\{\{[^}\n]{0,120}\}\}/,
     /\[(?:insert|your (?:app|name|company|team|email|version|build|reply|text|answer|url)|fill in|app name|name|version|build|number|date|device|url|link|email|describe|what|todo|tbd|tk|x+|\.{2,}|\u2026|_+)(?: [^\]\n]{0,60}|number)?\](?!\()/i,
@@ -202,26 +227,33 @@
     /\b[1-5]\.\d{1,2}(?:\.\d{1,2})? ?\([a-z]{1,4}\)/i,
     new RegExp("\\b[1-5]\\.\\d{1,2}(?:\\.\\d{1,2})?(?: ?[-:\\u2013\\u2014]| )+" + TITLES + "\\b", "i"),
     /\b(?:under|regarding|per|about|re:?) [1-5]\.\d{1,2}(?:\.\d{1,2})?\b/i,
-    /\b[1-5]\.\d{1,2}(?:\.\d{1,2})? (?:rejection|notice|issue|guideline|violation)\b/i
+    /\b[1-5]\.\d{1,2}(?:\.\d{1,2})? (?:rejection|notice|issue|guideline|violation|crash|feedback|message|problem)\b/i
   ];
   var VERSION = [
-    /(?:\bversion|\bv|\bver\.?|\bbuild)(?: number| no\.?)?[ :#]{0,3}\(?\d[\w.]*/i, /\b\d+\.\d+(?:\.\d+)? \(\d+\)/
+    /(?:\bversion|\bv|\bver\.?|\bbuild)(?: number| no\.?)?[ :#]{0,3}\(?\d[\w.]*/i, /\b(?:app|application|update|release|(?:fixed|sorted|resolved|live|size|new) in|as of) \d+\.\d+(?:\.\d+)?/i, /\b\d+\.\d+(?:\.\d+)? \(\d+\)/
   ];
   var OS_NAME = /\b(?:ios|ipados|macos|watchos|tvos|visionos) ?$/i;
   var DEVICE = [/\b(?:iphone|ipad|macbook|mac (?:mini|studio|pro)|imac|apple watch|apple tv|vision pro|ipod touch|mac)\b(?: (?:air|pro|mini|plus|max|se|ultra|series|\d{1,2}(?:e|th)?|\([^)\n]{1,30}\)))*/i];
   var SYSTEM = [/\b(?:ios|ipados|macos|watchos|tvos|visionos)(?: version)? ?(?:\d{1,2}(?:\.\d+)*|sequoia|tahoe|sonoma|ventura)/i];
-  var PAST = "(?:fixed|removed|added|changed|updated|replaced|corrected|rewrote|rewritten|renamed|redesigned|moved|disabled|enabled|turned (?:on|off)|deleted|resolved|implemented|combined|created|made|switched|restored|stopped|limited|rebuilt|included|separated|simplified|expanded|revised|clarified|reduced|merged|introduced|migrated|uploaded|repaired|hid|hidden|cleared|adjusted|set up|dropped|cut|swapped|took out|put|reworded|patched|refactored)";
+  var PAST = "(?:fixed|removed|added|changed|updated|replaced|corrected|rewrote|rewritten|renamed|redesigned|moved|disabled|enabled|turned (?:on|off)|deleted|resolved|implemented|combined|created|made|switched|restored|stopped|limited|rebuilt|included|separated|simplified|expanded|revised|clarified|reduced|merged|introduced|migrated|uploaded|repaired|hid|hidden|cleared|adjusted|set up|dropped|cut|swapped|took out|put|reworded|patched|refactored|renewed|wrote|reset|extended|swapped|paused|raised|lowered)";
   var CHANGE = [
     new RegExp("\\b(?:we|i)(?:'ve| have)?(?: now| also| since| already| then| just| both)* " + PAST + "\\b(?! (?:the app(?= *(?:[.,\\n]|$))|a mistake\\b|sure\\b|it clear\\b))", "i"),
     new RegExp("\\b(?:has|have|was|were|is|are)(?: now| also| since| already)* (?:been )?(?:now )?" + PAST + "\\b", "i"),
     new RegExp("^[ \\t]*(?:[-*\\u2022]|\\d+[.)]) *" + PAST + "\\b", "im"),
     new RegExp("\\s\\d[.)] " + PAST + "\\b", "i"),
-    /\bcan now \w+/i,
+    /\bcan now \w+/i, /\b(?:is|are) (?:now )?(?:gone|live|back|sorted)\b/i, /\bsorted in\b/i, /\bas of (?:version|build|v?\d)/i,
+    // The build or version as the subject: "Build 45 of version 2.3.1 fixes it."
+    /\b(?:build|version|update|release|submission|binary|v\d[\w.]*|\d+(?:\.\d+)+)\b(?:[^.!?\n]|\.(?=\d)){0,40}? (?:fixes|adds|removes|corrects|replaces|contains|includes|drops|swaps|changes|updates|resolves|moves|restores|disables|introduces|brings|has (?:a|the|no|new)|(?:is|with) no more)\b/i,
+    // Present tense, common in second-language English: "I write new text", "We renew the certificate".
+    /\b(?:we|i) (?:fix|remove|add|change|renew|write|replace|update|correct|delete|move|put|make) (?!sure\b)\w/i,
+    /(?:^|[.!?\n]\s*)now,? (?:the|all|it|this|every|you|users?|people|there)\b/i,
+    /\b(?:is|are|works?|opens?|shows?|loads?)\b[^.!?\n]{0,40} now(?=[.,;!\n]|$)/i,
     /\b(?:now|no longer) (?:\w+ly )?(?!on\b|in\b|we\b|the\b|and\b|if\b|i\b|you\b|please\b|is\b|be\b|have\b|under\b)(?:[a-z]+s|open|show|work|load|ask|appear|match|say|use|require|include|crash|collect|describe|has|link|explain|offer|let)\b/i,
     /\b(?:the )?new (?:build|version|screenshots?|description|subtitle|release) (?:\w+ )?(?:shows?|has|adds?|removes?|fixes|includes?|asks?|opens?|uses?|says|describes?)\b/i
   ];
   var VAGUE = /^(?:[ \t]*(?:[-*\u2022]|\d+[.)])?[ \t]*)(?:(?:hello|hi|dear app review|thank you|thanks)[,.]? )?(?:(?:we|i)(?:'ve| have)?(?: now| also| already| just)* |(?:all|the|this|these|your)? ?(?:issues?|problems?|bugs?|everything) (?:has|have|is|are|was|were)(?: now| all| been| already)* )?(?:fixed|resolved|corrected|addressed|updated|changed|solved)(?: (?:all|the|this|that|it|these|those|your|every|everything|of|issues?|problems?|bugs?|concerns?|app|mentioned|reported|above|you|in|new|build|version|latest|now|as|requested|and|some|several|other|a|few|things|per|guidelines?|accordingly|properly|completely|fully|successfully|[\d.()]+))*[ \t]*$/i;
   var STEP = [
+    /\b(?:push|pick|pull down|start) (?:the|a|an|any|your|to)\b/i, /\b[Hh]it (?:the )?[A-Z"]/, /\bto (?:verify|confirm|check)[,:]/i, /\b(?:go|walk) through \w/i, /\buse (?:guest|demo|the)\b/i, /(?:^|[.\n]\s*)(?:book|play|record|search|type|enter|turn on|add) (?:the|a|an|any|your)\b/i,
     /\b(?:tap|click|press|select|choose|scroll|swipe|navigate|long-press|double-tap|toggle)(?: (?:on|to|down|up|the|any|a|your))* [\w"'+]/i,
     /\b(?:go to|open|launch|visit) (?:the|your|any|a|an|it)\b/i,
     /\b(?:[Gg]o to|[Oo]pen|[Ll]aunch|[Vv]isit) (?:[A-Z"]|https?:)/,
@@ -237,7 +269,7 @@
   ];
   var CLAIM_SKIP = /\b(?:no|not a|without a) crash\b|\bcrash (?:reports?|reporting|data|logs?|course|pad|test)\b|\b(?:page|url|link|website|site|server|users?|surveys?|car|ab) \w*\s?(?:works?|tested|crash)|\bfreeze (?:the|your|a|an|my) (?:streak|card|account|frame|dough|food|meal|subscription|membership|plan|credit)|\bstreak freeze/i;
   var SIGNIN = [/\b(?:sign|log)(?:ging|ing)?[ -]?in(?:to)?\b(?= (?:with|using|as|to|first|before)\b| ?[,.;\n]| and | then )/i, /\b(?:logging|signing) in\b/i];
-  var SIGNIN_SKIP = /\b(?:users?|people|customers|members|they)\b[^.\n]{0,20}\b(?:sign|log)[ -]?in|\b(?:without|no|not|never|don't|optional|anyone|browse|no longer)\b[^.\n]{0,40}\b(?:sign|log)(?:ging|ing)?[ -]?in|\b(?:sign|log)[ -]?in (?:with|using) (?:an? |their |your )?(?:apple|google|facebook|amazon|email|passkey|face id|touch id)|\b(?:sign|log)[ -]?in is (?:not|no longer|optional)|\bnew account\b|\bcreate an account\b/i;
+  var SIGNIN_SKIP = /\b(?:during|the|a|at|after|our|your) (?:sign|log)[ -]?in|\b(?:users?|people|customers|members|they)\b[^.\n]{0,20}\b(?:sign|log)[ -]?in|\b(?:without|no|not|never|don't|optional|anyone|browse|no longer)\b[^.\n]{0,40}\b(?:sign|log)(?:ging|ing)?[ -]?in|\b(?:sign|log)[ -]?in (?:with|using) (?:an? |their |your )?(?:apple|google|facebook|amazon|email|passkey|face id|touch id)|\b(?:sign|log)[ -]?in is (?:not|no longer|optional)|\bnew account\b|\bcreate an account\b/i;
   var DEMO = /\b(?:demo|test|review|reviewer|sample|provided|supplied)(?:er)?(?:'s)? (?:\w+ )?(?:accounts?|logins?|credentials|users?|mode|details|sign-in)\b|\b(?:account|credentials|login|username|password)s? (?:details )?(?:is|are|in|we)\b[^.\n]{0,60}\b(?:app review|notes|provided|app store connect)\b/i;
   var DEMO_WHERE = /\b(?:app review information|review information|sign-?in information|sign-?in required|review notes|notes for review|notes field|in the notes|app store connect|attached|demo(?:nstration)? mode)\b/i;
   var QUESTION_START = /^(?:[\s\-*\u2022>]|\d+[.)])*(?:(?:so|and|but|also|or|then|if so|if not|hello|hi|thanks|thank you|please|first|second|finally)[,:]? )*(?:what|which|where|when|why|who|whose|how|can|could|would|will|is|are|am|do|does|did|should|shall|may|has|have|was|were|isn't|aren't|don't|please|let us know|tell us)\b/i;
@@ -251,7 +283,7 @@
       var piece = text.slice(start, end);
       var body = piece.search(/\S/);
       if (body < 0) continue;
-      if (QUESTION_START.test(piece) || /, (?:could|can|would|is|are|do|does|did|should|which|what|where|will) /i.test(piece)) hits.push({ start: start + body, end: end + 1 });
+      if (QUESTION_START.test(piece) || /[,:] (?:could|can|would|is|are|do|does|did|should|which|what|where|will) /i.test(piece)) hits.push({ start: start + body, end: end + 1 });
     }
     return hits;
   }
@@ -298,6 +330,10 @@
     if (secrets.length) add("password", "This looks like a password", "Consider moving it. App Store Connect has username and password fields under App Review Information. Then write here that the demo account is there.", secrets);
     FLAGS.forEach(function (flag) {
       var hits = find(mine, flag.patterns, flag.skip);
+      if (flag.id === "others") {
+        hits = hits.concat(namedApps(mine).filter(function (n) { return !hits.some(function (h) { return n.start < h.end && h.start < n.end; }); }));
+        hits.sort(function (a, b) { return a.start - b.start; });
+      }
       if (hits.length) add(flag.id, flag.title, flag.advice, hits);
     });
 
@@ -319,8 +355,10 @@
     if (!got("Guideline", guideline)) add("guideline", "No guideline number found", "Consider opening with the number from Apple's message, such as Guideline 2.1. If it names more than one, answer each under its own number.");
     if (kind === "fixed") {
       if (!got("What changed", changes, true)) {
-        if (vague.length) add("vague", "This says it is fixed, but not what changed", "Try naming the screen and what it does now.", vague);
-        else add("change", "No change found", "Consider one line on what is different in this build. If nothing changed, choose one of the other kinds of reply above.");
+        // "2.1 crash. Null photo. Fixed in 3.0.2." names the fault, so it is not vague.
+        if (vague.length && claims.length && steps.length) got("What changed", vague, true);
+        else if (vague.length) add("vague", "This says it is fixed, but not what changed", "Try naming the screen and what it does now.", vague);
+        else add("change", "We did not spot what changed", "There are many ways to say it, so skip this if it is there. If not, consider one line on what is different in this build. If nothing changed, choose one of the other kinds of reply above.");
       }
     }
     if (!got("Version or build", version) && kind !== "ask") add("version", "No version or build number found", "Consider adding both, such as version 1.3 (build 48), so it is clear which one you mean.");
@@ -328,7 +366,7 @@
       if (steps.length) got("How to see it", steps, true);
       else if (listing) result.found.push({ label: "Where to see it", text: listing[0] });
       else if (place) add("steps", "A place is named, but no steps", "Consider listing the taps from the first screen, one per line.", [{ start: place.index, end: place.index + place[0].length }]);
-      else add("where", "Nothing says where to see it", "Consider listing the taps from the first screen, one per line. For a listing change, name the field.");
+      else add("where", "We did not spot where to see it", "Skip this if it is there. If not, consider listing the taps from the first screen, one per line. For a listing change, name the field.");
     }
     if (device.length || system.length) result.found.push({ label: "Tested on", text: [longest(device), longest(system)].filter(Boolean).join(", ") });
     if (claims.length && (!device.length || !system.length)) {

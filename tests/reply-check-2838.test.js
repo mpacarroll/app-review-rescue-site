@@ -72,6 +72,51 @@ const bad = [
 ];
 for (const [name, text, want] of bad) test("finds: " + name, () => assert.deepEqual(ids(check(text, "fixed")), want.slice().sort()));
 
+// Written before looking at the patterns: terse, chatty, second-language and agency voices.
+const voices = [
+  ["fixed", "Build 45 of version 2.3.1 fixes it. To confirm: launch the app, choose Continue as Guest, and open any recipe.", ["guideline"]],
+  ["fixed", "You approved the last 5 versions with the exact same feature. Instagram does it too.", ["before", "change", "guideline", "others", "version", "where"]],
+  ["fixed", "2.1 crash. Null photo. Fixed in 3.0.2 (118). iPhone 13, iOS 26.0. Home > Add > Skip photo.", []],
+  ["fixed", "Hey team! Good catch on the sign up screen, that one's on us. Version 1.7 (build 52) swaps the old form for a shorter one, and phone number is optional now. Just hit Join on the first page and you'll see it. That covers guideline 5.1.1(v). Cheers, Dana", []],
+  ["fixed", "Dear reviewer, we are very thankful for your check. About guideline 2.1, the error is appear because the server certificate was expired. We renew the certificate at Monday. Now all request is working good. Please to open application 1.0.4 and push the button Refresh.", []],
+  ["fixed", "On behalf of our client, we are responding to the notice under Guideline 5.2.1. The client owns the trademark. A signed letter is attached, and version 4.2 (build 310) replaces the seller name in the About page. Open Settings, then About.", []],
+  ["explain", "Hello, we manage this app for a dental clinic. Guideline 4.2.6 was cited. The app is not made from a template: our agency wrote it in Swift for this clinic only. To check, open Bookings and pick a chair. Version 1.0 (build 11).", []],
+  ["fixed", "Sorry about that. We forgot to turn the backend on. It is on now. Guideline 2.1(a), v1.0. Open the app, wait for the list to load.", []],
+  ["fixed", "We are kindly ask you to check one more time. We did all what you say. In new version 1.3 is no more external link for payment, only In-App Purchase. You can find in menu Premium. Guideline 3.1.1.", ["steps"]],
+  ["ask", "Quick one on 4.3(a): is it the name, the icon, or the features that look duplicated?", []],
+  ["ask", "My client received your message under Guideline 1.1.6. Would removing the prank call screen be enough, or does the whole category need to go?", []],
+  ["fixed", "Re: 2.3.8. Icon and app name now match on every size. Same build, 2.0 (77). Check the product page.", []],
+  ["fixed", "Guideline 2.5.4: this update drops the audio background mode, since nothing in the app plays sound in the background. Version 6.3, build 1201. To verify, start a timer and lock the phone.", []],
+  ["fixed", "TikTok has this too and nobody rejects them. Guideline 1.2. In 2.1 (30) we added a block button. Tap any avatar, then Block.", ["others"]],
+  ["fixed", "Our widget does the same as the main screen. Google also does this check during sign-in. Guideline 4.8: version 1.1 (4) adds an email option. Tap Continue with email.", []],
+  ["fixed", "This submission contains a fix for the login loop reported under Guideline 2.1. The reviewer account no longer needs a code. Its details are in App Review Information. Version 9.9.1 (build 4410), checked on an iPhone 12 mini running iOS 18.7 and an iPad Pro running iPadOS 26. Sign in and pull down to refresh.", []],
+  ["fixed", "I am one developer and English is not my language, sorry. Guideline 5.1.1(ii). I write new text for camera permission. Version 1.2 build 6. Press Scan and you see the text.", []]
+];
+for (const [kind, text, want] of voices) test("voice: " + text.slice(0, 40), () => assert.deepEqual(ids(check(text, kind)), want));
+
+// Written after an earlier round of tuning, to see what still slipped through.
+const later = [
+  ["fixed", "Guideline 2.3.1. The dormant chat feature is gone from build 91 (v5.5). There is nothing behind a server flag anymore. Walk through onboarding and you land on the feed, that's the whole app.", []],
+  ["fixed", "hi, login was broken bc of a bad redirect. sorted in 1.0.1. use guest mode to get in. re guideline 2.1", []],
+  ["fixed", "Our agency submits for Example Cafe. Per 5.1.1(i) the privacy policy link is live at https://example.com/privacy and also sits in the app at More > Legal. Version 2.0 (8).", []],
+  ["explain", "Guideline 3.1.3(e): people pay for haircuts in person, so in-app purchase does not apply. Book any slot to see the note 'pay at the salon'. Version 3.3.", []],
+  ["ask", "Dear App Review, in your message for guideline 2.3.3 you say screenshots is not correct. Can you say which ones? We think all is showing the real app.", []],
+  ["fixed", "The paywall lists the price, the period and both legal links as of version 1.5 (23), for 3.1.2(c). From Home, tap the crown.", []],
+  ["fixed", "Guideline 4.0. Text on iPad was cut off. Layout adapts to every size in 2.2 (61); tried on iPad mini with iPadOS 26.1. Open any lesson in landscape.", []],
+  ["fixed", "Listen, we've been going back and forth for three weeks. Just tell me what you want. Version 1.0.9, guideline 4.3.", ["change", "where"]]
+];
+for (const [kind, text, want] of later) test("later: " + text.slice(0, 40), () => assert.deepEqual(ids(check(text, kind)), want));
+
+test("a named app is a comparison, your own app and sign-in providers are not", () => {
+  const base = "Guideline 4.2, version 1.0. We added maps. Tap Start. ";
+  for (const s of ["Instagram does it too.", "But TikTok does the same.", "Spotify has this too.", "YouTube also does this.", "Instagram and Snapchat do the same thing.", "Loafbook does it too."]) assert.deepEqual(ids(check(base + s)), ["others"], s);
+  for (const s of ["Google also does this check.", "Apple does the same.", "Our widget does the same.", "The Recipes tab has this too.", "Sync does this in the background.", "Settings has this too.", "Example Maps does this too. Example Maps is our app."]) assert.deepEqual(ids(check(base + s)), [], s);
+});
+
+test("present tense with the build as the subject is a change", () => {
+  for (const s of ["Build 45 of version 2.3.1 fixes it.", "Version 2.3.1 adds a guest mode.", "This update removes the pop-up.", "The new build corrects the link.", "Version 2.3.1 (45) replaces the form.", "This build contains a fix for the login loop.", "Version 2.3.1 includes a guest mode."]) assert.ok(!ids(check("Guideline 2.1. " + s + " Tap Start.")).includes("change"), s);
+});
+
 test("a question reply needs a guideline and one question, not a version", () => {
   assert.deepEqual(ids(check("This is about Guideline 4.3(a). Which part of the app looks like another one to you?", "ask")), []);
   assert.deepEqual(ids(check("This is about Guideline 4.3(a). Please tell us which screen you mean.", "ask")), []);
