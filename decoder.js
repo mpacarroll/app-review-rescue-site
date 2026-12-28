@@ -91,6 +91,12 @@
     return out;
   }
 
+  // Two guides at most. One about the exact sub-rule cited goes first: 5.1.1(v), 2.3.10.
+  function guidesFor(f) {
+    var exact = f.rule.guides.filter(function (g) { return f.cited && g.section === f.cited; });
+    return exact.concat(f.rule.guides.filter(function (g) { return exact.indexOf(g) < 0; })).slice(0, 2);
+  }
+
   function render(doc, box, res, up) {
     function el(tag, text, cls) { var e = doc.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; }
     function link(text, path) { var a = el("a", text); a.setAttribute("href", up + path); return a; }
@@ -118,7 +124,7 @@
       }
       s.appendChild(el("p", "Read next:", "label"));
       var next = el("ul");
-      f.rule.guides.forEach(function (g) { var li = el("li"); li.appendChild(link(g.title, g.path)); next.appendChild(li); });
+      guidesFor(f).forEach(function (g) { var li = el("li"); li.appendChild(link(g.title, g.path)); next.appendChild(li); });
       var li = el("li"); li.appendChild(link("Causes, fixes and what to keep as evidence", f.rule.library)); next.appendChild(li);
       s.appendChild(next); box.appendChild(s);
     });
@@ -135,7 +141,7 @@
     h.focus();
   }
 
-  if (typeof module !== "undefined" && module.exports) module.exports = { decode: decode, cited: cited, render: render };
+  if (typeof module !== "undefined" && module.exports) module.exports = { decode: decode, cited: cited, guidesFor: guidesFor, render: render };
   if (root && root.document) {
     var doc = root.document, run = function () {
       var form = doc.getElementById("decoder"), box = doc.getElementById("result"), area = doc.getElementById("notice");
