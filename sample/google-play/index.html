@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Google Play sample report | App Review Rescue</title>
+  <meta name="description" content="A sample App Review Rescue report for a made-up Android app refused precise location on Google Play.">
+  <meta name="robots" content="noindex">
+  <meta property="og:site_name" content="App Review Rescue">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Google Play sample report">
+  <meta property="og:description" content="A sample App Review Rescue report for a made-up Android app refused precise location on Google Play.">
+  <meta property="og:url" content="https://mpacarroll.github.io/app-review-rescue-site/sample/google-play/">
+  <meta property="og:image" content="https://mpacarroll.github.io/app-review-rescue-site/share/sample-google-play.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="App Review Rescue. Sample report: What a written Google Play fix plan looks like">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Google Play sample report">
+  <meta name="twitter:description" content="A sample App Review Rescue report for a made-up Android app refused precise location on Google Play.">
+  <meta name="twitter:image" content="https://mpacarroll.github.io/app-review-rescue-site/share/sample-google-play.png">
+  <meta name="twitter:image:alt" content="App Review Rescue. Sample report: What a written Google Play fix plan looks like">
+  <link rel="icon" href="/app-review-rescue-site/favicon-48.png" type="image/png" sizes="48x48">
+  <link rel="icon" href="/app-review-rescue-site/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/app-review-rescue-site/apple-touch-icon.png">
+  <link rel="stylesheet" href="/app-review-rescue-site/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/app-review-rescue-site/">App Review Rescue</a>
+      <nav aria-label="Main">
+        <a href="/app-review-rescue-site/#how">How it works</a>
+        <a href="/app-review-rescue-site/sample/">Sample report</a>
+        <a href="/app-review-rescue-site/#price">Price</a>
+        <a href="/app-review-rescue-site/questions/">Questions</a>
+        <a href="/app-review-rescue-site/guides/">Guides</a>
+        <a href="/app-review-rescue-site/tools/">Free tools</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <h1>Google Play sample report</h1>
+    <p class="notice">A made-up app and a made-up notice, written to show the shape of a report. No real review correspondence is used. A real report is written for your notice and checked against the current published policy.</p>
+    <p><a href="/app-review-rescue-site/sample/google-play/app-review-rescue-google-play-sample.pdf">Download this sample as a PDF</a>. On the App Store? <a href="/app-review-rescue-site/sample/">Read the App Store sample</a>.</p>
+    <article class="report">
+<header class="report-head"><p class="kicker">App Review Rescue &middot; Google Play rejection</p>
+<h2 class="report-title">Example Pantry Finder: what the notice means and what to do</h2>
+<dl class="meta"><div><dt>Prepared</dt><dd>2026-12-28</dd></div><div><dt>Store</dt><dd>Google Play</dd></div><div><dt>Your deadline</dt><dd>January 27, 2027</dd></div><div><dt>Checked against the published text</dt><dd>2026-12-28</dd></div></dl></header>
+<section><h2>In short</h2><p>Example Pantry Finder was held over the precise location permission.</p>
+<ul><li>Most likely: The feature needs a position once, when the person asks for it, and the app holds the permission for ongoing precise location.</li></ul>
+<p>The plan below goes in the order to do it, and ends with a reply to paste once you have made the changes.</p>
+</section>
+<section><h2>Notes on your app</h2><p>Your Near me button sorts the list once, when someone taps it. The notice says the same thing: the feature does not need ongoing access to precise location. That is why rewriting the declaration did not help. The description was already accurate, so the app has to change and not the wording.</p><p>Try approximate location first. You are sorting pantries by distance, not guiding someone to a door. Android's approximate position is accurate to about 3 square kilometers, so two pantries a few streets apart may swap places. Test it with your own list. If the order is good enough, this is the smallest change.</p><p>If it is not good enough, use the location button. You target API level 36, so Google does not require it yet, but it will when you move to level 37. The button still needs ACCESS_FINE_LOCATION in the manifest, so expect to complete the declaration as well. A third way needs no permission: let people type a street or a postal code.</p><p>January 27 is 30 days after this report. Approximate location is the safer route to that date, because a release without ACCESS_FINE_LOCATION does not need the precise location declaration. If you choose the button and need longer, look for Request additional time on the declaration before January 27.</p><p>The part of the notice about ads, background location and children is general policy text. Nothing in it says your app does those things, so do not change the app for it.</p></section>
+<section><h2>What the reviewer is asking for</h2>
+<div class="finding"><h3>Precise location permission</h3>
+<p>An app may ask for ongoing precise location only when a core, lasting feature needs it, such as turn-by-turn directions. For anything less, Google expects approximate location, or the location button for a one-time action. Every app that asks for ACCESS_FINE_LOCATION also has to complete a declaration in Play Console that says why neither is enough.</p>
+<p><strong>The date:</strong> Google's date for this rule is January 27, 2027. Google says a 60 day extension will be available in Play Console, under Request additional time on the declaration. Its page does not say that an extension releases an update that has already been rejected.</p>
+<p class="label">What is most likely in the way, most likely first</p>
+<ol class="causes"><li>The feature needs a position once, when the person asks for it, and the app holds the permission for ongoing precise location.<br><span class="quote">The notice says: &quot;Your app requests ACCESS_FINE_LOCATION, but the use case you declared does not need ongoing access to precise location.&quot;</span></li><li>Approximate location would do the job.<br><span class="quote">The notice says: &quot;This can be done with approximate location or with a one-time request.&quot;</span></li></ol>
+<p class="label">Keep this evidence</p><ul><li>The merged manifest permission list before and after.</li><li>A short recording of the feature working with the new permission.</li></ul>
+<p class="label">Published text</p><ul><li><a href="https://support.google.com/googleplay/android-developer/answer/17033915">Google's page on foreground location and the location button</a></li><li><a href="https://support.google.com/googleplay/android-developer/answer/15644220">Asking for more time</a></li><li><a href="https://developer.android.com/guide/topics/permissions/private-alternatives/location-button">Android's location button</a></li><li><a href="https://developer.android.com/develop/sensors-and-location/location/permissions">How exact approximate location is</a></li></ul>
+</div>
+</section>
+<section><h2>What you have already done</h2>
+<p><strong>You told us you tried:</strong> Rewrote the declaration once to say that people need the closest pantry. The same notice came back.</p>
+<p class="label">What that means for the next round</p>
+<ul><li>You have had this notice more than once. Put the notices side by side. If the wording is the same, assume the reviewer did not see a change that answers it.</li><li>Do not send the same build again. Make a change the reviewer can see.</li></ul>
+</section>
+<section><h2>Fix plan, in order</h2>
+<ol class="plan"><li>Decide how exact the position has to be. Google's own example is a store locator: approximate location is enough to show the three closest stores in a 10 mile radius. If a rough position is enough for your feature, request ACCESS_COARSE_LOCATION instead.</li><li>If approximate location is enough, take ACCESS_FINE_LOCATION out of the merged manifest, and check that no library adds it back.</li><li>If the exact spot matters for that one action, look at Android's location button. Google requires it only for apps that target API level 37 or higher, but its library also works for apps that target lower levels. On phones with Android 16 or lower it shows the standard location prompt instead. Android calls the library experimental, so test it well.</li><li>Then open the location declaration on the App content page again. If it is still listed, answer it for what the new build does, not for the old one.</li></ol>
+<p class="label">Before you resubmit</p><ul><li>Read the notice again and check that a change above covers every point in it.</li><li>If you changed the app, upload a release with a higher version code to every track that still has the rejected one. Then check the policy status page in Play Console.</li><li>If the app has a sign-in, test the Sign-in details in Play Console on a clean install.</li><li>Keep the evidence listed under each finding. Reviewers sometimes ask for it.</li></ul></section>
+<section><h2>Your deadline: January 27, 2027</h2><ul><li>Leave time for one more round. If you can, have the corrected version in review a week before that date.</li><li>Google says that a release with a permission that needs a declaration gets a longer review, which can take up to several weeks. It also says that a release with the permission removed gets only the standard review. So a release without any such permission is the faster route.</li><li>We do not give a review time for Google Play. Submit as early as you can, and do not announce a date that depends on it.</li></ul><p class="note">Longer reviews: <a href="https://support.google.com/googleplay/android-developer/answer/9214102">Google's page on permission declarations</a></p></section>
+<section><h2>A reply you can paste</h2>
+<pre class="reply">Hello,
+
+This is about Example Pantry Finder and the precise location declaration for version code 58. We have had this notice before. Last time we changed only the declaration.
+
+[Once it has shipped, keep one. This time we changed the app: Near me now uses approximate location, and the app no longer requests ACCESS_FINE_LOCATION. Or: Near me now uses Android's location button, and gets a precise position only when the person taps it.]
+
+The change is in version code [version code]. To see it, open the list and tap Near me.
+
+If this does not settle it, please tell us which feature or declaration still falls short.
+
+Thank you,
+The Example Pantry Finder team</pre>
+<ul><li>A corrected release often needs no letter on Google Play. Use this text if you appeal or if Play Console asks what you changed, or keep it as your record.</li><li>Fill in every part in square brackets. Only you know those answers.</li><li>Never claim a change you have not shipped. Delete any sentence that does not apply.</li><li>Keep it short and specific. Leave out how hard you worked, your launch date and other apps that were approved.</li><li>Do not paste this report into the reply. It is for you.</li></ul>
+</section>
+<section><h2>If the reply does not settle it</h2><ul><li>Read the email and the policy status page in Play Console together. The page often names the exact screen or permission.</li><li>Fix and resubmit first if Google is right about the app.</li><li>If the decision is wrong, appeal from the policy status page, within any window it shows, with facts and screenshots.</li><li>If the same build is rejected again within 30 days of this report, including a resubmission with these fixes, one follow-up from us is included. Reply to the email this report came in, with the new notice.</li></ul></section>
+<section><h2>The notice you sent</h2><pre class="notice-text">Action required: Your app is not compliant with Google Play Policies
+
+App: Example Pantry Finder (package name: com.example.pantryfinder)
+Status: Update rejected
+
+Issue found: Location Permissions policy - declaration for precise location not approved
+Your app requests ACCESS_FINE_LOCATION, but the use case you declared does not need ongoing access to precise location. The declaration says the app uses it to &quot;find food pantries near me&quot;. This can be done with approximate location or with a one-time request.
+
+Issue details
+We found an issue in the following area(s):
+App bundle: version code 58
+Declaration: Precise location, on the App content page
+
+About the Location Permissions policy
+Location is personal and sensitive user data and is subject to the User Data policy. Never request location permissions only for advertising or analytics. Background location may only be used for features that help the user, and needs a declaration form with a video. Apps designed for children must follow the Families policy.
+
+Action required
+1. Remove the permission, or update your declaration.
+2. Update your store listing and Data safety form if the change affects them.
+3. Submit the update on all tracks.</pre></section>
+<section class="limits"><h2>What this report is and is not</h2><ul><li>This report is our reading of the notice and of Google Play policy as published. We are not Google and cannot speak for its reviewers.</li><li>Following the plan does not guarantee approval. Reviewers can ask for more, and policies change.</li><li>Guideline summaries are in our own words. The published text is the one that counts, and we link it.</li></ul><p>Published policies: <a href="https://play.google.com/about/developer-content-policy/">https://play.google.com/about/developer-content-policy/</a></p></section>
+    </article>
+    <p class="cta-row"><a class="button" href="/app-review-rescue-site/#price">See the price</a></p>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>App Review Rescue is a service of MC AI Studio LLC, 442 Lorimer St PMB 283, Brooklyn, NY 11206.</p>
+      <p>Not affiliated with or endorsed by Apple Inc. or Google LLC. App Store is a service mark of Apple Inc. Google Play is a trademark of Google LLC.</p>
+      <p><a href="/app-review-rescue-site/terms/">Terms and refunds</a> &middot; <a href="/app-review-rescue-site/privacy/">Privacy</a> &middot; <a href="/app-review-rescue-site/press/">Press</a></p>
+      <p>&copy; 2026 MC AI Studio LLC</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -72,7 +72,7 @@ pre { background: var(--code-bg); padding: 12px; border-radius: 6px; white-space
 .notice { border-left: 4px solid var(--line); padding: 4px 12px; color: var(--muted); }
 .small { font-size: 0.95rem; color: var(--muted); }
 .site-footer { border-top: 1px solid var(--line); margin-top: 40px; padding: 24px 0; font-size: 0.95rem; color: var(--muted); }
-.report { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 24px 16px; margin-bottom: 24px; }
+.report { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 24px 16px; margin-bottom: 24px; overflow-wrap: anywhere; }
 .report .kicker { color: var(--muted); margin: 0 0 4px; }
 .report .meta { display: flex; flex-wrap: wrap; gap: 4px 24px; margin: 0 0 8px; }
 .report .meta div { display: flex; gap: 6px; }
