@@ -8,6 +8,7 @@ Sold by MC AI Studio LLC. Independent, and not affiliated with Apple or Google. 
 
 - [What you get and the price](https://mpacarroll.github.io/app-review-rescue-site/): how it works, price, refunds and contact
 - [Sample report](https://mpacarroll.github.io/app-review-rescue-site/sample/): a full report for a made-up app
+- [Google Play sample report](https://mpacarroll.github.io/app-review-rescue-site/sample/google-play/): a full report for a made-up Android app refused precise location
 - [Questions before you buy](https://mpacarroll.github.io/app-review-rescue-site/questions/): refunds, when the clock starts, what is delivered, who does the work and what is not covered
 - [Terms and refunds](https://mpacarroll.github.io/app-review-rescue-site/terms/): the full terms
 
@@ -48,6 +49,8 @@ Sold by MC AI Studio LLC. Independent, and not affiliated with Apple or Google. 
 - [Google Play Repetitive Content (Spam): combine or stand apart](https://mpacarroll.github.io/app-review-rescue-site/guides/play-repetitive-content-spam/): A Google Play Spam notice for Repetitive Content: what Google compares, how to tell if you should combine your apps, and what to say if it is wrong.
 - [Google Play account deletion: the two paths and the form](https://mpacarroll.github.io/app-review-rescue-site/guides/play-account-deletion/): Google Play wants account deletion in the app and at a web link. What counts, what does not, and how to answer the Data deletion questions.
 - [Google Play precise location: what is due January 27, 2027](https://mpacarroll.github.io/app-review-rescue-site/guides/play-precise-location/): If your Android app asks for precise location, declare why in Play Console, or remove the permission, by January 27, 2027. You can ask for 60 more days.
+- [Google Play's January 27, 2027 changes: which ones reach your app](https://mpacarroll.github.io/app-review-rescue-site/guides/play-january-2027-deadlines/): Five Google Play rules change on January 27, 2027: contacts, location, call logs, geofencing and discounted subscriptions. See which ones reach your app.
+- [Google Play contacts permission: who must declare, and by when](https://mpacarroll.github.io/app-review-rescue-site/guides/play-contacts-permission/): If your Android app reads contacts, use the Contact Picker or declare why it is not enough. What Google says about January 27, 2027, and where its pages differ.
 
 ## Worked examples
 
@@ -77,6 +80,7 @@ Sold by MC AI Studio LLC. Independent, and not affiliated with Apple or Google. 
 - [All the free tools](https://mpacarroll.github.io/app-review-rescue-site/tools/): by what you need: a notice in hand, a submission, or a launch date
 - [Rejection decoder](https://mpacarroll.github.io/app-review-rescue-site/tools/rejection-decoder/): paste a notice and see which rule it is about. Free, and it runs in the browser
 - [Pre-submission check](https://mpacarroll.github.io/app-review-rescue-site/tools/pre-submission-check/): tick what is true of your app before you submit it to the App Store. Free, and the ticks stay in the browser
+- [Precise location check](https://mpacarroll.github.io/app-review-rescue-site/tools/location-check/): paste an Android manifest and see if Google Play's January 27, 2027 precise location declaration applies. Free, and it runs in the browser
 - [Launch date planner](https://mpacarroll.github.io/app-review-rescue-site/tools/launch-planner/): free, a dated plan for App Store or Google Play review with room for one rejection
 - [App Review notes builder](https://mpacarroll.github.io/app-review-rescue-site/tools/review-notes/): Answer short questions and get a note for App Store Connect, inside Apple's 4,000 byte limit, with a list of what is missing. Free, in the browser.
 - [Paywall check](https://mpacarroll.github.io/app-review-rescue-site/tools/paywall-check/): switch parts of a sample subscription screen on and off, read the Apple rule behind each, and write disclosure lines for a price and trial. Free, and it runs in the browser

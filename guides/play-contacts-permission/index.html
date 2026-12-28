@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Google Play contacts permission: who must declare, and by when | App Review Rescue</title>
+  <meta name="description" content="If your Android app reads contacts, use the Contact Picker or declare why it is not enough. What Google says about January 27, 2027, and where its pages differ.">
+  <link rel="canonical" href="https://mpacarroll.github.io/app-review-rescue-site/guides/play-contacts-permission/">
+  <meta property="og:site_name" content="App Review Rescue">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Google Play contacts permission: who must declare, and by when">
+  <meta property="og:description" content="If your Android app reads contacts, use the Contact Picker or declare why it is not enough. What Google says about January 27, 2027, and where its pages differ.">
+  <meta property="og:url" content="https://mpacarroll.github.io/app-review-rescue-site/guides/play-contacts-permission/">
+  <meta property="og:image" content="https://mpacarroll.github.io/app-review-rescue-site/share/guides-play-contacts-permission.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="App Review Rescue. Google Play guide: Contacts permission: who must declare, and by when">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Google Play contacts permission: who must declare, and by when">
+  <meta name="twitter:description" content="If your Android app reads contacts, use the Contact Picker or declare why it is not enough. What Google says about January 27, 2027, and where its pages differ.">
+  <meta name="twitter:image" content="https://mpacarroll.github.io/app-review-rescue-site/share/guides-play-contacts-permission.png">
+  <meta name="twitter:image:alt" content="App Review Rescue. Google Play guide: Contacts permission: who must declare, and by when">
+  <link rel="icon" href="/app-review-rescue-site/favicon-48.png" type="image/png" sizes="48x48">
+  <link rel="icon" href="/app-review-rescue-site/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/app-review-rescue-site/apple-touch-icon.png">
+  <link rel="stylesheet" href="/app-review-rescue-site/style.css">
+  <script src="/app-review-rescue-site/config.js" defer></script>
+  <script src="/app-review-rescue-site/checkout.js" defer></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Google Play contacts permission: who must declare, and by when","description":"If your Android app reads contacts, use the Contact Picker or declare why it is not enough. What Google says about January 27, 2027, and where its pages differ.","datePublished":"2026-12-28","dateModified":"2026-12-28","inLanguage":"en-US","mainEntityOfPage":"https://mpacarroll.github.io/app-review-rescue-site/guides/play-contacts-permission/","author":{"@type":"Organization","name":"MC AI Studio LLC"},"publisher":{"@type":"Organization","name":"MC AI Studio LLC"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Guides","item":"https://mpacarroll.github.io/app-review-rescue-site/guides/"},{"@type":"ListItem","position":2,"name":"Google Play contacts permission: who must declare, and by when","item":"https://mpacarroll.github.io/app-review-rescue-site/guides/play-contacts-permission/"}]}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/app-review-rescue-site/">App Review Rescue</a>
+      <nav aria-label="Main">
+        <a href="/app-review-rescue-site/#how">How it works</a>
+        <a href="/app-review-rescue-site/sample/">Sample report</a>
+        <a href="/app-review-rescue-site/#price">Price</a>
+        <a href="/app-review-rescue-site/questions/">Questions</a>
+        <a href="/app-review-rescue-site/guides/" aria-current="page">Guides</a>
+        <a href="/app-review-rescue-site/tools/">Free tools</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap prose">
+    <p class="small"><a href="/app-review-rescue-site/guides/">Guides</a> / Google Play</p>
+    <h1>Google Play contacts permission: who must declare, and by when</h1>
+    <p class="lede">If your Android app reads contacts, use the Contact Picker or declare why it is not enough. What Google says about January 27, 2027, and where its pages differ.</p>
+
+    <h2 id="rule">What the policy says</h2>
+    <p>Google's timeline for the contacts permission says:</p>
+    <blockquote cite="https://support.google.com/googleplay/android-developer/answer/16935362"><p>January 27, 2027: Policy compliance is mandatory for all apps that target Android 17 or later (API level 37+). 30-day automatic self extension will be available in Console. After this date, all apps in scope are subject to enforcement if not compliant.</p></blockquote>
+    <p class="small">Quoted from <a href="https://support.google.com/googleplay/android-developer/answer/16935362">Play Console Help, Understanding Restricted Permissions with minimum scope alternatives</a>. The text is as it stood on 2026-12-28. Google changes its policies from time to time, so read the current text before you act.</p>
+
+    <h2 id="cause">Who must declare</h2>
+    <p><strong>Apps that ask for the permission and target Android 17 (API level 37) or higher.</strong> In the manifest the permission is <code>READ_CONTACTS</code>. Google says these apps must complete a declaration in Play Console that shows why the Contact Picker is not enough.</p>
+    <p><strong>Look even if you target an older version.</strong> Google also says apps with the permission are asked for a declaration in Play Console, and in that line it names no target level. <a href="#dates">What the pages say</a> is below.</p>
+    <p><strong>Exempt:</strong> Google says "Private and enterprise device management apps are exempt from this policy requirement."</p>
+    <p><strong>Not allowed at all:</strong> personal loan apps, and the other loan apps Google names with them, <a href="https://support.google.com/googleplay/android-developer/answer/9876821">may not use this permission</a>.</p>
+
+    <h2 id="says">What the declaration asks</h2>
+    <p>Google lists two questions. The third line here is a trap in the first one.</p>
+    <ul>
+      <li><strong>Which features people use need the permission?</strong> You choose from a list: contact management, dialing or texting, call history, customer relationship management, call screening, accessibility, personal assistants, friend matching, backup and restore, auto-complete, and a person choosing a contact. If nothing fits, choose Other.</li>
+      <li><strong>Why is the Contact Picker not enough?</strong> Google asks for a technical reason. It says that having your own contact picking screen is not a reason to keep access.</li>
+      <li><strong>The trap:</strong> a person choosing one contact, for example to invite a friend, is on Google's list of uses. But the same page says apps that ask for the permission only for that typically should not ask for it. If that is your only use, plan on the picker.</li>
+    </ul>
+
+    <h2 id="dates">What Google's pages say about the date and the apps</h2>
+    <p>As they stood on December 28, 2026, these pages gave the same date for the rule, January 27, 2027. They do not say the same thing about which apps are covered.</p>
+    <table class="stack" role="table" aria-label="What Google's pages say about the contacts permission">
+      <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Google's page</th><th role="columnheader" scope="col">Date</th><th role="columnheader" scope="col">Which apps</th></tr></thead>
+      <tbody role="rowgroup">
+        <tr role="row"><th role="rowheader" scope="row"><a href="https://support.google.com/googleplay/android-developer/answer/16935362">Restricted permissions, timeline</a></th><td role="cell" data-label="Date:">January 27, 2027</td><td role="cell" data-label="Which apps:">Target API level 37 or higher</td></tr>
+        <tr role="row"><th role="rowheader" scope="row"><a href="https://support.google.com/googleplay/android-developer/answer/16935362">Restricted permissions, September 2026 line</a></th><td role="cell" data-label="Date:">Asked from September 2026</td><td role="cell" data-label="Which apps:">Names no target level</td></tr>
+        <tr role="row"><th role="rowheader" scope="row"><a href="https://support.google.com/googleplay/android-developer/table/12921780">Deadline table</a></th><td role="cell" data-label="Date:">2027-01-27</td><td role="cell" data-label="Which apps:">Names no target level</td></tr>
+        <tr role="row"><th role="rowheader" scope="row"><a href="https://support.google.com/googleplay/android-developer/answer/16909972">Policy preview, summary</a></th><td role="cell" data-label="Date:">January 27, 2027</td><td role="cell" data-label="Which apps:">Names no target level</td></tr>
+        <tr role="row"><th role="rowheader" scope="row"><a href="https://support.google.com/googleplay/android-developer/answer/16909972">Policy preview, full text</a></th><td role="cell" data-label="Date:">January 27, 2027</td><td role="cell" data-label="Which apps:">Target API level 37 or higher</td></tr>
+      </tbody>
+    </table>
+    <p>In Google's words, from the timeline:</p>
+    <blockquote cite="https://support.google.com/googleplay/android-developer/answer/16935362"><p>September 2026: Developers with apps that carry READ_CONTACTS permission are prompted in Play Console to submit a declaration form to qualify for core functionality access or remove permission and utilize Contact Picker for their needs.</p></blockquote>
+    <p>From the deadline table:</p>
+    <blockquote cite="https://support.google.com/googleplay/android-developer/table/12921780"><p>We're introducing the Contacts Permissions policy to govern broad access of users' contacts. Apps that don't need broad access must use the Android Contact Picker, a more secure, easy-to-integrate alternative that minimizes data collection and improves user safety.</p></blockquote>
+    <p>From the summary at the top of the policy preview:</p>
+    <blockquote cite="https://support.google.com/googleplay/android-developer/answer/16909972"><p>Contacts Permission: Broad access to users' contacts is now restricted. If your app does not require broad access for its core functionality, you must use the more secure Android Contact Picker.</p></blockquote>
+    <p>From the full text of the same preview, which says the full policy wins where the two conflict:</p>
+    <blockquote cite="https://support.google.com/googleplay/android-developer/answer/16909972"><p>Apps that target Android 17 or higher (API level 37+) may only request the READ_CONTACTS permission if the Android Contact Picker is not sufficient for your app to provide core functionality.</p></blockquote>
+    <p>One more line can cause confusion. Google's April 2026 announcement, which includes this policy, says:</p>
+    <blockquote cite="https://support.google.com/googleplay/android-developer/answer/16926792"><p>You'll have at least 30 days from April 15, 2026 to update your app to comply with the new and updated policy changes below. For more details, go to the Policy Deadlines page.</p></blockquote>
+    <p>That is a minimum notice period for the whole announcement, and it sends you to the deadline page for the dates.</p>
+
+    <h2 id="decide">What to do about the difference</h2>
+    <p><strong>Go by the App content page in Play Console.</strong> It is under Monitor and improve, then Policy and programs. It shows what Google asks of your app, and by when. If it shows a date other than the one here, or you have read another date somewhere, go by Play Console.</p>
+    <ul>
+      <li><strong>It lists a contacts declaration.</strong> Complete it, or remove the permission, whatever version you target.</li>
+      <li><strong>It does not, and you target API level 37 or higher.</strong> Look under the Actioned tab. <a href="https://support.google.com/googleplay/android-developer/answer/15644220">Google says</a> a declaration you cannot find is either done already or not required of you. If you have the permission and never declared it, ask Google through the Help page in Play Console.</li>
+      <li><strong>It does not, and you target API level 36 or lower.</strong> Google's timeline and its full policy text do not cover you yet. They will when you raise your target level, so plan the change with that update.</li>
+    </ul>
+
+    <h2 id="extension">If you need more time</h2>
+    <p>Google says a 30-day self extension will be available in Play Console. Thirty days from January 27 is February 26, 2027 by our count, but go by the date Play Console shows you. On the App content page, find the declaration and click Request additional time. The steps are on <a href="https://support.google.com/googleplay/android-developer/answer/15644220">Google's page on asking for more time</a>.</p>
+    <p>After the deadline, Google says apps in scope are "subject to enforcement". It does not say which step comes first. While a required permission declaration is missing, <a href="https://support.google.com/googleplay/android-developer/answer/9214102">you cannot publish any changes</a> to the app, including its store listing.</p>
+
+    <h2 id="picker">When the Contact Picker is enough</h2>
+    <p>The <a href="https://developer.android.com/about/versions/17/features/contact-picker">Android Contact Picker</a> lets the person choose which contacts to share. Your app gets only those, and only the details it asked for, such as a phone number. It does not need the permission.</p>
+    <ul>
+      <li><strong>Google says these typically should not ask for the permission:</strong> sharing a file, working together on something, inviting or referring someone, and choosing a contact to send money to or trade with.</li>
+      <li><strong>Google says these typically would need it:</strong> contact management apps, accessibility tools, friend matching on a server, contact backup, and keyboards that complete names.</li>
+    </ul>
+    <p>The new picker exists only on Android 17 and later, and Google does not bring it to older versions. If you target Android 17, the system turns the older <code>ACTION_PICK</code> request into the new picker for you. Google recommends <code>ACTION_PICK_CONTACTS</code>, which can ask for several kinds of detail at once. Test the feature on an older phone too.</p>
+
+    <h2 id="manage">The Manage Contacts permission is a separate change</h2>
+    <p><code>MANAGE_CONTACTS</code> is a new permission for apps that create, edit or delete contacts in bulk. Google's deadline table gives August 25, 2027. An app that adds or edits one contact at a time should open the system's own screen with <code>ACTION_INSERT</code> or <code>ACTION_EDIT</code>.</p>
+    <p>Google's pages differ here too. The policy preview's summary says apps that target Android 18 (API level 38) or higher must declare it. <a href="https://support.google.com/googleplay/android-developer/answer/16935362">The detailed page</a> says compliance is mandatory for all apps. That page also says <code>WRITE_CONTACTS</code> no longer lets an app change contacts once it targets API level 38.</p>
+
+    <h2 id="checklist">Checklist before January 27</h2>
+    <ol class="steps">
+      <li>Open your newest bundle in Play Console and look for READ_CONTACTS in its permissions. Do the same for test tracks.</li>
+      <li>If it is there and you never asked for it, find the library that added it in the merged manifest.</li>
+      <li>Write down each feature that reads contacts, and whether the person picks a contact or the app reads them all.</li>
+      <li>Where the person picks, move to the Contact Picker.</li>
+      <li>If nothing else needs the permission, remove it and release that build to every track you use.</li>
+      <li>If something does, open the App content page and complete the declaration.</li>
+      <li>If you cannot finish in time, ask for the extension before January 27.</li>
+      <li>Make sure the app still works for someone who says no to contacts.</li>
+    </ol>
+
+    <h2 id="reply">What to write in the declaration</h2>
+    <p>Fill in the parts in brackets and delete what does not apply.</p>
+    <pre>Feature that needs contacts: [feature], under [use case from Google's list].
+What it does for the person using it: [one sentence]. Our store listing describes it under [heading].
+
+Why the Contact Picker is not enough: [feature] has to read [all contacts / contacts the person has not picked] because [technical reason].
+What stops working with the picker: [what the person would see].
+
+When we ask: after the person taps [button], on [screen].
+If the person says no: [what still works].
+What we do with contacts: [stays on the phone / sent to our server for (purpose)]. We do not publish or disclose them.</pre>
+    <p>Send only what is true of your app. If a declaration comes back rejected, see <a href="/app-review-rescue-site/guides/play-permissions-declaration/">our guide to a rejected permissions declaration</a>.</p>
+
+    <h2 id="library">Read the rule in plain words</h2>
+    <ul>
+      <li><a href="/app-review-rescue-site/library/play-permissions/">Google Play: Permissions and sensitive APIs</a></li>
+    </ul>
+    <h2 id="related">Related guides</h2>
+    <ul>
+      <li><a href="/app-review-rescue-site/guides/play-january-2027-deadlines/">Google Play's January 27, 2027 changes: which ones reach your app</a></li>
+      <li><a href="/app-review-rescue-site/guides/play-precise-location/">Google Play precise location: what is due January 27, 2027</a></li>
+    </ul>
+    <p>Working through it yourself? Use the free <a href="/app-review-rescue-site/checklist/">rejection notice checklist</a>. It prints on two pages.</p>
+
+    <h2 id="help">Get a written plan for your notice</h2>
+    <div class="price-card" data-checkout>
+      <p class="price"><span class="amount">$399</span> <span class="unit">per rejection notice</span></p>
+      <p>Pay, then <a href="/app-review-rescue-site/intake/">send your notice</a>. Within 2 business days you get a written PDF: what the guideline or policy asks, the most likely cause in your build or listing, the fixes in order, and a reply to paste. If the same build is rejected again within 30 days, one follow-up is free.</p>
+      <p class="cta-row"><span data-checkout-on><a class="button" data-buy href="https://buy.stripe.com/00w5kD2FV0pt0dFcCm18c00">Buy a report, $399</a></span> <a class="button button-quiet" href="/app-review-rescue-site/sample/google-play/">Read a Google Play sample report</a></p>
+      <p class="small">By paying, you accept the <a href="/app-review-rescue-site/terms/">terms and refund policy</a>.</p>
+      <p class="small">We are not Apple or Google, and no one outside them can promise approval. <a href="/app-review-rescue-site/questions/">Refunds, timing and what you get</a>. <a href="/app-review-rescue-site/terms/#refunds">Refund rules</a>.</p>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>App Review Rescue is a service of MC AI Studio LLC, 442 Lorimer St PMB 283, Brooklyn, NY 11206.</p>
+      <p>Not affiliated with or endorsed by Apple Inc. or Google LLC. App Store is a service mark of Apple Inc. Google Play is a trademark of Google LLC.</p>
+      <p><a href="/app-review-rescue-site/terms/">Terms and refunds</a> &middot; <a href="/app-review-rescue-site/privacy/">Privacy</a> &middot; <a href="/app-review-rescue-site/press/">Press</a></p>
+      <p>&copy; 2026 MC AI Studio LLC</p>
+    </div>
+  </footer>
+</body>
+</html>

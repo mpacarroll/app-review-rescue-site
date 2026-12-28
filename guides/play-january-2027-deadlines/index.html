@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Google Play's January 27, 2027 changes: which ones reach your app | App Review Rescue</title>
+  <meta name="description" content="Five Google Play rules change on January 27, 2027: contacts, location, call logs, geofencing and discounted subscriptions. See which ones reach your app.">
+  <link rel="canonical" href="https://mpacarroll.github.io/app-review-rescue-site/guides/play-january-2027-deadlines/">
+  <meta property="og:site_name" content="App Review Rescue">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Google Play's January 27, 2027 changes: which ones reach your app">
+  <meta property="og:description" content="Five Google Play rules change on January 27, 2027: contacts, location, call logs, geofencing and discounted subscriptions. See which ones reach your app.">
+  <meta property="og:url" content="https://mpacarroll.github.io/app-review-rescue-site/guides/play-january-2027-deadlines/">
+  <meta property="og:image" content="https://mpacarroll.github.io/app-review-rescue-site/share/guides-play-january-2027-deadlines.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="App Review Rescue. Google Play guide: Google Play's January 27, 2027 changes: which ones reach your app">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Google Play's January 27, 2027 changes: which ones reach your app">
+  <meta name="twitter:description" content="Five Google Play rules change on January 27, 2027: contacts, location, call logs, geofencing and discounted subscriptions. See which ones reach your app.">
+  <meta name="twitter:image" content="https://mpacarroll.github.io/app-review-rescue-site/share/guides-play-january-2027-deadlines.png">
+  <meta name="twitter:image:alt" content="App Review Rescue. Google Play guide: Google Play's January 27, 2027 changes: which ones reach your app">
+  <link rel="icon" href="/app-review-rescue-site/favicon-48.png" type="image/png" sizes="48x48">
+  <link rel="icon" href="/app-review-rescue-site/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/app-review-rescue-site/apple-touch-icon.png">
+  <link rel="stylesheet" href="/app-review-rescue-site/style.css">
+  <script src="/app-review-rescue-site/config.js" defer></script>
+  <script src="/app-review-rescue-site/checkout.js" defer></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Google Play's January 27, 2027 changes: which ones reach your app","description":"Five Google Play rules change on January 27, 2027: contacts, location, call logs, geofencing and discounted subscriptions. See which ones reach your app.","datePublished":"2026-12-28","dateModified":"2026-12-28","inLanguage":"en-US","mainEntityOfPage":"https://mpacarroll.github.io/app-review-rescue-site/guides/play-january-2027-deadlines/","author":{"@type":"Organization","name":"MC AI Studio LLC"},"publisher":{"@type":"Organization","name":"MC AI Studio LLC"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Guides","item":"https://mpacarroll.github.io/app-review-rescue-site/guides/"},{"@type":"ListItem","position":2,"name":"Google Play's January 27, 2027 changes: which ones reach your app","item":"https://mpacarroll.github.io/app-review-rescue-site/guides/play-january-2027-deadlines/"}]}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/app-review-rescue-site/">App Review Rescue</a>
+      <nav aria-label="Main">
+        <a href="/app-review-rescue-site/#how">How it works</a>
+        <a href="/app-review-rescue-site/sample/">Sample report</a>
+        <a href="/app-review-rescue-site/#price">Price</a>
+        <a href="/app-review-rescue-site/questions/">Questions</a>
+        <a href="/app-review-rescue-site/guides/" aria-current="page">Guides</a>
+        <a href="/app-review-rescue-site/tools/">Free tools</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap prose">
+    <p class="small"><a href="/app-review-rescue-site/guides/">Guides</a> / Google Play</p>
+    <h1>Google Play's January 27, 2027 changes: which ones reach your app</h1>
+    <p class="lede">Five Google Play rules change on January 27, 2027: contacts, location, call logs, geofencing and discounted subscriptions. See which ones reach your app.</p>
+
+    <h2 id="rule">Where the five dates come from</h2>
+    <p>Google keeps one page of policy deadlines. It says:</p>
+    <blockquote cite="https://support.google.com/googleplay/android-developer/table/12921780"><p>On this page, you can find details of the latest changes, including when these changes take effect and resources to help you prepare for app updates.</p></blockquote>
+    <p class="small">Quoted from <a href="https://support.google.com/googleplay/android-developer/table/12921780">Play Console Help, Developer Program Deadlines</a>. The text is as it stood on 2026-12-28. Google changes its policies from time to time, so read the current text before you act.</p>
+
+    <h2 id="cause">The five changes at a glance</h2>
+    <p>Four of the five start with something in your app's manifest. The fifth is about what you sell. Many apps will find that none of them apply.</p>
+    <table class="stack" role="table" aria-label="The five changes on January 27, 2027">
+      <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Change</th><th role="columnheader" scope="col">It reaches you if</th><th role="columnheader" scope="col">More time from Google</th></tr></thead>
+      <tbody role="rowgroup">
+        <tr role="row"><th role="rowheader" scope="row"><a href="#contacts">Contacts</a></th><td role="cell" data-label="It reaches you if:">Your app asks for READ_CONTACTS (target level matters, see below)</td><td role="cell" data-label="More time from Google:">30 days</td></tr>
+        <tr role="row"><th role="rowheader" scope="row"><a href="#location">Precise location</a></th><td role="cell" data-label="It reaches you if:">Your app asks for ACCESS_FINE_LOCATION</td><td role="cell" data-label="More time from Google:">60 days</td></tr>
+        <tr role="row"><th role="rowheader" scope="row"><a href="#call-log">Verifying a phone number by call</a></th><td role="cell" data-label="It reaches you if:">Your app uses READ_CALL_LOG for it</td><td role="cell" data-label="More time from Google:">None mentioned</td></tr>
+        <tr role="row"><th role="rowheader" scope="row"><a href="#geofencing">Geofencing in a foreground service</a></th><td role="cell" data-label="It reaches you if:">A location foreground service watches for places</td><td role="cell" data-label="More time from Google:">None mentioned</td></tr>
+        <tr role="row"><th role="rowheader" scope="row"><a href="#discounts">Discounts with ongoing eligibility</a></th><td role="cell" data-label="It reaches you if:">You sell a plan such as a student price</td><td role="cell" data-label="More time from Google:">None mentioned</td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="says">Where to look first</h2>
+    <p>Three places answer most of it. Have them open before you read on.</p>
+    <ul>
+      <li><strong>The permissions in your newest app bundle.</strong> Play Console lists them for each bundle you upload. Look at test tracks too.</li>
+      <li><strong>The merged manifest.</strong> A library can add a permission you never asked for. <a href="https://developer.android.com/build/manage-manifests">Android's page on merging manifests</a> explains how the final file is put together.</li>
+      <li><strong>The App content page in Play Console.</strong> It is under Monitor and improve, then Policy and programs. Declarations that Google wants from you are listed there.</li>
+    </ul>
+
+    <h2 id="contacts">Contacts permission</h2>
+    <blockquote cite="https://support.google.com/googleplay/android-developer/table/12921780"><p>We're introducing the Contacts Permissions policy to govern broad access of users' contacts. Apps that don't need broad access must use the Android Contact Picker, a more secure, easy-to-integrate alternative that minimizes data collection and improves user safety.</p></blockquote>
+    <dl class="faq">
+      <dt>How to tell</dt>
+      <dd>Look for <code>READ_CONTACTS</code> in your newest bundle. If it is not there, this change does not reach you. If it is, check your target level: Google's detailed page names apps that target Android 17 (API level 37) or higher.</dd>
+      <dt>What to do</dt>
+      <dd>Switch to the Android Contact Picker and remove the permission, or declare why the picker is not enough.</dd>
+      <dt>If you do nothing</dt>
+      <dd>Google says apps in scope that do not comply are "subject to enforcement". It does not say which step comes first. While a required permission declaration is missing, <a href="https://support.google.com/googleplay/android-developer/answer/9214102">you cannot publish any changes</a> to the app.</dd>
+      <dt>More time</dt>
+      <dd>Google says a 30-day self extension will be available in Play Console.</dd>
+      <dt>Read more</dt>
+      <dd><a href="https://support.google.com/googleplay/android-developer/answer/16935362">Google's page on restricted permissions</a>, and <a href="/app-review-rescue-site/guides/play-contacts-permission/">our guide to the contacts permission</a>, which also covers what Google's pages say differently.</dd>
+    </dl>
+
+    <h2 id="location">Precise location permission</h2>
+    <blockquote cite="https://support.google.com/googleplay/android-developer/table/12921780"><p>To better protect user privacy, we're updating our Location Permissions policy. We're introducing the location button as the recommended minimum scope for precise location in line with our user data and sensitive permissions requirements.</p></blockquote>
+    <dl class="faq">
+      <dt>How to tell</dt>
+      <dd>Look for <code>ACCESS_FINE_LOCATION</code> in your newest bundle, or paste your manifest into <a href="/app-review-rescue-site/tools/location-check/">our free location check</a>.</dd>
+      <dt>What to do</dt>
+      <dd>Remove it, use the location button, or complete the declaration.</dd>
+      <dt>If you do nothing</dt>
+      <dd>The same words apply: "subject to enforcement".</dd>
+      <dt>More time</dt>
+      <dd>Google says 60 day self extensions will be available in Play Console.</dd>
+      <dt>Read more</dt>
+      <dd><a href="https://support.google.com/googleplay/android-developer/answer/17033915">Google's page on foreground location</a>, and <a href="/app-review-rescue-site/guides/play-precise-location/">our guide to the precise location rule</a>.</dd>
+    </dl>
+
+    <h2 id="call-log">Verifying a phone number with a call</h2>
+    <blockquote cite="https://support.google.com/googleplay/android-developer/table/12921780"><p>Our SMS and Call Log Permissions policy will no longer permit account verification via phone call as a use case for the READ_CALL_LOG permission.</p></blockquote>
+    <dl class="faq">
+      <dt>How to tell</dt>
+      <dd>Look for <code>READ_CALL_LOG</code> in your newest bundle. If it is there, ask why. This change is about apps that place a call to the phone and then read the call log to confirm the number.</dd>
+      <dt>What to do</dt>
+      <dd>Move to the <a href="https://developer.android.com/identity/digital-credentials/phone-number-verification">Digital Credentials API</a> or the <a href="https://developer.android.com/identity/sms-retriever">SMS Retriever API</a>. Then remove <code>READ_CALL_LOG</code>, unless another use on Google's list covers you.</dd>
+      <dt>What stays</dt>
+      <dd>Google's preview of the new page still lists other uses, such as caller ID, backup, and "Call-based authentication and authorization in banking or brokerage apps". Each one is subject to Google's review.</dd>
+      <dt>If you do nothing</dt>
+      <dd>Google's page says apps that do not meet the policy, or that lack the declaration form, may be removed from Google Play.</dd>
+      <dt>More time</dt>
+      <dd>The pages we read do not mention an extension for this change.</dd>
+      <dt>Read more</dt>
+      <dd><a href="https://support.google.com/googleplay/android-developer/answer/17225965">Google's preview of the SMS and call log page</a></dd>
+    </dl>
+
+    <h2 id="geofencing">Geofencing in a foreground service</h2>
+    <blockquote cite="https://support.google.com/googleplay/android-developer/table/12921780"><p>We're removing geofencing as an approved foreground services use case. Developers can instead use the Geofence API for this use case.</p></blockquote>
+    <dl class="faq">
+      <dt>How to tell</dt>
+      <dd>Look in your manifest for a service with <code>foregroundServiceType</code> set to <code>location</code>. If its job is to notice when the phone enters or leaves a place, this reaches you. If it is for navigation, or for sharing a location the person chose to share, those uses are still on Google's list.</dd>
+      <dt>What to do</dt>
+      <dd>Move that feature to the <a href="https://developer.android.com/develop/sensors-and-location/location/geofencing">Geofence API</a>. If your foreground service declaration on the App content page gives geofencing as the use, correct it when the new build is ready.</dd>
+      <dt>Watch for this</dt>
+      <dd>The Geofence API needs <code>ACCESS_FINE_LOCATION</code>, and also <code>ACCESS_BACKGROUND_LOCATION</code> if you target Android 10 or higher. So <a href="#location">the location change above</a> reaches you too, and background location has <a href="https://support.google.com/googleplay/android-developer/answer/9799150">its own declaration</a>.</dd>
+      <dt>If you do nothing</dt>
+      <dd>The pages we read do not say what happens for this change.</dd>
+      <dt>More time</dt>
+      <dd>The pages we read do not mention an extension for this change.</dd>
+      <dt>Read more</dt>
+      <dd><a href="https://support.google.com/googleplay/android-developer/answer/16965181">Google's preview of the foreground service page</a></dd>
+    </dl>
+
+    <h2 id="discounts">Subscriptions with ongoing eligibility discounts</h2>
+    <blockquote cite="https://support.google.com/googleplay/android-developer/table/12921780"><p>Subscriptions with ongoing eligibility-based discounts, such as student plans, must clearly disclose eligibility criteria, the verification process, and post-eligibility pricing and benefit changes.</p></blockquote>
+    <dl class="faq">
+      <dt>How to tell</dt>
+      <dd>Do you sell a subscription at a price people keep only while they qualify, such as a student plan? If not, this does not reach you. Nothing in the manifest will show it, so look at your plans and offers.</dd>
+      <dt>What to do</dt>
+      <dd>Before the person buys, say who qualifies, how you verify it, what price or plan they move to if they stop qualifying, and which benefits change then. Google also says people should not have to do anything extra to see the terms, so put them on the same screen as the price.</dd>
+      <dt>If you do nothing</dt>
+      <dd>The pages we read do not say what happens for this change.</dd>
+      <dt>More time</dt>
+      <dd>The pages we read do not mention an extension for this change.</dd>
+      <dt>Read more</dt>
+      <dd><a href="https://support.google.com/googleplay/android-developer/answer/18204939">Google's preview of the subscriptions policy</a>. Its new text reads:</dd>
+    </dl>
+    <blockquote cite="https://support.google.com/googleplay/android-developer/answer/18204939"><p>you must clearly disclose the applicable offer terms, such as how eligibility is determined and verified, the non-discounted price or alternative subscription plan the user will move to if they lose eligibility, and any change in subscription benefits once the user is moved to the alternative plan. You must use clear and valid eligibility criteria for such subscriptions.</p></blockquote>
+
+    <h2 id="later">The next dates on Google's page</h2>
+    <ul>
+      <li><strong>February 15, 2027:</strong> limits on memory use, and code optimization for apps with more than 10 MB of DEX code and games with more than 50 MB.</li>
+      <li><strong>April 14, 2027:</strong> rules for apps that offer AppFunctions to AI agents.</li>
+      <li><strong>August 25, 2027:</strong> new limits on the local network permission and the Manage Contacts permission.</li>
+    </ul>
+    <p>Dates can move. <a href="https://support.google.com/googleplay/android-developer/table/12921780">Google's deadline page</a> is the place to look again.</p>
+
+    <h2 id="checklist">Checklist before January 27</h2>
+    <ol class="steps">
+      <li>Open your newest bundle in Play Console and read its list of permissions. Do the same for each test track.</li>
+      <li>Search that list for READ_CONTACTS, ACCESS_FINE_LOCATION and READ_CALL_LOG.</li>
+      <li>Look for a foreground service of type location, and write down what it is for.</li>
+      <li>List any subscription price that depends on the person staying eligible.</li>
+      <li>Open the App content page and read every declaration it asks you for.</li>
+      <li>Remove what you do not need, and release that build to every track you use.</li>
+      <li>Complete the declarations for what you keep.</li>
+      <li>If you need more time and Play Console offers it, ask before January 27.</li>
+    </ol>
+
+    <h2 id="reply">A note to keep with your release</h2>
+    <p>Fill in the parts in brackets and delete what does not apply.</p>
+    <pre>App: [app name], package [com.example.app]
+Newest version code: [number], on [tracks]. Looked at on [date].
+
+Contacts: [not used / moved to the Contact Picker / declared on (date)]
+Precise location: [not used / removed / declared on (date)]
+Call log to verify a number: [not used / replaced with (method)]
+Geofencing in a foreground service: [not used / moved to the Geofence API]
+Discounts with ongoing eligibility: [none / terms shown on (screen)]
+
+Extensions asked for: [none / which one, and the new date Play Console shows]
+Owner of what is left: [name]</pre>
+    <p>This is for you and your team. Google does not ask for it. If a declaration has already been turned down, see <a href="/app-review-rescue-site/guides/play-permissions-declaration/">our guide to a rejected permissions declaration</a>.</p>
+
+    <h2 id="library">Read the rule in plain words</h2>
+    <ul>
+      <li><a href="/app-review-rescue-site/library/play-permissions/">Google Play: Permissions and sensitive APIs</a></li>
+    </ul>
+    <h2 id="related">Related guides</h2>
+    <ul>
+      <li><a href="/app-review-rescue-site/guides/play-precise-location/">Google Play precise location: what is due January 27, 2027</a></li>
+      <li><a href="/app-review-rescue-site/guides/play-contacts-permission/">Google Play contacts permission: who must declare, and by when</a></li>
+      <li><a href="/app-review-rescue-site/tools/location-check/">Check your Android manifest for the location rule</a></li>
+    </ul>
+    <p>Working through it yourself? Use the free <a href="/app-review-rescue-site/checklist/">rejection notice checklist</a>. It prints on two pages.</p>
+
+    <h2 id="help">Get a written plan for your notice</h2>
+    <div class="price-card" data-checkout>
+      <p class="price"><span class="amount">$399</span> <span class="unit">per rejection notice</span></p>
+      <p>Pay, then <a href="/app-review-rescue-site/intake/">send your notice</a>. Within 2 business days you get a written PDF: what the guideline or policy asks, the most likely cause in your build or listing, the fixes in order, and a reply to paste. If the same build is rejected again within 30 days, one follow-up is free.</p>
+      <p class="cta-row"><span data-checkout-on><a class="button" data-buy href="https://buy.stripe.com/00w5kD2FV0pt0dFcCm18c00">Buy a report, $399</a></span> <a class="button button-quiet" href="/app-review-rescue-site/sample/google-play/">Read a Google Play sample report</a></p>
+      <p class="small">By paying, you accept the <a href="/app-review-rescue-site/terms/">terms and refund policy</a>.</p>
+      <p class="small">We are not Apple or Google, and no one outside them can promise approval. <a href="/app-review-rescue-site/questions/">Refunds, timing and what you get</a>. <a href="/app-review-rescue-site/terms/#refunds">Refund rules</a>.</p>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>App Review Rescue is a service of MC AI Studio LLC, 442 Lorimer St PMB 283, Brooklyn, NY 11206.</p>
+      <p>Not affiliated with or endorsed by Apple Inc. or Google LLC. App Store is a service mark of Apple Inc. Google Play is a trademark of Google LLC.</p>
+      <p><a href="/app-review-rescue-site/terms/">Terms and refunds</a> &middot; <a href="/app-review-rescue-site/privacy/">Privacy</a> &middot; <a href="/app-review-rescue-site/press/">Press</a></p>
+      <p>&copy; 2026 MC AI Studio LLC</p>
+    </div>
+  </footer>
+</body>
+</html>
