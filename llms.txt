@@ -48,6 +48,8 @@ Sold by MC AI Studio LLC. Independent, and not affiliated with Apple or Google. 
 - [Google Play Repetitive Content (Spam): combine or stand apart](https://mpacarroll.github.io/app-review-rescue-site/guides/play-repetitive-content-spam/): A Google Play Spam notice for Repetitive Content: what Google compares, how to tell if you should combine your apps, and what to say if it is wrong.
 - [Google Play account deletion: the two paths and the form](https://mpacarroll.github.io/app-review-rescue-site/guides/play-account-deletion/): Google Play wants account deletion in the app and at a web link. What counts, what does not, and how to answer the Data deletion questions.
 - [Google Play precise location: what is due January 27, 2027](https://mpacarroll.github.io/app-review-rescue-site/guides/play-precise-location/): If your Android app asks for precise location, declare why in Play Console, or remove the permission, by January 27, 2027. You can ask for 60 more days.
+- [Google Play's January 27, 2027 changes: which ones reach your app](https://mpacarroll.github.io/app-review-rescue-site/guides/play-january-2027-deadlines/): Five Google Play rules change on January 27, 2027: contacts, location, call logs, geofencing and discounted subscriptions. See which ones reach your app.
+- [Google Play contacts permission: who must declare, and by when](https://mpacarroll.github.io/app-review-rescue-site/guides/play-contacts-permission/): If your Android app reads contacts, use the Contact Picker or declare why it is not enough. What Google says about January 27, 2027, and where its pages differ.
 
 ## Worked examples
 
