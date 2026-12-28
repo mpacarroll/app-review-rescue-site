@@ -375,7 +375,10 @@
       }
     });
     if (warned) id("rn-alert").textContent = "That looks like a password or key. Delete it here and type it in App Store Connect.";
-    else if (!r.secrets.length) id("rn-alert").textContent = "";
+    else if (!r.secrets.length) {
+      var over = r.over ? "The note is now over the " + number(LIMIT) + " byte limit. The size line under the note says by how much." : "";
+      if (id("rn-alert").textContent !== over) id("rn-alert").textContent = over;
+    }
 
     var box = id("rn-note");
     if (box.value !== r.note) {

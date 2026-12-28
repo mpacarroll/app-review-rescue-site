@@ -36,7 +36,9 @@ body {
 }
 .wrap { max-width: 60rem; margin: 0 auto; padding: 0 16px; }
 a { color: var(--ink); text-underline-offset: 3px; }
-a:focus-visible, .button:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+/* A link alone on its line is at least 24px tall to a finger. */
+li > a:only-child, .small > a:only-child { padding: 3px 0; }
+a:focus-visible, .button:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible, [tabindex="0"]:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 .skip { position: absolute; left: -9999px; }
 .skip:focus { left: 16px; top: 8px; background: var(--surface); padding: 8px 12px; }
 .site-header { border-bottom: 3px solid var(--accent); background: var(--surface); }

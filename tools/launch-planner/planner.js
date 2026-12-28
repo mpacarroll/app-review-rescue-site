@@ -139,6 +139,7 @@
     var o = options();
     var r = P.plan(P.parse(byId("launch").value), o, P.today());
     byId("download-status").textContent = "";
+    byId("result-say").textContent = "";
     if (r.error) {
       current = null;
       results.hidden = true;
@@ -156,6 +157,9 @@
     draw(r, o);
     results.hidden = false;
     shown = true;
+    // After the button, focus moves to the heading. After a change to a number it stays put,
+    // so a screen reader is told the new verdict instead.
+    byId("result-say").textContent = moveFocus ? "" : byId("result-title").textContent + ". " + byId("result-text").textContent;
     if (moveFocus) byId("result-title").focus();
   }
 
