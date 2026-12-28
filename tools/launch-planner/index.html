@@ -112,7 +112,8 @@
 
       <section id="results" aria-labelledby="result-title" hidden>
         <h2 id="result-title" tabindex="-1"></h2>
-        <p id="result-text" role="status"></p>
+        <p id="result-text"></p>
+        <p class="hp" id="result-say" role="status"></p>
         <div id="possible" hidden>
           <h3>What is still possible</h3>
           <ul id="possible-list"></ul>
@@ -139,7 +140,7 @@
 
     <h2 id="example">A worked example</h2>
     <p>A made-up App Store launch on Tuesday, March 16, 2027, with the starting numbers and manual release:</p>
-    <div class="table-wrap">
+    <div class="table-wrap" tabindex="0" role="region" aria-labelledby="example">
       <table class="example">
         <thead><tr><th scope="col">Date</th><th scope="col">What happens</th></tr></thead>
         <tbody>
