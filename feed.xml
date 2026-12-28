@@ -184,12 +184,12 @@
     <summary>New apps and updates must target a recent Android API level, which Google raises on a published schedule.</summary>
   </entry>
   <entry>
-    <title>Google Play: Minimum functionality and broken apps</title>
+    <title>Google Play: Broken functionality and limited content</title>
     <id>https://mpacarroll.github.io/app-review-rescue-site/library/play-broken-functionality/</id>
     <link rel="alternate" type="text/html" href="https://mpacarroll.github.io/app-review-rescue-site/library/play-broken-functionality/"/>
     <updated>2026-12-25T12:00:00Z</updated>
     <category term="Google Play"/>
-    <summary>The app must install, open and work, and must offer more than a wrapped website or a single static screen.</summary>
+    <summary>The app must install, open and work, and must offer more than static text or a single screen. An app that only shows a website without its owner's permission breaks Google's Spam policy.</summary>
   </entry>
   <entry>
     <title>Google Play: Account deletion</title>
