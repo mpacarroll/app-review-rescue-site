@@ -235,7 +235,7 @@
     if (res.how === "empty") para("Copy the whole message from App Store Connect or the Play Console email into the box.");
     if (res.how === "short") para("Paste the whole message, with the line that names the guideline or the policy.");
     if (res.how === "approved") para("It seems to say your app is approved or live. If you also have a rejection notice, paste that one.");
-    if (res.how === "wording") para("We found no guideline number, so this is a guess from the words used. Look for the line in the notice that names the rule, and trust that over this page.");
+    if (res.how === "wording") para(res.store === "google-play" ? "Google Play policies go by name, not by number, so we matched your notice by its words. Check this against the policy line in your notice, and trust that line over this page." : "We found no guideline number, so this is a guess from the words used. Look for the line in the notice that names the rule, and trust that over this page.");
     res.findings.forEach(function (f) {
       var s = el("div", "", "decoded"); s.appendChild(el("h3", f.rule.name));
       if (f.cited && f.cited !== f.rule.code) s.appendChild(el("p", f.cited === "4.3" ? "Your notice says 4.3 and not which half. Read both." : f.rule.guides.some(function (g) { return g.section === f.cited; }) ? "Your notice says " + f.cited + ". The first guide below is about exactly that." : "Your notice says " + f.cited + ". This is the closest rule we have a page for.", "small"));
@@ -276,6 +276,9 @@
         render(doc, box, res, "../../");
         // The paid report comes after the free answer, and never for an account notice, which it does not cover.
         offer.hidden = res.how !== "cited" && res.how !== "wording" || res.account;
+        // A Google Play notice gets the Google Play sample.
+        var samples = offer.querySelectorAll("[data-sample]");
+        for (var i = 0; i < samples.length; i++) samples[i].hidden = (samples[i].getAttribute("data-sample") === "google-play") !== (res.store === "google-play");
       });
       doc.getElementById("clear").addEventListener("click", function () { area.value = ""; box.textContent = ""; box.hidden = true; offer.hidden = true; area.focus(); });
     };
