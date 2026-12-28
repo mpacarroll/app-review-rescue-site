@@ -27,14 +27,20 @@
     return { state: "test", href: link };
   }
 
+  // Every buy box on the page follows the one decision. A box may leave out a part.
   function apply(doc, result) {
-    var box = doc.querySelector("[data-checkout]");
-    if (!box) return;
     var on = result.state === "test" || result.state === "live";
-    box.querySelector("[data-checkout-off]").hidden = on;
-    box.querySelector("[data-checkout-on]").hidden = !on;
-    box.querySelector("[data-checkout-test]").hidden = result.state !== "test";
-    if (on) box.querySelector("[data-buy]").setAttribute("href", result.href);
+    var show = function (box, name, visible) {
+      var el = box.querySelector("[" + name + "]");
+      if (el) el.hidden = !visible;
+    };
+    Array.prototype.forEach.call(doc.querySelectorAll("[data-checkout]"), function (box) {
+      show(box, "data-checkout-off", !on);
+      show(box, "data-checkout-on", on);
+      show(box, "data-checkout-test", result.state === "test");
+      var buy = box.querySelector("[data-buy]");
+      if (on && buy) buy.setAttribute("href", result.href);
+    });
   }
 
   if (typeof module !== "undefined" && module.exports) {

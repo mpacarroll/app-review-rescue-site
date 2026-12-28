@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guideline 5.1.1 rejection: privacy policy and data collection | App Review Rescue</title>
+  <meta name="description" content="App Store 5.1.1 covers privacy policies, permission prompts, forced sign-in and account deletion. Find which part your notice means and what to fix.">
+  <link rel="canonical" href="https://mpacarroll.github.io/app-review-rescue-site/guides/guideline-5-1-1-privacy/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Guideline 5.1.1 rejection: privacy policy and data collection">
+  <meta property="og:description" content="App Store 5.1.1 covers privacy policies, permission prompts, forced sign-in and account deletion. Find which part your notice means and what to fix.">
+  <meta property="og:url" content="https://mpacarroll.github.io/app-review-rescue-site/guides/guideline-5-1-1-privacy/">
+  <link rel="icon" href="/app-review-rescue-site/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/app-review-rescue-site/style.css">
+  <script src="/app-review-rescue-site/config.js" defer></script>
+  <script src="/app-review-rescue-site/checkout.js" defer></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Guideline 5.1.1 rejection: privacy policy and data collection","description":"App Store 5.1.1 covers privacy policies, permission prompts, forced sign-in and account deletion. Find which part your notice means and what to fix.","datePublished":"2026-12-27","dateModified":"2026-12-27","inLanguage":"en-US","mainEntityOfPage":"https://mpacarroll.github.io/app-review-rescue-site/guides/guideline-5-1-1-privacy/","author":{"@type":"Organization","name":"MC AI Studio LLC"},"publisher":{"@type":"Organization","name":"MC AI Studio LLC"}}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/app-review-rescue-site/">App Review Rescue</a>
+      <nav aria-label="Main">
+        <a href="/app-review-rescue-site/#how">How it works</a>
+        <a href="/app-review-rescue-site/sample/">Sample report</a>
+        <a href="/app-review-rescue-site/#price">Price</a>
+        <a href="/app-review-rescue-site/guides/" aria-current="page">Guides</a>
+        <a href="/app-review-rescue-site/library/">Library</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap prose">
+    <p class="small"><a href="/app-review-rescue-site/guides/">Guides</a> / App Store</p>
+    <h1>Guideline 5.1.1 rejection: privacy policy and data collection</h1>
+    <p class="lede">App Store 5.1.1 covers privacy policies, permission prompts, forced sign-in and account deletion. Find which part your notice means and what to fix.</p>
+
+    <h2 id="rule">What the rule says</h2>
+    <p>Section 5.1.1(i) of Apple's App Store Review Guidelines reads, in part:</p>
+    <blockquote cite="https://developer.apple.com/app-store/review/guidelines/#data-collection-and-storage"><p>All apps must include a link to their privacy policy in the App Store Connect metadata field and within the app in an easily accessible manner.</p></blockquote>
+    <p class="small">Quoted from <a href="https://developer.apple.com/app-store/review/guidelines/#data-collection-and-storage">Apple's App Store Review Guidelines, section 5.1.1(i)</a>. We checked it on 2026-12-27. Apple changes the guidelines from time to time, so read the current text before you act.</p>
+
+    <h2 id="cause">Why this happens</h2>
+    <p>5.1.1 is ten rules under one number, so the first job is to find the small letters. (i) is the privacy policy. (ii) is consent and the text in permission prompts. (iii) is asking for more data than you need. (iv) is what happens when someone says no. (v) is forced sign-in and account deletion. (ix) is about who may submit apps in regulated fields.</p>
+    <p>Two notices with the same number can need completely different work. Fixing the privacy policy does nothing for a notice about account deletion.</p>
+
+    <h2 id="says">What the notice usually says</h2>
+    <p>Wording varies, so go by the notice you have. In our own words, look for:</p>
+    <ul>
+      <li>Guideline 5.1.1, Legal, Privacy, Data Collection and Storage, often with a letter in Roman numerals.</li>
+      <li>The screen or prompt where the problem is, sometimes with a screenshot.</li>
+      <li>What is expected: a clearer purpose string, a way in without an account, a way to delete one.</li>
+    </ul>
+
+    <h2 id="checklist">Checklist before you resubmit</h2>
+    <ol class="steps">
+      <li>Find the part the notice cites and read that paragraph of the rule first.</li>
+      <li>Privacy policy: link it in App Store Connect and inside the app. Cover what you collect, how, every use, who else gets it, how long you keep it, and how to have it deleted.</li>
+      <li>Permission prompts: say what the app does with the data and give an example. "This app needs your location" does not say why.</li>
+      <li>Sign-in: let people use whatever does not need an account before you ask for one.</li>
+      <li>Account deletion: if people can create an account in the app, they must be able to delete it in the app.</li>
+      <li>When someone declines a permission, offer another way, such as typing an address.</li>
+      <li>Check that your App Store privacy answers match what the app and its third-party kits collect.</li>
+    </ol>
+
+    <h2 id="reply">What to write in the reply</h2>
+    <p>Fill in the parts in brackets and delete what does not apply.</p>
+    <pre>Hello,
+
+This is about Guideline 5.1.1([part]).
+
+What we changed in build [number]: [one sentence, for example: people can now delete their account at Settings, Account, Delete account].
+How to see it: [tap by tap], with the demo account in App Review Information.
+[A screen recording is attached.]
+
+Our privacy policy is at [URL], and in the app at [screen].</pre>
+    <p>Answer only the part they cited. A long reply about the other parts makes the change harder to find.</p>
+
+    <h2 id="scope">What we do not take on</h2>
+    <p>We do not take orders for apps from banks, fintechs, trading platforms, payments companies or market-data vendors. The <a href="/app-review-rescue-site/terms/">terms</a> have the full list.</p>
+
+    <h2 id="library">Read the rule in plain words</h2>
+    <ul>
+      <li><a href="/app-review-rescue-site/library/guideline-5-1-1/">Guideline 5.1.1: Data collection and storage</a></li>
+      <li><a href="/app-review-rescue-site/library/guideline-5-1-2/">Guideline 5.1.2: Data use and sharing</a></li>
+    </ul>
+
+    <h2 id="help">Get a written plan for your notice</h2>
+    <div class="price-card" data-checkout>
+      <p class="price"><span class="amount">$399</span> <span class="unit">per rejection notice</span></p>
+      <p>Send one notice. Within 2 business days you get a written PDF: what the guideline asks, the most likely cause in your build or listing, the fixes in order, and a reply to paste. If the same build is rejected again within 30 days, one follow-up is free.</p>
+      <p class="cta-row"><span data-checkout-on><a class="button" data-buy href="https://buy.stripe.com/00w5kD2FV0pt0dFcCm18c00">Buy a report, $399</a></span> <a class="button button-quiet" href="/app-review-rescue-site/sample/">Read a sample report</a></p>
+      <p class="notice" data-checkout-test hidden>Test mode. No real charge is made.</p>
+      <p class="small">We are not Apple or Google, and no one outside them can promise approval. <a href="/app-review-rescue-site/terms/#refunds">Refund rules</a>.</p>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>App Review Rescue is a service of MC AI Studio LLC, 442 Lorimer St PMB 283, Brooklyn, NY 11206.</p>
+      <p>Not affiliated with or endorsed by Apple Inc. or Google LLC. App Store is a service mark of Apple Inc. Google Play is a trademark of Google LLC.</p>
+      <p><a href="/app-review-rescue-site/terms/">Terms and refunds</a> &middot; <a href="/app-review-rescue-site/privacy/">Privacy</a></p>
+      <p>&copy; 2026 MC AI Studio LLC</p>
+    </div>
+  </footer>
+</body>
+</html>
