@@ -1,0 +1,22 @@
+/* App Review reply checker (hq#2838). Colors come from style.css. */
+#rc-text { min-height: 16rem; resize: vertical; }
+.rc-over, .rc-error { color: var(--error); font-weight: 600; }
+.rc-error { margin: 8px 0 0; }
+.rc-error:empty { margin: 0; }
+.rc-load { margin: 16px 0 24px; }
+.rc-result { background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--accent); border-radius: 8px; padding: 20px 16px; margin-top: 32px; scroll-margin-top: 16px; }
+.rc-result h2 { margin-top: 0; }
+.rc-result h2:focus { outline: none; }
+.rc-result h3 { margin-top: 0; }
+#rc-body > div { border-top: 1px solid var(--line); padding-top: 20px; margin-top: 20px; }
+#rc-findings { list-style: none; padding: 0; margin: 0; }
+.rc-finding { border-left: 4px solid var(--silver); padding-left: 14px; margin-bottom: 24px; }
+.rc-finding p { margin: 6px 0 0; }
+.rc-words { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 8px 0; }
+.rc-words li { max-width: 100%; }
+.rc-jump { background: var(--code-bg); color: var(--ink); border: 1px solid var(--line); font-weight: 400; font-size: 0.95rem; padding: 8px 12px; text-align: left; overflow-wrap: anywhere; max-width: 100%; position: relative; }
+.rc-marked { background: var(--code-bg); border-radius: 6px; padding: 12px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 0.95rem; margin: 0; }
+.rc-marked mark { background: var(--surface); color: var(--ink); border-bottom: 3px solid var(--accent); padding: 1px 2px; }
+.rc-marked sup { font-weight: 700; font-size: 0.75em; line-height: 0; margin-left: 3px; }
+#rc-found { overflow-wrap: anywhere; }
+@media (min-width: 40rem) { .rc-result { padding: 24px; } }

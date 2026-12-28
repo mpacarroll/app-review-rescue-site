@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>App Review reply checker | App Review Rescue</title>
+  <meta name="description" content="Paste your draft reply to an App Review rejection. See wording to rethink and facts that may be missing. It runs in your browser and nothing is sent.">
+  <link rel="canonical" href="https://mpacarroll.github.io/app-review-rescue-site/tools/reply-check/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="App Review reply checker: check a draft before you send it">
+  <meta property="og:description" content="Paste your draft reply to an App Review rejection. See wording to rethink and facts that may be missing. It runs in your browser and nothing is sent.">
+  <meta property="og:url" content="https://mpacarroll.github.io/app-review-rescue-site/tools/reply-check/">
+  <link rel="icon" href="/app-review-rescue-site/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/app-review-rescue-site/style.css">
+  <link rel="stylesheet" href="/app-review-rescue-site/tools/reply-check/reply.css">
+  <script src="/app-review-rescue-site/config.js" defer></script>
+  <script src="/app-review-rescue-site/checkout.js" defer></script>
+  <script src="/app-review-rescue-site/tools/reply-check/reply.js" defer></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"App Review reply checker","description":"Paste your draft reply to an App Review rejection. See wording to rethink and facts that may be missing. It runs in your browser and nothing is sent.","url":"https://mpacarroll.github.io/app-review-rescue-site/tools/reply-check/","applicationCategory":"DeveloperApplication","operatingSystem":"Any","inLanguage":"en-US","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"MC AI Studio LLC"}}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/app-review-rescue-site/">App Review Rescue</a>
+      <nav aria-label="Main">
+        <a href="/app-review-rescue-site/#how">How it works</a>
+        <a href="/app-review-rescue-site/sample/">Sample report</a>
+        <a href="/app-review-rescue-site/#price">Price</a>
+        <a href="/app-review-rescue-site/guides/">Guides</a>
+        <a href="/app-review-rescue-site/library/">Library</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap prose">
+    <p class="small">Free tool / App Store</p>
+    <h1>App Review reply checker</h1>
+    <p class="lede">Paste the reply you plan to send after a rejection. See which words may get in the way, and which facts a reviewer may be missing.</p>
+    <p>Free, with no sign-up. Your text stays in this tab. Nothing is sent or saved.</p>
+    <p class="notice">This is a set of simple word checks. Passing them says nothing about whether the app will be approved.</p>
+    <noscript><p class="notice">This checker needs JavaScript. Without it, use the <a href="#checks">list of checks</a> below to read your own reply.</p></noscript>
+
+    <div id="rc-app" hidden>
+    <div class="cta-row rc-load">
+      <button type="button" class="button-quiet" id="rc-weak">Try a weak example</button>
+      <button type="button" class="button-quiet" id="rc-good">Try a clear example</button>
+    </div>
+    <form id="rc-form" autocomplete="off" novalidate>
+      <fieldset>
+        <legend>What does this reply do?</legend>
+        <label class="choice"><input type="radio" name="kind" id="kind-fixed" value="fixed" checked> Says what we changed</label>
+        <label class="choice"><input type="radio" name="kind" id="kind-explain" value="explain"> Explains the app, with no change</label>
+        <label class="choice"><input type="radio" name="kind" id="kind-ask" value="ask"> Asks the reviewer a question</label>
+      </fieldset>
+      <div class="field">
+        <label for="rc-text">Your draft reply</label>
+        <span class="hint" id="rc-hint">English only. Leave real passwords out.</span>
+        <textarea id="rc-text" rows="12" spellcheck="true" aria-describedby="rc-hint rc-count rc-error"></textarea>
+        <p class="rc-error" id="rc-error" role="alert"></p>
+        <p class="small" id="rc-count">0 of 4,000 characters</p>
+        <p class="notice" id="rc-example-on" hidden>This is a made-up example. The app, the account and the events are not real.</p>
+      </div>
+      <p class="cta-row"><button type="submit" id="rc-check">Check my reply</button> <button type="button" class="button-quiet" id="rc-clear">Clear</button></p>
+    </form>
+    <p class="hp" id="rc-status" role="status"></p>
+
+    <div class="rc-result" id="rc-result" hidden>
+      <h2 id="rc-heading" tabindex="-1">Suggestions</h2>
+      <p id="rc-summary"></p>
+      <div id="rc-body">
+        <ol id="rc-findings"></ol>
+        <div id="rc-marked-box">
+          <h3>Your reply, marked</h3>
+          <p class="small">Each number matches a suggestion above.</p>
+          <p class="rc-marked" id="rc-marked"></p>
+        </div>
+        <div id="rc-found-box">
+          <h3>What we found</h3>
+          <p class="small">Check that these are what you meant.</p>
+          <ul id="rc-found"></ul>
+        </div>
+        <p class="small" id="rc-cut" hidden>Only the first 20,000 characters were checked.</p>
+      </div>
+    </div>
+    </div>
+
+    <h2 id="checks">What it checks</h2>
+    <p>Facts a reviewer can use:</p>
+    <ul>
+      <li>The guideline number from Apple's message.</li>
+      <li>What changed, in more words than "we fixed the issue".</li>
+      <li>Where to see it, step by step.</li>
+      <li>The version or build number.</li>
+      <li>The device and system version, if you say you tested something or that it works.</li>
+      <li>A demo account, if the steps include a sign-in, and where its details are.</li>
+      <li>One question at most.</li>
+    </ul>
+    <p>Words worth a second look:</p>
+    <ul>
+      <li>Blame, sarcasm, pleading and threats.</li>
+      <li>Promises about a later version.</li>
+      <li>Other apps, and approvals of earlier versions.</li>
+      <li>Passwords, and blanks you forgot to fill in.</li>
+      <li>Appeals and requests for a faster review, which have their own forms.</li>
+      <li>A reply over 350 words, or over the 4,000 character limit. The 350 is our own line, not Apple's.</li>
+    </ul>
+    <p>It cannot tell whether your fix works, whether your facts are right, or how a reviewer will read it. It will miss things.</p>
+
+    <h2 id="before">Before you send it</h2>
+    <ol class="steps">
+      <li>Follow your own steps on a real device, one line at a time.</li>
+      <li>Sign in with the demo account to make sure it still works.</li>
+      <li>Attach any screenshot or document you mention.</li>
+      <li>Check that you can reply. Apple lists three roles: Account Holder, Admin and App Manager.</li>
+      <li>Send it before you resubmit. Apple says you can write back and attach files until then.</li>
+    </ol>
+
+    <h2 id="sources">What Apple says</h2>
+    <p>Several checks follow these Apple pages. We read them on December 28, 2026. The rest are our own advice.</p>
+    <ul>
+      <li><a href="https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/reply-to-app-review-messages/">Reply to App Review messages</a>: where to reply, who can, attachments, and a picture of the reply box with its 4000 character limit.</li>
+      <li><a href="https://developer.apple.com/help/app-review/after-submitting-for-review/contact-app-review/">Contact App Review for help</a>: be specific about the feature, guideline or step. No appeals, expedited review requests or questions about other developers' apps.</li>
+      <li><a href="https://developer.apple.com/help/app-review/before-submitting-for-review/complete-review/">Provide information for a complete review</a>: what changed and where, tested devices and systems, and demo accounts.</li>
+      <li><a href="https://developer.apple.com/app-store/review/guidelines/#code-of-conduct">Developer Code of Conduct</a>: respect in App Store Connect replies.</li>
+      <li><a href="https://developer.apple.com/help/app-review/after-submitting-for-review/appeal-to-the-app-review-board">Appeal to the App Review Board</a>: when to appeal, with a complete and an incomplete example.</li>
+      <li><a href="https://developer.apple.com/help/app-review/after-submitting-for-review/request-expedited-review">Request an expedited review</a>: the separate form for a faster review.</li>
+    </ul>
+
+    <h2 id="related">Related pages</h2>
+    <ul>
+      <li><a href="/app-review-rescue-site/guides/rejected-again-appeal-or-fix/">App rejected again after resubmitting: appeal or fix?</a></li>
+      <li><a href="/app-review-rescue-site/tools/rejection-decoder/">Rejection decoder: see which rule your notice is about</a></li>
+      <li><a href="/app-review-rescue-site/guides/guideline-2-1-demo-account/">Guideline 2.1: demo account and sign-in problems</a></li>
+    </ul>
+
+    <h2 id="help">Get a written plan and a reply to paste</h2>
+    <div class="price-card" data-checkout>
+      <p class="price"><span class="amount">$399</span> <span class="unit">per rejection notice</span></p>
+      <p>Send one notice. Within 2 business days you get a written PDF: what the guideline or policy asks, the most likely cause in your build or listing, the fixes in order, and a reply to paste. If the same build is rejected again within 30 days, one follow-up is free.</p>
+      <p class="cta-row"><span data-checkout-on><a class="button" data-buy href="https://buy.stripe.com/00w5kD2FV0pt0dFcCm18c00">Buy a report, $399</a></span> <a class="button button-quiet" href="/app-review-rescue-site/sample/">Read a sample report</a></p>
+      <p class="small">By paying, you accept the <a href="/app-review-rescue-site/terms/">terms and refund policy</a>.</p>
+      <p class="notice" data-checkout-test hidden>Test mode. No real charge is made.</p>
+      <p class="small">We are not Apple or Google, and no one outside them can promise approval. <a href="/app-review-rescue-site/terms/#refunds">Refund rules</a>.</p>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>App Review Rescue is a service of MC AI Studio LLC, 442 Lorimer St PMB 283, Brooklyn, NY 11206.</p>
+      <p>Not affiliated with or endorsed by Apple Inc. or Google LLC. App Store is a service mark of Apple Inc. Google Play is a trademark of Google LLC.</p>
+      <p><a href="/app-review-rescue-site/terms/">Terms and refunds</a> &middot; <a href="/app-review-rescue-site/privacy/">Privacy</a></p>
+      <p>&copy; 2026 MC AI Studio LLC</p>
+    </div>
+  </footer>
+</body>
+</html>
