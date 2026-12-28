@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guideline 5.1.2 rejection: tracking, consent and AI sharing | App Review Rescue</title>
+  <meta name="description" content="App Store 5.1.2 covers tracking and sharing personal data, third-party AI included. How to find what your SDKs do, fix the prompt, and reply.">
+  <link rel="canonical" href="https://mpacarroll.github.io/app-review-rescue-site/guides/guideline-5-1-2-data-use-tracking/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Guideline 5.1.2 rejection: tracking, consent and AI sharing">
+  <meta property="og:description" content="App Store 5.1.2 covers tracking and sharing personal data, third-party AI included. How to find what your SDKs do, fix the prompt, and reply.">
+  <meta property="og:url" content="https://mpacarroll.github.io/app-review-rescue-site/guides/guideline-5-1-2-data-use-tracking/">
+  <link rel="icon" href="/app-review-rescue-site/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/app-review-rescue-site/style.css">
+  <script src="/app-review-rescue-site/config.js" defer></script>
+  <script src="/app-review-rescue-site/checkout.js" defer></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Guideline 5.1.2 rejection: tracking, consent and AI sharing","description":"App Store 5.1.2 covers tracking and sharing personal data, third-party AI included. How to find what your SDKs do, fix the prompt, and reply.","datePublished":"2026-12-28","dateModified":"2026-12-28","inLanguage":"en-US","mainEntityOfPage":"https://mpacarroll.github.io/app-review-rescue-site/guides/guideline-5-1-2-data-use-tracking/","author":{"@type":"Organization","name":"MC AI Studio LLC"},"publisher":{"@type":"Organization","name":"MC AI Studio LLC"}}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/app-review-rescue-site/">App Review Rescue</a>
+      <nav aria-label="Main">
+        <a href="/app-review-rescue-site/#how">How it works</a>
+        <a href="/app-review-rescue-site/sample/">Sample report</a>
+        <a href="/app-review-rescue-site/#price">Price</a>
+        <a href="/app-review-rescue-site/guides/" aria-current="page">Guides</a>
+        <a href="/app-review-rescue-site/library/">Library</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap prose">
+    <p class="small"><a href="/app-review-rescue-site/guides/">Guides</a> / App Store</p>
+    <h1>Guideline 5.1.2 rejection: tracking, consent and AI sharing</h1>
+    <p class="lede">App Store 5.1.2 covers tracking and sharing personal data, third-party AI included. How to find what your SDKs do, fix the prompt, and reply.</p>
+
+    <h2 id="rule">What the rule says</h2>
+    <p>Section 5.1.2(i) of Apple's App Store Review Guidelines reads, in part:</p>
+    <blockquote cite="https://developer.apple.com/app-store/review/guidelines/#data-use-and-sharing"><p>You must clearly disclose where personal data will be shared with third parties, including with third-party AI, and obtain explicit permission before doing so.</p></blockquote>
+    <p class="small">Quoted from <a href="https://developer.apple.com/app-store/review/guidelines/#data-use-and-sharing">Apple's App Store Review Guidelines, section 5.1.2(i)</a>. We checked it on 2026-12-28. Apple changes the guidelines from time to time, so read the current text before you act.</p>
+
+    <h2 id="cause">Why this happens</h2>
+    <p>Your app says one thing about data and does another. The most common version is about tracking. The privacy answers in App Store Connect say data is used to track people, and the app never shows the tracking prompt. Or the app does track, through an ad or analytics kit, and nobody declared it.</p>
+    <p><a href="https://developer.apple.com/app-store/user-privacy-and-data-use/">Apple describes tracking</a> as linking data from your app with data from other companies' apps, sites or offline sources for advertising, or sharing it with a data broker. By its account, a kit that combines your users' data with other apps' data for ads counts, even if you do not use the kit for that.</p>
+    <p>The newer version is about AI. If what people type or upload goes to an outside AI provider, the rule asks you to say so and get permission first.</p>
+
+    <h2 id="says">What the notice usually says</h2>
+    <p>Wording varies, so go by the notice you have. In our own words, look for:</p>
+    <ul>
+      <li>Guideline 5.1.2(i), Legal, Privacy, Data Use and Sharing.</li>
+      <li>That the privacy answers say the app tracks, but the reviewer saw no permission request.</li>
+      <li>Or that the app rewards people for allowing tracking, or shows a screen that steers them.</li>
+      <li>Or that personal data goes to a third party without clear permission.</li>
+    </ul>
+
+    <h2 id="checklist">Checklist before you resubmit</h2>
+    <ol class="steps">
+      <li>List every SDK, what it collects and where it sends it. The maker's privacy page or manifest says.</li>
+      <li>Decide for each one whether that is tracking as Apple describes it.</li>
+      <li>If you do not need it, remove the kit or switch that part off, then correct the privacy answers.</li>
+      <li>If you do track, ask through App Tracking Transparency before any tracking starts.</li>
+      <li>Take away anything offered in return for saying yes, and anything withheld for saying no.</li>
+      <li>If data goes to an AI provider, name the provider and what is sent, and ask before the first time.</li>
+      <li>Say all of this in your privacy policy, and check that the policy, the prompt and the privacy answers agree.</li>
+    </ol>
+
+    <h2 id="reply">What to write in the reply</h2>
+    <p>Fill in the parts in brackets and delete what does not apply.</p>
+    <pre>Hello,
+
+[We do not track. The privacy answers were wrong, and we corrected them on (date). The app contains these SDKs: (names). None is used to track people across other companies' apps or sites.]
+
+[Or: We do track, for (purpose). The permission request now appears at (moment), before any tracking starts. To see it: install fresh, open the app, then (step).]
+
+[If it applies: Before the first use of (feature), the app says that (what is sent) goes to (provider) and asks for permission.]</pre>
+    <p>Send only the parts that are true. If the prompt does not appear for the reviewer, check first whether tracking requests are switched off on the device you tested, because then it never shows.</p>
+
+    <h2 id="library">Read the rule in plain words</h2>
+    <ul>
+      <li><a href="/app-review-rescue-site/library/guideline-5-1-2/">Guideline 5.1.2: Data use and sharing</a></li>
+      <li><a href="/app-review-rescue-site/library/guideline-5-1-1/">Guideline 5.1.1: Data collection and storage</a></li>
+    </ul>
+    <h2 id="related">Related guides</h2>
+    <ul>
+      <li><a href="/app-review-rescue-site/guides/guideline-5-1-1-privacy/">Guideline 5.1.1 rejection: privacy policy and data collection</a></li>
+      <li><a href="/app-review-rescue-site/guides/guideline-5-1-1-v-account-deletion/">Guideline 5.1.1(v) rejection: add account deletion to the app</a></li>
+    </ul>
+    <p>Working through it yourself? Use the free <a href="/app-review-rescue-site/checklist/">rejection notice checklist</a>. It prints on two pages.</p>
+
+    <h2 id="help">Get a written plan for your notice</h2>
+    <div class="price-card" data-checkout>
+      <p class="price"><span class="amount">$399</span> <span class="unit">per rejection notice</span></p>
+      <p>Send one notice. Within 2 business days you get a written PDF: what the guideline or policy asks, the most likely cause in your build or listing, the fixes in order, and a reply to paste. If the same build is rejected again within 30 days, one follow-up is free.</p>
+      <p class="cta-row"><span data-checkout-on><a class="button" data-buy href="https://buy.stripe.com/00w5kD2FV0pt0dFcCm18c00">Buy a report, $399</a></span> <a class="button button-quiet" href="/app-review-rescue-site/sample/">Read a sample report</a></p>
+      <p class="small">By paying, you accept the <a href="/app-review-rescue-site/terms/">terms and refund policy</a>.</p>
+      <p class="notice" data-checkout-test hidden>Test mode. No real charge is made.</p>
+      <p class="small">We are not Apple or Google, and no one outside them can promise approval. <a href="/app-review-rescue-site/terms/#refunds">Refund rules</a>.</p>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>App Review Rescue is a service of MC AI Studio LLC, 442 Lorimer St PMB 283, Brooklyn, NY 11206.</p>
+      <p>Not affiliated with or endorsed by Apple Inc. or Google LLC. App Store is a service mark of Apple Inc. Google Play is a trademark of Google LLC.</p>
+      <p><a href="/app-review-rescue-site/terms/">Terms and refunds</a> &middot; <a href="/app-review-rescue-site/privacy/">Privacy</a></p>
+      <p>&copy; 2026 MC AI Studio LLC</p>
+    </div>
+  </footer>
+</body>
+</html>

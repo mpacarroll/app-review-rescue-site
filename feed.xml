@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en-US">
+  <title>App Review Rescue: rejection library</title>
+  <subtitle>26 App Store guidelines and Google Play policies that rejections cite, in plain words.</subtitle>
+  <id>https://mpacarroll.github.io/app-review-rescue-site/library/</id>
+  <link rel="self" type="application/atom+xml" href="https://mpacarroll.github.io/app-review-rescue-site/feed.xml"/>
+  <link rel="alternate" type="text/html" href="https://mpacarroll.github.io/app-review-rescue-site/library/"/>
+  <updated>2026-12-25T12:00:00Z</updated>
+  <author><name>MC AI Studio LLC</name></author>
+  <entry>
+    <title>Guideline 1.5: Developer information</title>
+    <id>https://mpacarroll.github.io/app-review-rescue-site/library/guideline-1-5/</id>
+    <link rel="alternate" type="text/html" href="https://mpacarroll.github.io/app-review-rescue-site/library/guideline-1-5/"/>
+    <updated>2026-12-25T12:00:00Z</updated>
+    <category term="App Store"/>
+    <summary>The listing has to give people a working way to reach you. The support URL must open a page with real contact details, and the details in App Store Connect must be current.</summary>
+  </entry>
+  <entry>
+    <title>Guideline 2.1: App completeness</title>
+    <id>https://mpacarroll.github.io/app-review-rescue-site/library/guideline-2-1/</id>
+    <link rel="alternate" type="text/html" href="https://mpacarroll.github.io/app-review-rescue-site/library/guideline-2-1/"/>
+    <updated>2026-12-25T12:00:00Z</updated>
+    <category term="App Store"/>
+    <summary>The build the reviewer installs has to be finished and work as described: no crashes, no placeholder content, no dead buttons, and a way to see every feature, including anything behind a sign-in.</summary>
+  </entry>
+  <entry>
+    <title>Guideline 2.3: Accurate metadata</title>
+    <id>https://mpacarroll.github.io/app-review-rescue-site/library/guideline-2-3/</id>
+    <link rel="alternate" type="text/html" href="https://mpacarroll.github.io/app-review-rescue-site/library/guideline-2-3/"/>
+    <updated>2026-12-25T12:00:00Z</updated>
+    <category term="App Store"/>
+    <summary>Everything on the listing (name, subtitle, description, screenshots, preview, keywords, age rating, privacy answers) has to match what the app actually does today. New features have to be described in the Notes for Review, where the reviewer can find them.</summary>
+  </entry>
+  <entry>
+    <title>Guideline 2.3.3: Screenshots</title>
+    <id>https://mpacarroll.github.io/app-review-rescue-site/library/guideline-2-3-3/</id>
+    <link rel="alternate" type="text/html" href="https://mpacarroll.github.io/app-review-rescue-site/library/guideline-2-3-3/"/>
+    <updated>2026-12-25T12:00:00Z</updated>
+    <category term="App Store"/>
+    <summary>Screenshots have to show the app in use, not only a title card, splash screen, login screen or marketing art.</summary>
+  </entry>
+  <entry>
+    <title>Guideline 2.3.7: Name, subtitle and keyword stuffing</title>
+    <id>https://mpacarroll.github.io/app-review-rescue-site/library/guideline-2-3-7/</id>
+    <link rel="alternate" type="text/html" href="https://mpacarroll.github.io/app-review-rescue-site/library/guideline-2-3-7/"/>
+    <updated>2026-12-25T12:00:00Z</updated>
+    <category term="App Store"/>
+    <summary>The app name, subtitle and keywords have to describe the app, without extra search terms, prices or other apps' names packed in.</summary>
+  </entry>
+  <entry>
+    <title>Guideline 2.5.1: Software requirements: public APIs</title>
+    <id>https://mpacarroll.github.io/app-review-rescue-site/library/guideline-2-5-1/</id>
+    <link rel="alternate" type="text/html" href="https://mpacarroll.github.io/app-review-rescue-site/library/guideline-2-5-1/"/>
+    <updated>2026-12-25T12:00:00Z</updated>
+    <category term="App Store"/>
+    <summary>The app may use only public APIs, in the way Apple documents them, and must not use frameworks for something other than their stated purpose.</summary>
+  </entry>
+  <entry>
+    <title>Guideline 3.1.1: In-app purchase</title>
+    <id>https://mpacarroll.github.io/app-review-rescue-site/library/guideline-3-1-1/</id>
+    <link rel="alternate" type="text/html" href="https://mpacarroll.github.io/app-review-rescue-site/library/guideline-3-1-1/"/>
+    <updated>2026-12-25T12:00:00Z</updated>
+    <category term="App Store"/>
+    <summary>Digital content or features used inside the app have to be sold through Apple's in-app purchase, unless an exception or a regional rule clearly applies to you.</summary>
+  </entry>
+  <entry>
+    <title>Guideline 3.1.2: Subscriptions</title>
+    <id>https://mpacarroll.github.io/app-review-rescue-site/library/guideline-3-1-2/</id>
+    <link rel="alternate" type="text/html" href="https://mpacarroll.github.io/app-review-rescue-site/library/guideline-3-1-2/"/>
+    <updated>2026-12-25T12:00:00Z</updated>
+    <category term="App Store"/>
+    <summary>A subscription has to give ongoing value, and the purchase screen has to say clearly what the person gets, how much it costs, how often it renews, and how to cancel, with working links to terms and privacy.</summary>
+  </entry>
+  <entry>
+    <title>Guideline 4.0: Design</title>
+    <id>https://mpacarroll.github.io/app-review-rescue-site/library/guideline-4-0/</id>
+    <link rel="alternate" type="text/html" href="https://mpacarroll.github.io/app-review-rescue-site/library/guideline-4-0/"/>
+    <updated>2026-12-25T12:00:00Z</updated>
+    <category term="App Store"/>
+    <summary>The app has to look and behave like a finished app on the devices it supports: readable, usable layouts, no clipped or broken screens.</summary>
+  </entry>
+  <entry>
+    <title>Guideline 4.2: Minimum functionality</title>
+    <id>https://mpacarroll.github.io/app-review-rescue-site/library/guideline-4-2/</id>
+    <link rel="alternate" type="text/html" href="https://mpacarroll.github.io/app-review-rescue-site/library/guideline-4-2/"/>
+    <updated>2026-12-25T12:00:00Z</updated>
+    <category term="App Store"/>
+    <summary>The app has to do more than a website, a single feature, or a repackaged set of links or media. It should feel like an app people would come back to.</summary>
+  </entry>
+  <entry>
+    <title>Guideline 4.3(a): Spam: duplicate and look-alike apps</title>
+    <id>https://mpacarroll.github.io/app-review-rescue-site/library/guideline-4-3-a/</id>
+    <link rel="alternate" type="text/html" href="https://mpacarroll.github.io/app-review-rescue-site/library/guideline-4-3-a/"/>
+    <updated>2026-12-25T12:00:00Z</updated>
+    <category term="App Store"/>
+    <summary>Apple wants one app per product, not several Bundle IDs of the same app. The published example is a separate app for each city, sports team or university, where one app could hold them all. Notices under this rule also go to apps that look too much like other apps, yours or another developer's. Commercialized templates and app generation services have their own published rule, Guideline 4.2.6.</summary>
+  </entry>
+  <entry>
+    <title>Guideline 4.3(b): Spam: apps like many already on the store</title>
+    <id>https://mpacarroll.github.io/app-review-rescue-site/library/guideline-4-3-b/</id>
+    <link rel="alternate" type="text/html" href="https://mpacarroll.github.io/app-review-rescue-site/library/guideline-4-3-b/"/>
+    <updated>2026-12-25T12:00:00Z</updated>
+    <category term="App Store"/>
+    <summary>Apple does not want apps that cannot be told apart from what is already widely available, or quick variants of an existing category or a popular app. In a well-established category, a new app has to offer a meaningfully different or better experience.</summary>
+  </entry>
+  <entry>
+    <title>Guideline 4.8: Login services</title>
+    <id>https://mpacarroll.github.io/app-review-rescue-site/library/guideline-4-8/</id>
+    <link rel="alternate" type="text/html" href="https://mpacarroll.github.io/app-review-rescue-site/library/guideline-4-8/"/>
+    <updated>2026-12-25T12:00:00Z</updated>
+    <category term="App Store"/>
+    <summary>If the app's main account uses a third-party or social sign-in, it also has to offer a sign-in option that limits data collection and lets people keep their email private, such as Sign in with Apple, unless an exception applies.</summary>
+  </entry>
+  <entry>
+    <title>Guideline 5.1.1: Data collection and storage</title>
+    <id>https://mpacarroll.github.io/app-review-rescue-site/library/guideline-5-1-1/</id>
+    <link rel="alternate" type="text/html" href="https://mpacarroll.github.io/app-review-rescue-site/library/guideline-5-1-1/"/>
+    <updated>2026-12-25T12:00:00Z</updated>
+    <category term="App Store"/>
+    <summary>The app may collect only the data it needs, with consent people can take back. It must link a privacy policy both in App Store Connect and inside the app, keep working where it can when someone declines a permission, and let people delete an account they created in the app.</summary>
+  </entry>
+  <entry>
+    <title>Guideline 5.1.2: Data use and sharing</title>
+    <id>https://mpacarroll.github.io/app-review-rescue-site/library/guideline-5-1-2/</id>
+    <link rel="alternate" type="text/html" href="https://mpacarroll.github.io/app-review-rescue-site/library/guideline-5-1-2/"/>
+    <updated>2026-12-25T12:00:00Z</updated>
+    <category term="App Store"/>
+    <summary>Tracking people across other companies' apps and websites needs permission through App Tracking Transparency, and data may not be used or shared beyond what the person agreed to.</summary>
+  </entry>
+  <entry>
+    <title>Guideline 5.2.1: Intellectual property</title>
+    <id>https://mpacarroll.github.io/app-review-rescue-site/library/guideline-5-2-1/</id>
+    <link rel="alternate" type="text/html" href="https://mpacarroll.github.io/app-review-rescue-site/library/guideline-5-2-1/"/>
+    <updated>2026-12-25T12:00:00Z</updated>
+    <category term="App Store"/>
+    <summary>The app may not use other people's trademarks, names, logos or content without permission, or suggest it is made or endorsed by someone it is not.</summary>
+  </entry>
+  <entry>
+    <title>Guideline 5.6: Developer Code of Conduct</title>
+    <id>https://mpacarroll.github.io/app-review-rescue-site/library/guideline-5-6/</id>
+    <link rel="alternate" type="text/html" href="https://mpacarroll.github.io/app-review-rescue-site/library/guideline-5-6/"/>
+    <updated>2026-12-25T12:00:00Z</updated>
+    <category term="App Store"/>
+    <summary>Treat people with respect in review replies, support and messages to Apple, including in App Store Connect: no harassment, discrimination, intimidation or bullying. Never mislead or take advantage of customers, inside the app or outside it. That covers tricking people into purchases, forcing them to share data the app does not need, raising prices in a tricky way, and charging for things you do not deliver.</summary>
+  </entry>
+  <entry>
+    <title>Google Play: Metadata policy</title>
+    <id>https://mpacarroll.github.io/app-review-rescue-site/library/play-metadata/</id>
+    <link rel="alternate" type="text/html" href="https://mpacarroll.github.io/app-review-rescue-site/library/play-metadata/"/>
+    <updated>2026-12-25T12:00:00Z</updated>
+    <category term="Google Play"/>
+    <summary>The title, icon, descriptions and graphics must describe the app accurately, without keyword lists, unattributed testimonials, ranking claims, emoji spam or other apps' names.</summary>
+  </entry>
+  <entry>
+    <title>Google Play: Deceptive behavior and misrepresentation</title>
+    <id>https://mpacarroll.github.io/app-review-rescue-site/library/play-deceptive-behavior/</id>
+    <link rel="alternate" type="text/html" href="https://mpacarroll.github.io/app-review-rescue-site/library/play-deceptive-behavior/"/>
+    <updated>2026-12-25T12:00:00Z</updated>
+    <category term="Google Play"/>
+    <summary>The app must do what the listing says and must not claim features it does not have, pretend to be another app or organization, or mislead about who made it.</summary>
+  </entry>
+  <entry>
+    <title>Google Play: User Data and the Data safety section</title>
+    <id>https://mpacarroll.github.io/app-review-rescue-site/library/play-user-data/</id>
+    <link rel="alternate" type="text/html" href="https://mpacarroll.github.io/app-review-rescue-site/library/play-user-data/"/>
+    <updated>2026-12-25T12:00:00Z</updated>
+    <category term="Google Play"/>
+    <summary>The Data safety form must match what the app and its SDKs actually collect and share, the app must have a privacy policy on the listing and in the app, and sensitive data needs a prominent disclosure and consent before collection.</summary>
+  </entry>
+  <entry>
+    <title>Google Play: Permissions and sensitive APIs</title>
+    <id>https://mpacarroll.github.io/app-review-rescue-site/library/play-permissions/</id>
+    <link rel="alternate" type="text/html" href="https://mpacarroll.github.io/app-review-rescue-site/library/play-permissions/"/>
+    <updated>2026-12-25T12:00:00Z</updated>
+    <category term="Google Play"/>
+    <summary>The app may request only permissions it needs for features people can see. Some permissions (SMS, call log, background location, all files access, package visibility, accessibility) need a declaration form and a core feature that depends on them.</summary>
+  </entry>
+  <entry>
+    <title>Google Play: Target API level</title>
+    <id>https://mpacarroll.github.io/app-review-rescue-site/library/play-target-api/</id>
+    <link rel="alternate" type="text/html" href="https://mpacarroll.github.io/app-review-rescue-site/library/play-target-api/"/>
+    <updated>2026-12-25T12:00:00Z</updated>
+    <category term="Google Play"/>
+    <summary>New apps and updates must target a recent Android API level, which Google raises on a published schedule.</summary>
+  </entry>
+  <entry>
+    <title>Google Play: Minimum functionality and broken apps</title>
+    <id>https://mpacarroll.github.io/app-review-rescue-site/library/play-broken-functionality/</id>
+    <link rel="alternate" type="text/html" href="https://mpacarroll.github.io/app-review-rescue-site/library/play-broken-functionality/"/>
+    <updated>2026-12-25T12:00:00Z</updated>
+    <category term="Google Play"/>
+    <summary>The app must install, open and work, and must offer more than a wrapped website or a single static screen.</summary>
+  </entry>
+  <entry>
+    <title>Google Play: Account deletion</title>
+    <id>https://mpacarroll.github.io/app-review-rescue-site/library/play-account-deletion/</id>
+    <link rel="alternate" type="text/html" href="https://mpacarroll.github.io/app-review-rescue-site/library/play-account-deletion/"/>
+    <updated>2026-12-25T12:00:00Z</updated>
+    <category term="Google Play"/>
+    <summary>An app that lets people create an account must let them ask for the account and its data to be deleted, both inside the app and from a web link given in the Data safety form.</summary>
+  </entry>
+  <entry>
+    <title>Google Play: Families policy</title>
+    <id>https://mpacarroll.github.io/app-review-rescue-site/library/play-families/</id>
+    <link rel="alternate" type="text/html" href="https://mpacarroll.github.io/app-review-rescue-site/library/play-families/"/>
+    <updated>2026-12-25T12:00:00Z</updated>
+    <category term="Google Play"/>
+    <summary>An app whose audience includes children must meet the Families rules: suitable content, approved ad SDKs only, and no collection of certain identifiers from children.</summary>
+  </entry>
+  <entry>
+    <title>Google Play: Spam: repetitive content</title>
+    <id>https://mpacarroll.github.io/app-review-rescue-site/library/play-repetitive-content/</id>
+    <link rel="alternate" type="text/html" href="https://mpacarroll.github.io/app-review-rescue-site/library/play-repetitive-content/"/>
+    <updated>2026-12-25T12:00:00Z</updated>
+    <category term="Google Play"/>
+    <summary>Play does not allow apps that only give people the same experience as other apps already on Play. Each app needs content or a service of its own, and several apps that are each small in content belong in one app.</summary>
+  </entry>
+</feed>
