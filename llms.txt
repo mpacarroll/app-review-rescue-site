@@ -8,6 +8,7 @@ Sold by MC AI Studio LLC. Independent, and not affiliated with Apple or Google. 
 
 - [What you get and the price](https://mpacarroll.github.io/app-review-rescue-site/): how it works, price, refunds and contact
 - [Sample report](https://mpacarroll.github.io/app-review-rescue-site/sample/): a full report for a made-up app
+- [Questions before you buy](https://mpacarroll.github.io/app-review-rescue-site/questions/): refunds, when the clock starts, what is delivered, who does the work and what is not covered
 - [Terms and refunds](https://mpacarroll.github.io/app-review-rescue-site/terms/): the full terms
 
 ## App Store guides
