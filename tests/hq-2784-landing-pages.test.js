@@ -22,9 +22,7 @@ const words = (html) => between(html, "<main", "</main>").replace(/<[^>]+>/g, " 
 
 for (const { slug, html } of pages) {
   test(slug + ": the buy box and footer match the existing help page", () => {
-    // hq#2773 adds this line to the older pages. Allow either order of merging.
-    const accept = /\n *<p class="small">By paying, you accept the <a [^>]*>terms and refund policy<\/a>\.<\/p>/;
-    const box = (h) => between(h, '<div class="price-card" data-checkout>', "</div>").replace(accept, "");
+    const box = (h) => between(h, '<div class="price-card" data-checkout>', "</div>");
     assert.equal(box(html), box(reference));
     const footer = (h) => between(h, "<footer", "</footer>");
     assert.equal(footer(html), footer(reference));
