@@ -117,3 +117,8 @@ blockquote { margin: 0 0 12px; padding: 8px 16px; border-left: 4px solid var(--s
   .hero .button { width: 100%; text-align: center; }
   .hero [data-checkout-on] { width: 100%; }
 }
+.decoded { background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--silver); border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+.decoded p { margin: 0 0 10px; }
+.decoded .label { font-weight: 600; margin-bottom: 4px; }
+.decoded ul { margin: 0 0 12px; padding-left: 20px; }
+#result h2:focus { outline: none; }
